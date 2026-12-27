@@ -1,0 +1,1 @@
+{"main":{"identifier":"main","description":"What the app's own windows may ask for besides our commands","local":true,"windows":["main","mini","prompt-*"],"permissions":["core:default","core:window:allow-start-dragging","dialog:allow-open","dialog:allow-save","clipboard-manager:allow-read-text","clipboard-manager:allow-write-text"]}}

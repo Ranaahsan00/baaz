@@ -1,0 +1,13 @@
+{
+  "name": "baaz-video",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The how-to video, drawn by the computer from film/ and sound.mjs",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

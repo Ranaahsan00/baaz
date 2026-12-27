@@ -1,0 +1,73 @@
+# Tests every change: the download engine on all three systems, the app and the
+# extension together in a real browser on Windows, and the website.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: Engine and app on ${{ matrix.machine }}
+    runs-on: ${{ matrix.machine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libayatana-appindicator3-dev libdbus-1-dev librsvg2-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev
+      - run: cargo test -p baaz-engine
+      - run: mkdir -p app/dist && cargo test -p baaz --lib
+
+  whole:
+    name: Everything together on Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: "*/package-lock.json" }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci && npm run types && npm run build
+        working-directory: extension
+        shell: bash
+      - run: npm ci && npm run words && npm run build
+        working-directory: app
+        shell: bash
+      - run: cargo test -p baaz-engine -p baaz --lib --tests
+      - run: npx tauri build --debug --no-bundle
+        working-directory: app
+      - run: npm ci && node run.mjs ../target/debug/baaz.exe --shots pictures
+        working-directory: e2e
+        shell: bash
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: pictures, path: e2e/pictures, if-no-files-found: ignore }
+
+  website:
+    name: Website
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: website/package-lock.json }
+      - run: npm ci && npm run types && npm run build
+      - run: |
+          npm start &
+          until curl -sf http://localhost:3100 > /dev/null; do sleep 1; done
+          node scripts/check.mjs

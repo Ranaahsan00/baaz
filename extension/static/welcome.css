@@ -1,0 +1,17 @@
+body { min-height: 100vh; padding: 48px 20px; }
+main { max-width: 620px; margin: 0 auto; }
+.head { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+.head img { flex: none; border-radius: 18px; }
+h1 { font-size: clamp(26px, 5vw, 34px); line-height: 1.12; text-wrap: balance; }
+.head p { margin-top: 6px; color: var(--ink2); font-size: 15.5px; text-wrap: pretty; }
+ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+li { display: flex; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+li[data-state="later"] { opacity: .55; }
+li > i { display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: var(--softink); font: 700 16px/1 var(--display); }
+li[data-state="done"] > i { background: var(--good); color: var(--surface); }
+li > div { flex: 1; min-width: 0; padding-top: 4px; }
+li h2 { font-size: 18px; }
+li p { margin-top: 4px; color: var(--ink2); font-size: 15px; }
+.code { display: inline-block; margin-top: 12px; padding: 10px 18px 10px 24px; border-radius: 12px; background: #121723; color: #ffb020; font: 700 34px/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: .22em; }
+.main, .plain { min-height: 42px; padding: 0 18px; font-size: 14.5px; }
+.tip { margin-top: 18px; color: var(--ink2); }

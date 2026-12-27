@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Phones whose screen also takes a pen call themselves precise, so the app
+   marks them itself. */
+@custom-variant pointer-coarse {
+  @media (pointer: coarse) { @slot; }
+  &:where([data-touch] *) { @slot; }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f5f2ea;
+  --surface: #ffffff;
+  --surface-2: #fbf9f4;
+  --hover: #f3efe5;
+  --line: #e5dfd1;
+  --line-strong: #cfc7b5;
+  --ink: #171b26;
+  --ink-2: #565c6b;
+  --ink-3: #6b7180;
+  --accent: #ffb020;
+  --accent-hover: #ffc04a;
+  --accent-ink: #8a4b00;
+  --accent-soft: #fff1d6;
+  --on-accent: #1b1405;
+  --chart: #d97a06;
+  --track: #ebe5d8;
+  --good: #18794e;
+  --good-soft: #e2f3ea;
+  --bad: #c4321f;
+  --bad-soft: #fdeae6;
+  --info: #1f6fb2;
+  --shadow: 0 1px 2px rgb(23 27 38 / 5%), 0 8px 24px -12px rgb(23 27 38 / 14%);
+  --shadow-high: 0 24px 64px -16px rgb(23 27 38 / 35%), 0 2px 8px rgb(23 27 38 / 8%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1119;
+  --surface: #151a26;
+  --surface-2: #1b2130;
+  --hover: #1f2637;
+  --line: #283044;
+  --line-strong: #3a4460;
+  --ink: #f3efe6;
+  --ink-2: #aab0c0;
+  --ink-3: #8b92a4;
+  --accent: #ffb020;
+  --accent-hover: #ffc04a;
+  --accent-ink: #ffc65c;
+  --accent-soft: #33270f;
+  --on-accent: #1b1405;
+  --chart: #db8810;
+  --track: #2a3348;
+  --good: #4cc38a;
+  --good-soft: #13291f;
+  --bad: #ff8a76;
+  --bad-soft: #34191a;
+  --info: #6fb3ec;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-high: 0 24px 64px -16px rgb(0 0 0 / 70%), 0 0 0 1px rgb(255 255 255 / 5%);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-chart: var(--chart);
+  --color-track: var(--track);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  /* The night-sky surfaces look the same in both themes. */
+  --color-night: #121723;
+  --color-night-2: #1c2334;
+  --color-night-line: #2b3449;
+  --color-night-ink: #f6f2e9;
+  --color-night-ink-2: #aeb5c6;
+  --shadow-card: var(--shadow);
+  --shadow-high: var(--shadow-high);
+  --font-sans: "Instrument Sans Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --radius-card: 16px;
+  --animate-rise: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-sheet: sheet 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fade: fade 0.18s ease-out;
+  --animate-sweep: sweep 1.3s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+}
+@keyframes sheet {
+  from { transform: translateY(100%); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(350%); }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  input, textarea, .select-text { user-select: text; -webkit-user-select: text; }
+  button, select, [role="button"], summary { cursor: pointer; }
+  button:disabled { cursor: default; }
+  /* One column is never wider than its box, however long the words in it. */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  :focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  dialog { color: inherit; }
+  dialog::backdrop { background: rgb(9 12 20 / 55%); animation: fade 0.18s ease-out; }
+}
+
+@utility nums {
+  font-variant-numeric: tabular-nums;
+}
+@utility safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (pointer: coarse) {
+  body { font-size: 15px; }
+}
+[data-touch] body { font-size: 15px; }
+
+/* "none" and not "very short": Android's web view does not draw the end of an
+   animation that is over at once, so a message would stay invisible. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .animate-spin { animation: spin 3s linear infinite !important; }
+}

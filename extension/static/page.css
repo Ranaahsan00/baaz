@@ -1,0 +1,29 @@
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; src: url(fonts/bricolage-grotesque.woff2) format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; src: url(fonts/instrument-sans.woff2) format("woff2"); }
+
+:root {
+  --font: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Bricolage Grotesque", var(--font);
+  --bg: #f5f2ea; --surface: #fff; --ink: #171b26; --ink2: #575e70; --line: #e6e0d3; --strong: #cbc4b2; --hover: #f7f4ec;
+  --soft: #ffefd2; --softink: #8a5200; --bar: #d97a06; --track: #ebe5d8; --good: #177a55;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1119; --surface: #151a26; --ink: #f2efe7; --ink2: #a9b0c3; --line: #262e41; --strong: #46516d; --hover: #1b2232;
+  --soft: #33270f; --softink: #ffc45c; --bar: #db8810; --track: #2b3449; --good: #58d39b;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #0d1119; --surface: #151a26; --ink: #f2efe7; --ink2: #a9b0c3; --line: #262e41; --strong: #46516d; --hover: #1b2232;
+  --soft: #33270f; --softink: #ffc45c; --bar: #db8810; --track: #2b3449; --good: #58d39b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.5 var(--font); }
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
+p { margin: 0; }
+a { color: inherit; }
+.switch { position: relative; flex: none; width: 40px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: var(--strong); cursor: pointer; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .15s; }
+.switch[aria-checked="true"] { background: #ffb020; }
+.switch[aria-checked="true"]::after { transform: translateX(16px); background: #171b26; }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">Baaz</string>
+  <string name="channel_work">Downloads in progress</string>
+  <string name="channel_done">Finished downloads</string>
+</resources>

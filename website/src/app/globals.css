@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-paper: #f5f2ea;
+  --color-sheet: #ffffff;
+  --color-sand: #ebe5d8;
+  --color-line: #ddd5c4;
+  --color-ink: #171b26;
+  --color-ink-2: #535a69;
+  --color-night: #121723;
+  --color-night-2: #1c2334;
+  --color-night-3: #2b3449;
+  --color-moon: #f3efe6;
+  --color-moon-2: #aeb5c6;
+  --color-amber: #ffb020;
+  --color-amber-2: #ffc861;
+  --color-ember: #8a4b00;
+  --color-good: #18794e;
+
+  --font-*: initial;
+  --font-sans: var(--instrument), system-ui, sans-serif;
+  --font-display: var(--bricolage), var(--instrument), system-ui, sans-serif;
+  --font-urdu: var(--nastaliq), serif;
+
+  --shadow-window: 0 60px 120px -40px rgb(10 13 22 / 55%), 0 24px 48px -24px rgb(10 13 22 / 40%);
+  --shadow-lift: 0 1px 2px rgb(23 27 38 / 6%), 0 18px 40px -24px rgb(23 27 38 / 28%);
+
+  --ease-wing: cubic-bezier(.2, .9, .25, 1);
+}
+
+/* A small phone, or a laptop whose browser takes much of the screen for itself. */
+@custom-variant short (@media (max-height: 700px));
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  /* Only for a link to a place on the same page. On the way back a browser would glide through the whole page. */
+  :root[data-glide] { scroll-behavior: smooth; }
+  /* Room for the bar at the top. Not as scroll-padding of the page: Next.js would then take every new page for scrolled away. */
+  :where([id], a, button, input, summary, video, iframe) { scroll-margin-block: 96px 24px; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  ::selection { background: var(--color-amber); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; border-radius: 6px; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@utility wrap { margin-inline: auto; width: 100%; max-width: 1240px; padding-inline: clamp(20px, 4vw, 40px); }
+@utility big { font-family: var(--font-display); font-weight: 750; letter-spacing: -.035em; line-height: .96; font-size: clamp(2.9rem, 7.2vw, 6.1rem); }
+@utility head { font-family: var(--font-display); font-weight: 720; letter-spacing: -.028em; line-height: 1.03; font-size: clamp(2.05rem, 4.3vw, 3.6rem); }
+@utility lead { font-size: clamp(1.08rem, 1.5vw, 1.28rem); line-height: 1.55; }
+@utility nums { font-variant-numeric: tabular-nums; }
+/* A part of the page that is not worked out before it comes near. --tall: about how high it will be, without
+   its padding. A link to a place on the page needs the true heights, and gets them: see Whole in components/motion. */
+@utility later { content-visibility: auto; contain-intrinsic-size: none auto var(--tall, 1000px); }
+:root:is([data-whole], :has(:target)) .later { content-visibility: visible; contain-intrinsic-size: none; }
+@media (scripting: none) { .later { content-visibility: visible; contain-intrinsic-size: none; } }
+
+/* What has to move before any script has arrived is done here. Everything
+   that answers to the visitor is Framer Motion: components/motion. */
+
+/* Every feather swings open from the folded position once, a little too far, and settles. */
+.feather { animation: unfold 1.05s linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1) both; animation-delay: calc(var(--i) * 24ms + 120ms); }
+@keyframes unfold { from { transform: rotate(var(--fold)); } to { transform: none; } }
+/* Every falcon blinks now and then, and a gust gets into his scarf. One clock for
+   the whole page says when (Life in components/motion), so that nothing has to
+   be worked out in between. */
+[data-blink="half"] .lid { transform: translateY(36px); }
+[data-blink="shut"] .lid { transform: translateY(68px); }
+.scarf { transform-origin: 268px 214px; }
+[data-gust] .scarf { animation: gust 1.9s ease-in-out 2; }
+@keyframes gust { 25% { transform: rotate(-9deg) skewY(-4deg); } 75% { transform: rotate(7deg) skewY(9deg); } }
+.scarf.windy { animation: flutter .45s ease-in-out infinite alternate; }
+@keyframes flutter { from { transform: rotate(-9deg) skewY(-4deg); } to { transform: rotate(7deg) skewY(9deg); } }
+/* The falcon of the first screen never stops flying. These run on the graphics
+   chip, every part on a layer of its own. */
+.bob, .flap, .sway, .flutter { will-change: transform; animation: 2.33s 1.2s infinite; }
+.bob { animation-name: bob; }
+.flap { animation-name: flap; }
+.sway { transform-origin: 50% 0; animation-name: sway; }
+.flutter { animation: flutter 1.9s ease-in-out infinite alternate; }
+.still, .still :is(.flap, .sway, .flutter) { animation-play-state: paused; }
+.still .lid { transform: none; }
+@keyframes bob { 0%, 100% { transform: none; animation-timing-function: cubic-bezier(.61, 1, .88, 1); } 25% { transform: translateY(-7px); animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 75% { transform: translateY(7px); animation-timing-function: cubic-bezier(.12, 0, .39, 0); } }
+@keyframes flap { 0%, 100% { transform: none; animation-timing-function: cubic-bezier(.61, 1, .88, 1); } 25% { transform: rotate(calc(var(--way) * -5deg)); animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 75% { transform: rotate(calc(var(--way) * 5deg)); animation-timing-function: cubic-bezier(.12, 0, .39, 0); } }
+@keyframes sway { 0%, 100% { transform: none; animation-timing-function: cubic-bezier(.61, 1, .88, 1); } 25% { transform: rotate(1.2deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1); } 75% { transform: rotate(-1.2deg); animation-timing-function: cubic-bezier(.12, 0, .39, 0); } }
+.twinkle { animation: twinkle 3.6s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .05; } }
+.rise { animation: rise .8s var(--ease-wing) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* The first words of a page only move. Text that starts invisible reaches the
+   visitor, and a search engine's measurement, a second or two later. */
+.lift { animation: lift .8s var(--ease-wing) both; animation-delay: var(--d, 0ms); }
+@keyframes lift { from { transform: translateY(18px); } to { transform: none; } }
+
+/* Baaz lands on the edge of a page, and what he brought falls after him. */
+.perch { animation: perch .9s var(--ease-wing) both; }
+@keyframes perch { from { transform: translateY(-70px); } }
+.drop { animation: drop .85s both; animation-delay: calc(var(--i) * 130ms + 150ms); }
+@keyframes drop { 0% { transform: translateY(-480px); animation-timing-function: cubic-bezier(.5, 0, .9, .6); } 58% { transform: none; animation-timing-function: ease-out; } 74% { transform: translateY(-16px); animation-timing-function: ease-in; } 100% { transform: none; } }
+
+.fill-up { transform-box: fill-box; transform-origin: 0 50%; animation: fill-up 1.3s var(--ease-wing) both; animation-delay: calc(var(--i) * 160ms + 350ms); }
+@keyframes fill-up { from { transform: scaleX(.07); } }
+
+.menu:popover-open { animation: open .26s var(--ease-wing); }
+@keyframes open { from { opacity: 0; transform: translateY(-14px) scale(.96); } }
+
+/* The bars of the sound when only the sound is wanted. */
+.equal { animation: equal .7s ease-in-out infinite alternate; }
+@keyframes equal { from { transform: scaleY(.12); } to { transform: scaleY(1); } }
+
+/* The slider of the race: one feather-light track, a handle that is easy to grab. */
+.slider { appearance: none; height: 44px; background: none; cursor: pointer; }
+.slider::-webkit-slider-runnable-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--color-amber) var(--at), var(--color-night-3) 0); }
+.slider::-moz-range-track { height: 10px; border-radius: 9px; background: linear-gradient(90deg, var(--color-amber) var(--at), var(--color-night-3) 0); }
+.slider::-webkit-slider-thumb { appearance: none; margin-top: -9px; width: 28px; height: 28px; border-radius: 50%; border: 6px solid var(--color-amber); background: var(--color-night); transition: transform .2s var(--ease-wing); }
+.slider::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; border: 6px solid var(--color-amber); background: var(--color-night); }
+.slider:hover::-webkit-slider-thumb { transform: scale(1.14); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-glide] { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/* Long reading pages: guide, privacy, release notes. */
+.prose { max-width: 72ch; }
+.prose h2 { margin: 2.2em 0 .5em; font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.prose h3 { margin: 1.7em 0 .4em; font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
+.prose p, .prose ul, .prose ol { margin: .8em 0; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin: .35em 0; padding-left: .2em; }
+.prose li::marker { color: var(--color-ember); font-weight: 700; }
+.prose a { color: var(--color-ember); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.prose code { padding: .12em .4em; border-radius: 6px; background: var(--color-sand); font-size: .88em; overflow-wrap: anywhere; }

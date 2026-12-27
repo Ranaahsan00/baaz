@@ -1,0 +1,227 @@
+# Builds Baaz for every system and publishes it as a GitHub release.
+#
+#   node scripts/release.mjs 1.1.0     on your computer does everything needed
+#
+# "Run workflow" on the Actions page builds the same without publishing: the
+# files are then attached to the run.
+#
+# Optional settings of the repository (docs/STRUCTURE.md explains them):
+#   variable BAAZ_SITE            address of the website, for the app's links
+#   secret   ANDROID_KEYSTORE     the key that signs the APK: scripts/android-key.mjs
+#   secret   ANDROID_PASSWORD     its password
+#   secret   AMO_ISSUER           key of a free Mozilla account, so that Firefox
+#   secret   AMO_SECRET           accepts the extension
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BAAZ_SITE: ${{ vars.BAAZ_SITE }}
+  CARGO_TERM_COLOR: always
+
+jobs:
+  extension:
+    name: Browser extension
+    runs-on: ubuntu-latest
+    env:
+      AMO_ISSUER: ${{ secrets.AMO_ISSUER }}
+      AMO_SECRET: ${{ secrets.AMO_SECRET }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag and the version in the files must agree
+        if: startsWith(github.ref, 'refs/tags/')
+        run: node scripts/release.mjs --check "$GITHUB_REF_NAME"
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: extension/package-lock.json }
+      - run: npm ci && npm run types && npm run build
+        working-directory: extension
+      - run: |
+          mkdir files
+          cp extension/dist/baaz-chrome-*.zip files/Baaz-Extension-Chrome.zip
+          cp extension/dist/baaz-store-*.zip files/Baaz-Extension-ChromeStore.zip
+          cp extension/dist/baaz-firefox-*.zip files/Baaz-Extension-Firefox.zip
+      - name: Have Mozilla sign the Firefox version
+        if: startsWith(github.ref, 'refs/tags/') && env.AMO_ISSUER != ''
+        continue-on-error: true
+        run: |
+          npx --yes web-ext@10 sign --channel unlisted --source-dir extension/dist/firefox --artifacts-dir signed --api-key "$AMO_ISSUER" --api-secret "$AMO_SECRET"
+          cp signed/*.xpi files/Baaz-Extension-Firefox.xpi
+      - uses: actions/upload-artifact@v7
+        with: { name: Baaz-Extension, path: files }
+      # The app carries the extension inside, so that it can save it for the user.
+      - uses: actions/upload-artifact@v7
+        with: { name: inside, path: extension/dist/chrome }
+
+  windows:
+    name: Windows
+    needs: extension
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: inside, path: extension/dist/chrome }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+        working-directory: app
+      - run: npx tauri build --bundles nsis
+        working-directory: app
+      - shell: bash
+        run: |
+          mkdir files
+          cp target/release/bundle/nsis/*-setup.exe files/Baaz-Windows-Setup.exe
+          cp target/release/baaz.exe files/Baaz-Windows-Portable.exe
+      - uses: actions/upload-artifact@v7
+        with: { name: Baaz-Windows, path: files }
+
+  mac:
+    name: Mac
+    needs: extension
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: inside, path: extension/dist/chrome }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-apple-darwin,x86_64-apple-darwin" }
+      - uses: Swatinem/rust-cache@v2
+      - run: npm ci
+        working-directory: app
+      # One app for Apple and Intel chips. Making the DMG sometimes fails when
+      # the machine is busy, so it gets a second try.
+      - run: npx tauri build --target universal-apple-darwin --bundles dmg || npx tauri bundle --target universal-apple-darwin --bundles dmg
+        working-directory: app
+      - run: |
+          mkdir files
+          cp target/universal-apple-darwin/release/bundle/dmg/*.dmg files/Baaz-Mac.dmg
+      - uses: actions/upload-artifact@v7
+        with: { name: Baaz-Mac, path: files }
+
+  linux:
+    name: Linux ${{ matrix.arch }}
+    needs: extension
+    runs-on: ${{ matrix.machine }}
+    # Built on an older Ubuntu, so that it runs on that and everything newer.
+    container: ubuntu:22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, machine: ubuntu-latest, bundles: "appimage,deb,rpm" }
+          - { arch: ARM, machine: ubuntu-24.04-arm, bundles: deb }
+    env:
+      APPIMAGE_EXTRACT_AND_RUN: 1
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - run: |
+          apt-get update
+          apt-get install -y build-essential ca-certificates curl desktop-file-utils file git libayatana-appindicator3-dev libdbus-1-dev librsvg2-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev patchelf pkg-config wget xdg-utils
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: inside, path: extension/dist/chrome }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { key: "${{ matrix.arch }}" }
+      - run: npm ci
+        working-directory: app
+      - run: npx tauri build --bundles ${{ matrix.bundles }}
+        working-directory: app
+      - shell: bash
+        run: |
+          mkdir files
+          cd target/release/bundle
+          if [ "${{ matrix.arch }}" = ARM ]; then
+            cp deb/*.deb ../../../files/Baaz-Linux-ARM.deb
+          else
+            cp deb/*.deb ../../../files/Baaz-Linux.deb
+            cp rpm/*.rpm ../../../files/Baaz-Linux.rpm
+            cp appimage/*.AppImage ../../../files/Baaz-Linux.AppImage
+          fi
+      - uses: actions/upload-artifact@v7
+        with: { name: "Baaz-Linux-${{ matrix.arch }}", path: files }
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+      ANDROID_PASSWORD: ${{ secrets.ANDROID_PASSWORD }}
+      NDK: 28.2.13676358
+    steps:
+      # Android only updates an app that is signed with the same key as before.
+      # Without the key a published APK could never be updated, so there is none.
+      - name: Is the signing key here?
+        id: key
+        run: |
+          if [ -n "$ANDROID_KEYSTORE" ] || [ "$GITHUB_REF_TYPE" != tag ]; then echo "go=yes" >> "$GITHUB_OUTPUT"
+          else echo "::warning::This release has no APK. Run 'node scripts/android-key.mjs' once on your computer, then release again."; fi
+      - uses: actions/checkout@v7
+        if: steps.key.outputs.go
+      - uses: actions/setup-node@v7
+        if: steps.key.outputs.go
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: actions/setup-java@v6
+        if: steps.key.outputs.go
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.key.outputs.go
+        with: { targets: "aarch64-linux-android,armv7-linux-androideabi" }
+      - uses: Swatinem/rust-cache@v2
+        if: steps.key.outputs.go
+      - if: steps.key.outputs.go
+        run: |
+          (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK" "platforms;android-37.0" > /dev/null
+          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
+      - name: Put the signing key in place
+        if: steps.key.outputs.go && env.ANDROID_KEYSTORE != ''
+        working-directory: app/src-tauri/gen/android
+        run: |
+          echo "$ANDROID_KEYSTORE" | base64 --decode > baaz.jks
+          printf 'storeFile=baaz.jks\npassword=%s\nkeyAlias=baaz\n' "$ANDROID_PASSWORD" > keystore.properties
+      - if: steps.key.outputs.go
+        run: npm ci
+        working-directory: app
+      - if: steps.key.outputs.go
+        run: npx tauri android build --apk --split-per-abi --target aarch64 armv7
+        working-directory: app
+      - if: steps.key.outputs.go
+        run: |
+          mkdir files
+          cd app/src-tauri/gen/android/app/build/outputs/apk
+          cp arm64/release/*.apk "$GITHUB_WORKSPACE/files/Baaz-Android.apk"
+          cp arm/release/*.apk "$GITHUB_WORKSPACE/files/Baaz-Android-32bit.apk"
+      - uses: actions/upload-artifact@v7
+        if: steps.key.outputs.go
+        with: { name: Baaz-Android, path: files }
+
+  publish:
+    name: Publish
+    needs: [extension, windows, mac, linux, android]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { pattern: "Baaz-*", path: files, merge-multiple: true }
+      - run: |
+          node scripts/release.mjs --notes "$GITHUB_REF_NAME" > notes.md
+          cd files && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      # The names of the files never change: the website links to them.
+      - run: gh release create "$GITHUB_REF_NAME" files/* --verify-tag --title "Baaz ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

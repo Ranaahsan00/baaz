@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "website", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--prefix", "website"], "port": 3100 },
+    { "name": "app-demo", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--prefix", "app", "--", "--mode", "demo"], "port": 5173 }
+  ]
+}

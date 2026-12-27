@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ur-Latn">
+<meta charset="utf-8">
+<title>Baaz: mukammal structure, aur IDM ka poora jaiza</title>
+<link rel="stylesheet" href="style.css">
+
+<section class="page cover">
+  <div class="wing" data-wing></div>
+  <div class="brand"><img src="../../brand/mark.svg" alt="">Baaz</div>
+  <h1>IDM ki har cheez, aur us ki jagah Baaz</h1>
+  <p>IDM ka poora jaiza button by button, aur hamare apne free download manager ka mukammal structure: Windows, Mac, Linux, Android, browser extension aur website.</p>
+  <div class="foot"><span>Version 1.0.0</span><span>26 December 2026</span><span>Roman Urdu</span></div>
+</section>
+
+<section class="page">
+  <h1>Aik nazar mein</h1>
+  <p class="lead">Is document ke do hisse hain. Pehle mein IDM ki har cheez hai, aur saath likha hai ke Baaz mein wohi kaam kahan hota hai. Doosre mein Baaz ka apna structure hai: kaun sa folder kya karta hai, file kaise aati hai, aur sab kuch GitHub aur Vercel par kaise daalna hai.</p>
+  <h2>Kya kya bana hai</h2>
+  <table class="folders">
+    <tr><th>Cheez</th><th>Folder</th><th>Haalat</th></tr>
+    <tr><td>Windows app (EXE)</td><td><code>app</code></td><td>Tayyar. Isi computer par bana kar aur chala kar dekha.</td></tr>
+    <tr><td>Android app (APK)</td><td><code>app</code></td><td>Tayyar. Android 14 ke emulator par install kar ke dekha, 64-bit phones wali asli APK bhi.</td></tr>
+    <tr><td>Mac aur Linux app</td><td><code>app</code></td><td>Code wohi hai. In ki files GitHub ki machines banati hain; yahan Mac ya Linux nahin tha, is liye in par abhi chala kar nahin dekha.</td></tr>
+    <tr><td>Browser extension</td><td><code>extension</code></td><td>Tayyar. Chrome, Edge, Brave, Opera ke liye aik, Firefox ke liye aik. Edge aur Chrome mein har button chala kar dekha.</td></tr>
+    <tr><td>Website</td><td><code>website</code></td><td>Tayyar. Sirf Vercel par daalna baqi hai.</td></tr>
+    <tr><td>Sikhane wali video</td><td><code>video</code></td><td>Tayyar, 1 minute 45 second. Website par lagi hui hai.</td></tr>
+    <tr><td>Khud ba khud release</td><td><code>.github</code></td><td>Likha hua hai. Pehli dafa GitHub par push karne se chalega.</td></tr>
+  </table>
+  <h2>Fehrist</h2>
+  <ol class="toc" data-toc></ol>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="IDM kya hai aur kaise kaam karta hai"><b>Pehla hissa: IDM</b>IDM kya hai</h1>
+  <p class="lead">Internet Download Manager, yani IDM, Tonec ka Windows software hai. Browser file ko aik connection se laata hai; IDM usi file ko hisson mein baant kar sab hisse aik saath laata hai.</p>
+  <div class="gap"></div>
+  <figure>
+    <div data-segments></div>
+    <figcaption>Aik file, chaar connections. Upar: shuru mein. Beech mein: pehla hissa jaldi khatam ho gaya. Neeche: us connection ne sab se bare baqi hisse ka aadha utha liya, is liye koi connection khaali nahin baithta.</figcaption>
+  </figure>
+  <div class="gap"></div>
+  <p>Bohat se servers har connection ki speed par had lagate hain. Aik connection 1 MB/s de raha ho to aath connections milkar 8 MB/s de sakte hain, agar aap ki line itni hai. Is tareeqe ko dynamic segmentation kehte hain, aur yehi IDM ki asal taqat hai. Doosri bari cheez resume hai: bijli jaye ya internet toote, file wahin se aage chalti hai.</p>
+  <div class="cols gap">
+    <div>
+      <h2>IDM ke facts</h2>
+      <table class="two">
+        <tr><td>Naya version</td><td>6.43 Build 21, 19 December 2026</td></tr>
+        <tr><td>Chalta hai</td><td>Sirf Windows 7, 8, 10 aur 11</td></tr>
+        <tr><td>Installer</td><td>Taqreeban 10 MB</td></tr>
+        <tr><td>Trial</td><td>30 din</td></tr>
+        <tr><td>Qeemat, aik PC</td><td>3,270 rupay saalana, ya 6,800 rupay hamesha ke liye</td></tr>
+        <tr><td>Links</td><td>HTTP, HTTPS, FTP, MMS</td></tr>
+        <tr><td>Zabanein</td><td>Taqreeban 30</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Kahan kami hai</h2>
+      <ul>
+        <li>Mac, Linux aur phone ke liye kuch nahin.</li>
+        <li>30 din baad paise maangta hai. Log crack dhoondte hain, aur crack ke saath aksar virus aata hai.</li>
+        <li>Screen purane andaz ki hai: chhoti table aur bohat si khirkiyan. Aisi koi jagah nahin jo aik nazar mein bataye ke is waqt sab mila kar kya ho raha hai.</li>
+        <li>Code band hai. Andar kya hota hai, koi dekh nahin sakta.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small gap">Yeh facts IDM ki apni website se 26 December 2026 ko liye gaye. Links aakhri page par hain.</p>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="IDM ki har cheez aur Baaz mein us ki jagah"><b>IDM ki har cheez, 1</b>Main window</h1>
+  <p>Teesre column mein likha hai ke Baaz mein wohi kaam kahan hota hai. <span class="y">Haan</span> ka matlab barabar, <span class="b">Behtar</span> ka matlab us se aage, aur <span class="n">Abhi nahin</span> ka matlab saaf saaf nahin.</p>
+  <div class="gap"></div>
+  <table class="three">
+    <tr><th>IDM mein</th><th>Kya karta hai</th><th>Baaz mein</th></tr>
+    <tr><td>Add URL</td><td>Link likh kar download shuru karna. Pehle wale links ki list, aur login ke liye “Use authorization”.</td><td><span class="b">Behtar.</span> Dashboard par bara Paste button. Aik link ho ya sau, wohi jagah. Login More options mein.</td></tr>
+    <tr><td>Resume, Stop, Stop All</td><td>Chalana aur rokna.</td><td><span class="y">Haan.</span> Har file par Start aur Pause, sab ke liye Pause all aur Resume all.</td></tr>
+    <tr><td>Delete, Delete Completed</td><td>List se hatana. Doosra button sirf paid version mein.</td><td><span class="y">Haan.</span> Remove file ko recycle bin mein bhejta hai. “Clear finished from the list” sab ke liye free.</td></tr>
+    <tr><td>Options</td><td>Settings, nau tabs mein.</td><td><span class="y">Haan.</span> Settings, saat saaf hisson mein. Tafseel aage hai.</td></tr>
+    <tr><td>Scheduler</td><td>Waqt par chalna.</td><td><span class="y">Haan.</span> Queues ki screen.</td></tr>
+    <tr><td>Start Queue, Stop Queue</td><td>Poori qataar chalana ya rokna.</td><td><span class="y">Haan.</span> Har queue ka apna Start aur Stop.</td></tr>
+    <tr><td>Grabber</td><td>Poori website se files dhoondna.</td><td><span class="y">Haan.</span> Site grabber.</td></tr>
+    <tr><td>Categories ka darakht</td><td>Compressed, Documents, Music, Programs, Video. Apni category: naam, folder, file types, aur “sirf in sites se”.</td><td><span class="y">Haan.</span> Baayein taraf, saath mein ginti. Apni category mein types aur websites dono.</td></tr>
+    <tr><td>Files ki list</td><td>Naam, size, status, baqi waqt, speed, aakhri koshish, description. Queue ka nishan “Q”.</td><td><span class="b">Behtar.</span> Har file mein us ke hisse chalte dikhte hain. Search, filter aur sort bhi.</td></tr>
+    <tr><td>Toolbar ka rang roop</td><td>Skins, bare ya chhote buttons, columns chunna.</td><td><span class="n">Abhi nahin.</span> Light, dark, ya system ke mutabiq.</td></tr>
+    <tr><td>Tray icon</td><td>Ghari ke paas chhota nishan.</td><td><span class="y">Haan.</span> Wahin se sab rokna, chalana aur speed ki had.</td></tr>
+    <tr><td>Tell a Friend</td><td>Dost ko email.</td><td><span class="n">Nahin,</span> is ki zaroorat nahin. Finished file ko Share kar sakte hain (phone).</td></tr>
+    <tr><td>Dashboard</td><td>IDM mein nahin hai.</td><td><span class="b">Naya.</span> Kul speed, chalti files, 14 din ka chart, aur baaz ka par jo bharta jata hai.</td></tr>
+  </table>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>IDM ki har cheez, 2</b>Download shuru karne ke tareeqe</h1>
+  <table class="three">
+    <tr><th>IDM mein</th><th>Kya karta hai</th><th>Baaz mein</th></tr>
+    <tr><td>Browser mein click</td><td>Extension click pakar leti hai. Alt dabane se browser hi rakhta hai, Ctrl se IDM zaroor leta hai.</td><td><span class="y">Haan.</span> Click par chhoti window: naam, size, folder. Alt yahan bhi chalta hai. Zaroor lena ho to right click.</td></tr>
+    <tr><td>Video par button</td><td>“Download this video”, phir qualities ki list.</td><td><span class="b">Behtar.</span> Har quality ke saath size bhi, aur MP3 bhi wahin.</td></tr>
+    <tr><td>Right click</td><td>“Download with IDM”, aur chune hue ya sab links.</td><td><span class="y">Haan.</span> Aik link, chune hue links, poore page ke links, ya page ki video.</td></tr>
+    <tr><td>Copy kiya hua link</td><td>Clipboard par nazar rakhta hai.</td><td><span class="y">Haan.</span> “Notice copied links”. Pehle se band hai, taake tang na kare.</td></tr>
+    <tr><td>Drop target</td><td>Chhota nishan jis par link khainch kar chhorte hain.</td><td><span class="b">Behtar.</span> “Small floating window”: links leti hai aur speed bhi dikhati hai.</td></tr>
+    <tr><td>Batch download</td><td>Ginti wali files, jaise photo*.jpg, 1 se 100.</td><td><span class="b">Behtar.</span> <code>photo[1-200].jpg</code>, <code>[a-f]</code>, <code>{hd,sd}</code>, sab seedha link mein.</td></tr>
+    <tr><td>Import, Export</td><td>Links ki file, .ef2, clipboard se.</td><td><span class="y">Haan.</span> IDM ki .ef2, text file, aur Baaz ka apna backup.</td></tr>
+    <tr><td>Command line</td><td>Doosre programs aur scripts ke liye.</td><td><span class="y">Haan.</span> Wohi huroof, neeche dekhein.</td></tr>
+    <tr><td>Phone se Share</td><td>IDM mein nahin.</td><td><span class="b">Naya.</span> YouTube ya kisi bhi app mein Share, phir Baaz.</td></tr>
+  </table>
+  <h2>Command line</h2>
+  <div class="cols">
+    <table class="two">
+      <tr><th>IDM</th><th>Baaz</th></tr>
+      <tr><td>/d link</td><td><code>/d</code> ya <code>--url</code></td></tr>
+      <tr><td>/p folder</td><td><code>/p</code> ya <code>--dir</code></td></tr>
+      <tr><td>/f naam</td><td><code>/f</code> ya <code>--name</code></td></tr>
+      <tr><td>/n bina pooche</td><td><code>/n</code> ya <code>--silent</code></td></tr>
+    </table>
+    <table class="two">
+      <tr><th>IDM</th><th>Baaz</th></tr>
+      <tr><td>/a queue mein daalna</td><td><code>/a</code> ya <code>--later</code></td></tr>
+      <tr><td>/s queue chalana</td><td><code>/s</code> ya <code>--start-queue</code></td></tr>
+      <tr><td>/q ke baad band</td><td><code>/q</code> ya <code>--quit</code></td></tr>
+      <tr><td>/h modem kaatna</td><td><span class="n">Nahin</span></td></tr>
+    </table>
+  </div>
+  <pre>baaz.exe /d https://example.com/file.zip /p "D:\Kaam" /f mera.zip /n</pre>
+  <p class="small gap">Website ya kisi doosri app se bhi: <code>baaz://add?url=https://example.com/file.zip</code>. Aise link se Baaz hamesha pehle poochta hai.</p>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>IDM ki har cheez, 3</b>Khirkiyan: pehle, dauran, baad mein</h1>
+  <table class="three">
+    <tr><th>IDM mein</th><th>Kya hota hai</th><th>Baaz mein</th></tr>
+    <tr><td>Download File Info</td><td>Shuru hone se pehle: link, category, folder, description. Buttons: Download Later, Start Download, Cancel.</td><td><span class="y">Haan.</span> “Add download”: naam, size, category, queue, folder, aur disk par kitni jagah hai. Buttons: Later, Download.</td></tr>
+    <tr><td>Preview ZIP</td><td>Download se pehle ZIP ke andar dekhna.</td><td><span class="y">Haan.</span> Details mein “Look inside”.</td></tr>
+    <tr><td>Progress window</td><td>Status, size, aa chuki, speed, baqi waqt, resume hota hai ya nahin, aur har connection ka chart.</td><td><span class="y">Haan.</span> Details mein yeh sab. Har file ke liye alag window nahin khulti.</td></tr>
+    <tr><td>Speed Limiter tab</td><td>Sirf is file ki speed ki had.</td><td><span class="y">Haan.</span> Details mein “Speed limit for this file”.</td></tr>
+    <tr><td>Options on completion</td><td>Khatam hone par: message, computer band, waghera.</td><td><span class="y">Haan.</span> Queue mein: Baaz band, sleep, ya shut down. Pehle 60 second ginti hoti hai, rok sakte hain.</td></tr>
+    <tr><td>Download Complete</td><td>Open, Open with, Open folder, aur “dobara na dikhayein”.</td><td><span class="y">Haan.</span> System ki notification. List mein Open aur Show in folder.</td></tr>
+    <tr><td>Properties</td><td>Folder, link, page, description, login, aur link badalna.</td><td><span class="y">Haan.</span> Details: naam badalna, folder, category, queue, connections, note.</td></tr>
+    <tr><td>Purana link badalna</td><td>Expire ho jaye to naya link de kar wahin se chalna.</td><td><span class="y">Haan.</span> “Use a new link”. Jo hissa aa chuka hai woh rehta hai.</td></tr>
+    <tr><td>Checksum</td><td>IDM ki kisi page par nahin mila.</td><td><span class="b">Naya.</span> MD5, SHA-1, SHA-256. File mukammal aur asli hai ya nahin, Baaz khud dekhta hai.</td></tr>
+  </table>
+  <figure class="gap">
+    <img src="../../website/public/shots/downloads.webp" alt="" style="width: 132mm; margin: 0 auto">
+    <figcaption style="text-align: center">Baaz ki Downloads screen. Har file ki patti mein rangeen tukre woh hisse hain jo aa chuke hain.</figcaption>
+  </figure>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>IDM ki har cheez, 4</b>Options ke nau tabs</h1>
+  <table class="three">
+    <tr><th>IDM ka tab</th><th>Us mein kya hai</th><th>Baaz mein</th></tr>
+    <tr><td>General</td><td>Kin browsers se jurna hai, browser add karna, keys, Windows ke saath shuru hona, clipboard.</td><td><span class="y">Haan.</span> Settings, General aur Browser. Browser aik code milane se jurta hai.</td></tr>
+    <tr><td>File types</td><td>Kaun si files khud leni hain; kin sites ya links se nahin leni.</td><td><span class="y">Haan.</span> Types ki list, “Never on these websites”, aur chhoti files browser par chhorna.</td></tr>
+    <tr><td>Connection</td><td>Kitne connections, kis server ke liye kitne, aur download limits (jaise 4 ghante mein 150 MB).</td><td><span class="y">Haan.</span> 1 se 32 connections; har file ke liye alag bhi. “Limit the data”: itne MB itne ghanton mein. Jo server zyada connections mana kare wahan Baaz khud kam kar leta hai.</td></tr>
+    <tr><td>Save to</td><td>Har category ka folder, aur aarzi files ka folder.</td><td><span class="y">Haan.</span> Har category ka folder. Aarzi folder ki zaroorat nahin: adhoori file apni hi jagah par rehti hai.</td></tr>
+    <tr><td>Downloads</td><td>Kaun si khirkiyan dikhani hain, file pehle se ho to kya karna hai, user agent, virus checker.</td><td><span class="y">Haan.</span> “Ask before each download”, Keep both, Replace ya Do not download, browser ka naam, aur virus scan us antivirus se jo computer mein pehle se hai.</td></tr>
+    <tr><td>Proxy / Socks</td><td>System ka proxy, script, HTTP, HTTPS, FTP, SOCKS; kin addresses par nahin; FTP PASV.</td><td><span class="y">Haan,</span> system ya apna HTTP, HTTPS ya SOCKS5 proxy, aur “Not for these addresses”. <span class="n">Abhi nahin:</span> proxy script (PAC), aur FTP proxy ke zariye.</td></tr>
+    <tr><td>Site Logins</td><td>Websites ke naam aur password.</td><td><span class="b">Behtar.</span> Password file mein nahin, system ke apne password store mein rehte hain.</td></tr>
+    <tr><td>Dial Up / VPN</td><td>Modem se call milana, dobara milana.</td><td><span class="n">Nahin.</span> Dial-up ab koi istemal nahin karta.</td></tr>
+    <tr><td>Sounds</td><td>Har waqia ki alag awaz.</td><td><span class="y">Haan,</span> khatam hone par aik chhoti awaz, on ya off.</td></tr>
+  </table>
+  <h2>Baqi chhoti cheezein</h2>
+  <table class="three">
+    <tr><td>Quick Update</td><td>Naye version ki ittila.</td><td><span class="y">Haan.</span> GitHub se dekhta hai, on ya off.</td></tr>
+    <tr><td>Logins ki qisam</td><td>Basic, Negotiate, NTLM, Kerberos.</td><td><span class="y">Haan,</span> Basic aur browser ke cookies. <span class="n">Abhi nahin:</span> NTLM aur Kerberos, jo sirf bari companies mein hote hain.</td></tr>
+    <tr><td>Zabanein</td><td>Taqreeban 30.</td><td>English aur Roman Urdu.</td></tr>
+    <tr><td>Portable copy</td><td>IDM ki kisi page par nahin mili.</td><td><span class="b">Naya.</span> USB par le jayein: aik EXE aur <code>baaz-data</code> naam ka folder.</td></tr>
+  </table>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>IDM ki har cheez, 5</b>Scheduler aur Site grabber</h1>
+  <div class="cols">
+    <div>
+      <h2>Scheduler</h2>
+      <table class="two">
+        <tr><th>IDM mein</th><th>Baaz mein</th></tr>
+        <tr><td>Shuru aur band hone ka waqt</td><td><span class="y">Haan.</span> Start at, Stop at</td></tr>
+        <tr><td>Aik dafa ya chune hue din</td><td><span class="y">Haan.</span> Only once, ya din</td></tr>
+        <tr><td>“Later” wali files</td><td><span class="y">Haan,</span> queue ke saath khud chalti hain</td></tr>
+        <tr><td>Aik waqt mein kitni files</td><td><span class="y">Haan,</span> har queue ki alag</td></tr>
+        <tr><td>Kai queues, tarteeb badalna</td><td><span class="y">Haan.</span> Main, Night, aur apni</td></tr>
+        <tr><td>Synchronisation: file badle to dobara lana</td><td><span class="y">Haan.</span> “Keep up to date”: har ghante, din ya haftay</td></tr>
+        <tr><td>Nakaam ho to kitni koshishein</td><td><span class="y">Haan,</span> pehle se 10</td></tr>
+        <tr><td>Computer band, sleep</td><td><span class="y">Haan</span></td></tr>
+        <tr><td>Soya computer jagana</td><td><span class="n">Abhi nahin</span></td></tr>
+        <tr><td>Aakhir mein koi file kholna</td><td><span class="n">Abhi nahin</span></td></tr>
+        <tr><td>Modem kaatna</td><td><span class="n">Nahin</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Site grabber</h2>
+      <table class="two">
+        <tr><th>IDM mein</th><th>Baaz mein</th></tr>
+        <tr><td>Shuru ka page</td><td><span class="y">Haan</span></td></tr>
+        <tr><td>Kitne links aage tak</td><td><span class="y">Haan,</span> teen clicks tak</td></tr>
+        <tr><td>Sirf isi website par</td><td><span class="y">Haan</span></td></tr>
+        <tr><td>Templates: tasveerein, video, awaz</td><td><span class="y">Haan,</span> file types aik click se</td></tr>
+        <tr><td>Kaun se links lene ya chhorne hain</td><td><span class="y">Haan.</span> Only links with, Skip links with</td></tr>
+        <tr><td>Aik jaisi files chhupana</td><td><span class="y">Haan,</span> khud ba khud</td></tr>
+        <tr><td>Login wale pages</td><td>Browser se “all links”, jo aap ka login saath laata hai</td></tr>
+        <tr><td>Size ki had, project save karna</td><td><span class="n">Abhi nahin</span></td></tr>
+        <tr><td>Poori site offline parhna</td><td><span class="n">Abhi nahin</span></td></tr>
+        <tr><td>JavaScript wale pages</td><td><span class="n">Abhi nahin;</span> wahan extension se links lein</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="cols gap">
+    <figure><img src="../../website/public/shots/queues.webp" alt=""><figcaption>Night queue: raat ko chalti hai, subah computer band karti hai.</figcaption></figure>
+    <figure><img src="../../website/public/shots/grabber.webp" alt=""><figcaption>Grabber: page do, files ki list lo, jo chahiye woh chuno.</figcaption></figure>
+  </div>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>IDM ki har cheez, 6</b>Video, har quality mein</h1>
+  <p class="lead">IDM ki sab se mashhoor cheez: video par button, aur us ke andar qualities ki list. Baaz mein yeh computer aur phone dono par hai, aur har quality ka size pehle se likha hota hai.</p>
+  <figure class="gap"><img src="../../website/public/shots/video.webp" alt="" style="width: 150mm; margin: 0 auto"></figure>
+  <div class="gap"></div>
+  <table class="three">
+    <tr><th>IDM mein</th><th>Kya karta hai</th><th>Baaz mein</th></tr>
+    <tr><td>Video panel</td><td>Browser mein video par button.</td><td><span class="y">Haan.</span> Extension ka button, ya link Video screen mein paste karein.</td></tr>
+    <tr><td>Quality chunna</td><td>Panel mein qualities ki list.</td><td><span class="b">Behtar.</span> 144p se 4K aur 8K tak, jitni site par hon, har aik size ke saath.</td></tr>
+    <tr><td>Awaz aur tasveer jorna</td><td>MP4 ya MKV mein jorta hai.</td><td><span class="y">Haan.</span> MP4 ya MKV, FFmpeg se.</td></tr>
+    <tr><td>TS se MP4</td><td>Tukron wali video ko MP4 banata hai.</td><td><span class="y">Haan.</span> HLS aur DASH dono.</td></tr>
+    <tr><td>Sirf awaz</td><td>Audio stream.</td><td><span class="b">Behtar.</span> MP3 320, 192, 128, ya asli awaz bina dobara banaye. Naam aur fankar file ke andar.</td></tr>
+    <tr><td>Subtitles, playlists</td><td>IDM ki kisi page par nahin mile.</td><td><span class="b">Naya.</span> Zaban chunein; poori playlist aik saath.</td></tr>
+    <tr><td>Login wali videos</td><td>Browser ke cookies.</td><td><span class="y">Haan.</span> Pehle bina login ke koshish; sirf aap ke kehne par login.</td></tr>
+  </table>
+  <p class="small gap">Copy protection (DRM) wali films, jaise Netflix, na IDM laata hai na Baaz. YouTube ki apni sharten download ki ijazat nahin detin; wohi video lein jis ka haq aap ke paas ho.</p>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>IDM ki har cheez, 7</b>Hisaab: kahan barabar, kahan aage, kahan peechay</h1>
+  <p class="lead">Imandari se. Jo cheez nahin hai woh bhi likhi hai, taake baad mein hairani na ho.</p>
+  <div class="cols gap">
+    <div>
+      <h2>Barabar</h2>
+      <ul>
+        <li>File ke hisse, aik saath 32 tak, aur hisson ki khud taqseem</li>
+        <li>Bijli jane ke baad wahin se aage</li>
+        <li>Browser ki downloads khud lena, right click, sab links</li>
+        <li>HTTP, HTTPS aur FTP links</li>
+        <li>Queues, waqt, din, aur aakhir mein shut down</li>
+        <li>Speed ki had aur data ki had</li>
+        <li>Categories, apne folders, apne rules</li>
+        <li>Site grabber aur ginti wale links</li>
+        <li>Logins, cookies, proxy, SOCKS5</li>
+        <li>ZIP ke andar jhaankna, virus scan, link badalna</li>
+        <li>Command line, import aur export</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Aage</h2>
+      <ul>
+        <li>Mac, Linux aur Android par bhi</li>
+        <li>Hamesha free: na trial, na ads, na account</li>
+        <li>Zinda dashboard</li>
+        <li>Har quality ka size, subtitles, playlists</li>
+        <li>Phone mein Share se download</li>
+        <li>Checksum se file ki jaanch</li>
+        <li>Portable copy USB ke liye</li>
+        <li>Password system ke password store mein</li>
+        <li>Roman Urdu</li>
+        <li>Code sab ke liye khula</li>
+      </ul>
+    </div>
+  </div>
+  <h2>Peechay, abhi</h2>
+  <table class="two">
+    <tr><td>NTLM, Kerberos login</td><td>Sirf bari companies ke andar chahiye hota hai.</td></tr>
+    <tr><td>Poori website offline</td><td>Grabber files laata hai, pages ko offline parhne layaq nahin banata.</td></tr>
+    <tr><td>Proxy script (PAC)</td><td>System ka proxy aur apna proxy chalta hai, script nahin.</td></tr>
+    <tr><td>Soya computer jagana</td><td>Raat ki queue ke liye computer jaagta rehna chahiye.</td></tr>
+    <tr><td>30 zabanein, skins</td><td>Do zabanein; light aur dark.</td></tr>
+    <tr><td>MMS, dial-up</td><td>Jaan boojh kar nahin: yeh cheezein ab istemal nahin hotin.</td></tr>
+  </table>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="Baaz ki pehchan aur screens"><b>Doosra hissa: Baaz</b>Naam, nishan aur dashboard</h1>
+  <p class="lead">Baaz asman se seedha apne nishane par jhapatta hai, aur khaali haath nahin aata. Nishan mein baaz neeche ko gota laga raha hai, aur us ki shakal download ka teer banati hai.</p>
+  <figure class="gap"><img src="../../website/public/shots/home.webp" alt=""><figcaption>Dashboard. Daayein taraf ke par mein 16 pankh hain; har pankh file ka aik hissa hai jo rang se bharta jata hai. Par poora sunehra, matlab file aa gayi.</figcaption></figure>
+  <div class="cols gap">
+    <div>
+      <h3>Naam kyun badla</h3>
+      <p>“IDM” Tonec ka naam hai; us naam se software ya website banana un ke haq ke khilaf hota. Baaz apna naam, apna nishan aur apna code hai. Code mein IDM ka kuch nahin.</p>
+    </div>
+    <div>
+      <h3>Naam aur badalna ho to</h3>
+      <p>Pehli release se pehle batayein, saare naam aik saath badal jate hain. App ki pehchan <code>app.baaz.dm</code> release ke baad na badlein, warna phone usay nayi app samjhega.</p>
+    </div>
+  </div>
+  <h2>Rang aur likhai</h2>
+  <div class="swatches">
+    <div><i style="background: #ffb020"></i><b>Amber</b>#FFB020</div>
+    <div><i style="background: #8a4b00"></i><b>Ember</b>#8A4B00</div>
+    <div><i style="background: #121723"></i><b>Raat</b>#121723</div>
+    <div><i style="background: #171b26"></i><b>Siyahi</b>#171B26</div>
+    <div><i style="background: #f5f2ea; border: 0.25mm solid #e4ddcd"></i><b>Kaghaz</b>#F5F2EA</div>
+    <div><i style="background: #ebe5d8"></i><b>Reit</b>#EBE5D8</div>
+  </div>
+  <p class="small gap">Bare huroof Bricolage Grotesque mein, baqi sab Instrument Sans mein. Dono muft hain aur app ke andar hi hain, is liye internet ke baghair bhi wohi dikhte hain.</p>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>Baaz, screen by screen</b>Dark mode aur phone</h1>
+  <figure><img src="../../website/public/shots/home-dark.webp" alt="" style="width: 142mm; margin: 0 auto"><figcaption style="text-align: center">Wohi dashboard dark mein. System ke mutabiq khud badalta hai.</figcaption></figure>
+  <div class="phones gap">
+    <figure><img src="../../website/public/shots/phone-home.webp" alt=""><figcaption>Phone ka dashboard. Neeche paanch buttons, angoothe ki pohanch mein.</figcaption></figure>
+    <figure><img src="../../website/public/shots/phone-video.webp" alt=""><figcaption>Qualities. YouTube mein Share dabayein, Baaz chunein, bas yahan pohanch jayenge.</figcaption></figure>
+    <figure><img src="../../website/public/shots/phone-downloads.webp" alt=""><figcaption>Downloads. Screen band ho to bhi chalti rehti hain; notification mein Pause hai.</figcaption></figure>
+  </div>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="Mukammal structure: hisse aur folders"><b>Structure, 1</b>Sab kuch aapas mein kaise jura hai</h1>
+  <div class="map gap">
+    <div class="frame">
+      <small>Aap ka computer ya phone</small>
+      <div class="map">
+        <div style="grid-template-columns: 1fr 34mm 1fr">
+          <div class="box"><b>Browser extension</b><p>Click pakarti hai, video par button lagati hai, links jama karti hai.</p></div>
+          <div class="wire"><svg viewBox="0 0 20 20"><path d="M1 10h16M11 4l6 6-6 6" fill="none" stroke="#8a4b00" stroke-width="2.4"/></svg><span>127.0.0.1 par, sirf ijazat ke baad</span></div>
+          <div class="box"><b>App ka khol (Tauri)</b><p>Window, tray, notifications, command line, extension se baat. Phone par: Share aur background.</p></div>
+        </div>
+        <div style="grid-template-columns: 1fr 1fr">
+          <div class="box"><b>Screens (React)</b><p>Dashboard, Downloads, Video, Site grabber, Queues, Settings. Har device par wohi.</p></div>
+          <div class="box core"><b>Engine (Rust)</b><p>Hisse, resume, queues, waqt, hadein, video ki qualities, grabber. Is mein koi window nahin, is liye alag test hota hai.</p></div>
+        </div>
+        <div style="grid-template-columns: 1fr 1fr 1fr">
+          <div class="box"><b>yt-dlp</b><p>Site se poochta hai ke kaun si qualities hain.</p></div>
+          <div class="box"><b>Deno, V8, QuickJS</b><p>Site ke player ka code chalata hai. Computer par Deno, phone par us ka apna V8.</p></div>
+          <div class="box"><b>FFmpeg</b><p>Tasveer aur awaz jorta hai, MP3 banata hai.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="wire"><svg viewBox="0 0 20 20"><path d="M10 1v16M4 11l6 6 6-6" fill="none" stroke="#8a4b00" stroke-width="2.4"/></svg><span>Seedha un websites se jahan se aap download karte hain. Beech mein hamara koi server nahin.</span></div>
+    <div style="grid-template-columns: 1fr 1fr">
+      <div class="box"><b>GitHub</b><p>Code rakhta hai, har version ki files khud banata hai (EXE, DMG, AppImage, DEB, RPM, APK) aur wahin se download hoti hain. Free.</p></div>
+      <div class="box"><b>Vercel</b><p>Sirf website. Us ke download buttons GitHub ki files par le jate hain. Free.</p></div>
+    </div>
+  </div>
+  <h2>Kyun aise</h2>
+  <div class="cols">
+    <p>Engine aik dafa likha hai aur har device par wohi chalta hai. Windows par koi ghalti theek ho to Mac, Linux aur Android par bhi theek ho jati hai.</p>
+    <p>Koi server, database ya shared hosting nahin. Is liye maheene ka koi bill nahin, aur logon ki downloads ka koi record bhi nahin.</p>
+  </div>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>Structure, 2</b>Folders ka naqsha</h1>
+  <table class="folders">
+    <tr><th>Folder</th><th>Us mein kya hai</th><th>Zaban</th></tr>
+    <tr><td><code>crates/engine</code></td><td>Download ka poora dimagh. <code>transfer.rs</code> hisse, <code>net.rs</code> aur <code>ftp.rs</code> links, <code>media.rs</code> video, <code>schedule.rs</code> waqt, <code>limiter.rs</code> hadein, <code>grabber.rs</code> website, <code>store.rs</code> save karna. Tests <code>tests/downloads.rs</code> mein.</td><td>Rust</td></tr>
+    <tr><td><code>app/src</code></td><td>Screens. <code>views</code> mein har screen, <code>components</code> mein tukre, <code>lib/ur.ts</code> mein Roman Urdu ke alfaz.</td><td>TypeScript, React</td></tr>
+    <tr><td><code>app/src-tauri</code></td><td>Khol: windows, tray, extension se baat (<code>link.rs</code>), command line (<code>cli.rs</code>), phone (<code>mobile.rs</code>).</td><td>Rust</td></tr>
+    <tr><td><code>app/src-tauri/</code> <code>gen/android</code></td><td>Android ka project: Share, notification, background service.</td><td>Kotlin</td></tr>
+    <tr><td><code>extension</code></td><td>Aik code, teen builds: Chrome, Firefox, aur aik jo Chrome Web Store ke usool maanti hai.</td><td>TypeScript</td></tr>
+    <tr><td><code>website</code></td><td>Website, Framer Motion ki animations ke saath. Vercel ko sirf yehi folder chahiye.</td><td>TypeScript, Next.js</td></tr>
+    <tr><td><code>video</code></td><td>Sikhane wali video. Tasveer aur music dono code se bante hain, is liye kisi ka copyright nahin.</td><td>JavaScript</td></tr>
+    <tr><td><code>brand</code></td><td>Nishan, icons aur naam.</td><td>SVG, PNG</td></tr>
+    <tr><td><code>docs</code></td><td>Yeh PDF, aur developers ke liye <code>STRUCTURE.md</code>.</td><td></td></tr>
+    <tr><td><code>e2e</code></td><td>Aisa test jo asli app, asli browser aur asli extension ko aik saath chalata hai.</td><td>JavaScript</td></tr>
+    <tr><td><code>scripts</code></td><td><code>release.mjs</code> naya version nikalta hai, <code>android-key.mjs</code> APK ki chaabi banata hai.</td><td>JavaScript</td></tr>
+    <tr><td><code>.github</code></td><td>GitHub ko batata hai ke har device ki file kaise banani hai.</td><td>YAML</td></tr>
+    <tr><td><code>secrets</code></td><td>APK ki chaabi. GitHub par kabhi nahin jati. <b>Is folder ki copy sambhal kar rakhein.</b></td><td></td></tr>
+  </table>
+  <h2>Data kahan save hota hai</h2>
+  <table class="two">
+    <tr><td>Windows</td><td><code>%LOCALAPPDATA%\app.baaz.dm</code></td></tr>
+    <tr><td>Mac</td><td><code>~/Library/Application Support/app.baaz.dm</code></td></tr>
+    <tr><td>Linux</td><td><code>~/.local/share/app.baaz.dm</code></td></tr>
+    <tr><td>Android</td><td>App ka apna private folder; files <code>Download/Baaz</code> mein</td></tr>
+  </table>
+  <p class="small gap">Saada JSON files, koi database nahin. Bijli jaye to bhi list kharab nahin hoti.</p>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>Structure, 3</b>Aik file ka safar</h1>
+  <ol class="walk">
+    <li><div><h3>Link aata hai</h3><p>Paste se, browser se, phone ke Share se, ya command line se. Sab aik hi darwaze se engine tak pohanchte hain.</p></div></li>
+    <li><div><h3>Server se poocha jata hai</h3><p>Naam kya hai, size kitna hai, aur beech se file dega ya nahin. Agar file ki jagah web page aaye (link expire, ya login chahiye) to Baaz saaf bata deta hai, ghalat file save nahin karta.</p></div></li>
+    <li><div><h3>Hisse bante hain</h3><p>Pehle se 8, zyada se zyada 32. Har hissa apna connection leta hai aur file mein apni jagah par likhta hai, is liye aakhir mein hisse jorne ka waqt nahin lagta.</p></div></li>
+    <li><div><h3>Tez hissa sust ki madad karta hai</h3><p>Jo hissa khatam ho jaye woh sab se bare baqi hisse ka aadha le leta hai.</p></div></li>
+    <li><div><h3>Hisaab likha jata hai</h3><p>Har chand second mein: kaun sa hissa kahan tak pohancha. File ka naam tab tak <code>film.mp4.k3f9.baaz</code> jaisa hota hai.</p></div></li>
+    <li><div><h3>Kuch toot jaye</h3><p>Internet gaya to Baaz thori thori der baad khud koshish karta hai. Server ne bheer ki shikayat ki to connections kam kar leta hai. Computer band hua to agli dafa wahin se chalta hai.</p></div></li>
+    <li><div><h3>File badal gayi ho to</h3><p>Server par file badal jaye to adhi purani aur adhi nayi file kabhi nahin banti. Baaz rukta hai aur poochta hai.</p></div></li>
+    <li><div><h3>Aakhri jaanch</h3><p>Har byte aa gaya, checksum mil gaya, virus scan ho gaya (agar on hai). Tab file ko us ka asli naam milta hai aur notification aati hai.</p></div></li>
+  </ol>
+  <h2>Kaise jaancha gaya</h2>
+  <p>Aik server banaya gaya jo jaan boojh kar badtameezi karta hai: beech mein connection kaat deta hai, connections ginta hai, ghalat jawab deta hai, file badal deta hai. Har test ke baad file ka aik aik byte milaya jata hai. Aik test beech download mein engine ko maar deta hai, jaise bijli chali gayi ho, aur phir dekhta hai ke file sahi mukammal hoti hai.</p>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>Structure, 4</b>Aik video ka safar</h1>
+  <ol class="walk">
+    <li><div><h3>Page ka link</h3><p>YouTube, Facebook, Instagram, TikTok, Vimeo aur aik hazaar se zyada sites. Extension ka button bhi yehi link bhejta hai.</p></div></li>
+    <li><div><h3>yt-dlp poochta hai</h3><p>Yeh mashhoor free program hai jo har site ka tareeqa jaanta hai. Sites badalti rehti hain, is liye Baaz us ka naya version khud laata rehta hai, phone par bhi.</p></div></li>
+    <li><div><h3>List saaf ki jati hai</h3><p>YouTube aik video ke tees chalis options deta hai, kai bilkul aik jaise. Baaz har quality ka sab se behtar option rakhta hai: 2160p, 1440p, 1080p, 720p, aur sab ka size.</p></div></li>
+    <li><div><h3>Do files, aik saath</h3><p>1080p aur us se upar YouTube tasveer aur awaz alag alag rakhta hai. Baaz dono ko hisson mein laata hai, wohi engine jo aam files laata hai.</p></div></li>
+    <li><div><h3>Jorna</h3><p>FFmpeg dono ko MP4 ya MKV mein jorta hai. Quality kam nahin hoti, kyun ke video dobara nahin banti. MP3 chunein to sirf awaz.</p></div></li>
+  </ol>
+  <div class="note gap">
+    <h3>Jab YouTube kahe “not a bot”</h3>
+    <p>Mobile data par hazaron log aik hi address share karte hain, aur YouTube kabhi kabhi us address ko rok deta hai. Baaz tab khud doosra raasta leta hai: woh player jo doosri websites par lagta hai. Us se 1080p tak milta hai. Vimeo login maange to bhi yehi raasta kaam aata hai. Woh bhi band ho to message saaf hota hai: thori der baad koshish karein ya network badlein.</p>
+  </div>
+  <h2>Kin sites par chala kar dekha</h2>
+  <p>26 December 2026 ko asli app mein qualities ki list aayi: YouTube, Facebook, Instagram, TikTok, X, Vimeo, Dailymotion, SoundCloud, TED aur archive.org. YouTube, Vimeo aur TED se file bhi mukammal utri. Reddit ne login maanga; kuch Vimeo videos copy-protected hain.</p>
+  <h2>Video tools kahan se aate hain</h2>
+  <table class="three">
+    <tr><th>Tool</th><th>Computer par</th><th>Phone par</th></tr>
+    <tr><td>yt-dlp</td><td>Pehli video par, GitHub ki asli jagah se, checksum mila kar</td><td>APK ke andar; naya version khud aata hai</td></tr>
+    <tr><td>Player ka code chalana</td><td>Deno, wohi tareeqa</td><td>Phone ke apne browser ka engine, V8. Purane phone par QuickJS, APK ke andar</td></tr>
+    <tr><td>FFmpeg</td><td>Wohi tareeqa</td><td>APK ke andar</td></tr>
+  </table>
+  <p class="small gap">Computer par yeh teeno mila kar taqreeban 100 MB hain aur sirf aik dafa aate hain. Isi liye Baaz ka Windows installer sirf 3.5 MB ka hai.</p>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>Structure, 5</b>Extension, privacy aur hifazat</h1>
+  <div class="cols">
+    <div>
+      <h2>Extension aur app ki dosti</h2>
+      <ul>
+        <li>App <code>127.0.0.1</code> par sunti hai, port 47321 se 47329 tak. Yeh address sirf isi computer ke andar hai, bahar se koi nahin pohanch sakta.</li>
+        <li>Koi website is darwaze ko istemal nahin kar sakti; sirf extension.</li>
+        <li>Pehli dafa dono taraf aik hi chaar hindson ka code dikhta hai. Aap Allow dabate hain, tab dosti hoti hai.</li>
+        <li>Us ke baad har baat ke saath aik khufia chaabi jati hai. Settings se kabhi bhi Disconnect kar sakte hain.</li>
+        <li>Private window ki downloads Baaz ko nahin jatin, kyun ke Baaz list rakhta hai.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Extension kya kya karti hai</h2>
+      <ul>
+        <li>Aam click ki download Baaz ko deti hai. Baaz pehle khud link dekhta hai; na le sake to browser hi download karta hai, kuch zaya nahin hota.</li>
+        <li>Video par Download button, har quality ke saath.</li>
+        <li>Right click: link, chune hue links, sab links, video.</li>
+        <li>FTP links, jo browsers ab khud nahin kholte.</li>
+        <li>Alt daba kar click: yeh file browser hi rakhe.</li>
+        <li>Popup: is page par kya mila, aur kya chal raha hai.</li>
+      </ul>
+    </div>
+  </div>
+  <h2>Privacy</h2>
+  <div class="cols">
+    <p>Baaz ka apna koi server hai hi nahin. Na account, na ginti, na tracking. Baaz sirf do jagah baat karta hai: jis website se aap download karte hain, aur GitHub (video tools aur naya version dekhne ke liye; doosri cheez band ho sakti hai).</p>
+    <p>Website par bhi koi cookie ya tracking nahin, is liye cookie ka banner bhi nahin. Backup file mein password aur cookies nahin jate.</p>
+  </div>
+  <h2>Hifazat</h2>
+  <table class="two">
+    <tr><td>File ka naam</td><td>Server ka diya hua naam saaf kiya jata hai, taake file apne folder se bahar na likh sake.</td></tr>
+    <tr><td>Internet ka nishan</td><td>Windows mein file par “internet se aayi” ka nishan lagta hai, taake SmartScreen apna kaam kare.</td></tr>
+    <tr><td>Video tools</td><td>Sirf asli jagah se, aur checksum mile to hi chalte hain.</td></tr>
+    <tr><td>baaz:// links</td><td>Koi website aap ko bata kar bhi chup chaap download shuru nahin kar sakti; Baaz hamesha poochta hai.</td></tr>
+    <tr><td>Proxy</td><td>Agar aap ne proxy lagaya hai aur koi link us se nahin ja sakta to Baaz rukta hai, chupke se seedha nahin jata.</td></tr>
+  </table>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="Har device: file, zaroorat, pehli dafa"><b>Har device ke liye</b>Kaun si file kis ke liye</h1>
+  <p>Files ke naam kabhi nahin badalte, is liye website ka link hamesha naye version par jata hai.</p>
+  <div class="gap"></div>
+  <table class="sizes">
+    <tr><th>Device</th><th>File</th><th>Zaroorat</th><th>Size</th></tr>
+    <tr><td>Windows</td><td><code>Baaz-Windows-Setup.exe</code></td><td>Windows 10 ya 11, 64-bit</td><td data-size="setup">3.5 MB</td></tr>
+    <tr><td>Windows, bina install</td><td><code>Baaz-Windows-Portable.exe</code></td><td>Wohi</td><td data-size="portable">10.5 MB</td></tr>
+    <tr><td>Mac</td><td><code>Baaz-Mac.dmg</code></td><td>macOS 12 ya naya; Apple aur Intel dono</td><td>GitHub banayega</td></tr>
+    <tr><td>Linux</td><td><code>Baaz-Linux.AppImage</code>, <code>.deb</code>, <code>.rpm</code>, <code>Baaz-Linux-ARM.deb</code></td><td>Ubuntu 22.04, Debian 12, Fedora 38 ya naya</td><td>GitHub banayega</td></tr>
+    <tr><td>Android</td><td><code>Baaz-Android.apk</code></td><td>Android 7 ya naya, 64-bit (taqreeban sab phones)</td><td data-size="apk">59 MB</td></tr>
+    <tr><td>Purana Android</td><td><code>Baaz-Android-32bit.apk</code></td><td>32-bit phones</td><td data-size="apk32">52 MB</td></tr>
+    <tr><td>Chrome, Edge, Brave, Opera</td><td><code>Baaz-Extension-Chrome.zip</code></td><td>Chromium 119 ya naya. App ke andar bhi hai</td><td data-size="ext">0.1 MB</td></tr>
+    <tr><td>Firefox</td><td><code>Baaz-Extension-Firefox.zip</code> ya <code>.xpi</code></td><td>Firefox 128 ya naya</td><td data-size="ext">0.1 MB</td></tr>
+  </table>
+  <h2>Pehli dafa kholte waqt</h2>
+  <p>Mehnga certificate na khareedne ki wajah se har system aik dafa poochta hai. Yeh ghalti nahin hai, aur website par bhi yehi tareeqa likha hai.</p>
+  <div class="gap"></div>
+  <table class="two">
+    <tr><td>Windows</td><td>“Windows protected your PC” aaye to <b>More info</b>, phir <b>Run anyway</b>.</td></tr>
+    <tr><td>Mac</td><td>Aik dafa kholein, phir System Settings, Privacy &amp; Security, neeche <b>Open Anyway</b>.</td></tr>
+    <tr><td>Linux</td><td>AppImage ko chalne ki ijazat dein: <code>chmod +x Baaz-Linux.AppImage</code></td></tr>
+    <tr><td>Android</td><td>Browser ko install ki ijazat dein. Play Protect pooche to <b>More details</b>, <b>Install anyway</b>.</td></tr>
+    <tr><td>Chrome, Edge</td><td><code>chrome://extensions</code>, <b>Developer mode</b> on, <b>Load unpacked</b>, aur woh folder jo Baaz ne save kiya.</td></tr>
+  </table>
+  <div class="note gap">
+    <h3>iPhone kyun nahin</h3>
+    <p>Apple sirf apne App Store se app lagane deta hai, jis ke 99 dollar saalana hain, aur wahan video download karne wali apps mana hain. Paid cheez na lagane ka faisla hai, is liye iPhone nahin.</p>
+  </div>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="Technology, licence aur kharcha"><b>Kharcha</b>Kya istemal hua, aur kitne ka: sifar</h1>
+  <table>
+    <tr><th>Cheez</th><th>Kaam</th><th>Licence ya plan</th><th>Qeemat</th></tr>
+    <tr><td>Rust, Tokio, Reqwest</td><td>Engine</td><td>MIT, Apache</td><td>0</td></tr>
+    <tr><td>Tauri 2</td><td>Windows, Mac, Linux aur Android ki app aik code se</td><td>MIT, Apache</td><td>0</td></tr>
+    <tr><td>React, Tailwind, Vite, Next.js, Framer Motion</td><td>Screens, website, animations</td><td>MIT</td><td>0</td></tr>
+    <tr><td>yt-dlp</td><td>Video ki qualities</td><td>Unlicense</td><td>0</td></tr>
+    <tr><td>FFmpeg</td><td>Jorna aur MP3</td><td>GPL</td><td>0</td></tr>
+    <tr><td>Deno, QuickJS, AndroidX</td><td>Player ka code chalana</td><td>MIT, Apache</td><td>0</td></tr>
+    <tr><td>youtubedl-android</td><td>Yeh sab phone mein</td><td>GPL</td><td>0</td></tr>
+    <tr><td>Bricolage Grotesque, Instrument Sans, Noto Nastaliq</td><td>Fonts</td><td>OFL</td><td>0</td></tr>
+    <tr><td>GitHub</td><td>Code, builds, files</td><td>Public repository</td><td>0</td></tr>
+    <tr><td>Vercel</td><td>Website</td><td>Hobby</td><td>0</td></tr>
+  </table>
+  <h2>Paise kahan lag sakte thay, aur kaise bache</h2>
+  <table class="three">
+    <tr><th>Kahan</th><th>Kitne</th><th>Hum ne kya kiya</th></tr>
+    <tr><td>Apple Developer</td><td>99 dollar saalana</td><td>Mac par aik dafa “Open Anyway”; iPhone ki app nahin.</td></tr>
+    <tr><td>Chrome Web Store</td><td>5 dollar, aik dafa</td><td>“Load unpacked”. Waise bhi wahan YouTube download karne wali extension mana hai.</td></tr>
+    <tr><td>Google Play</td><td>25 dollar, aik dafa</td><td>APK seedha GitHub se. Play Store par bhi aisi app mana hai.</td></tr>
+    <tr><td>Windows certificate</td><td>Har saal, bohat mehnga</td><td>“More info, Run anyway”, aur checksum ki file har release mein.</td></tr>
+    <tr><td>Hosting, database</td><td>Har maheene</td><td>Zaroorat hi nahin.</td></tr>
+  </table>
+  <h2>Hadein jo yaad rakhni hain</h2>
+  <ul>
+    <li>Vercel ka free plan maheene mein 100 GB traffic deta hai aur kaarobari istemal ke liye nahin. App ki files GitHub se aati hain, is liye woh is mein nahin gintin.</li>
+    <li>Baaz ka licence GPL-3.0 hai: koi bhi istemal kare, badle, baante; jo badli hui copy baante woh apna code bhi khula rakhe.</li>
+  </ul>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="Website, SEO aur video"><b>Website</b>Pages, SEO aur sikhane wali video</h1>
+  <figure><img src="film.webp" alt=""><figcaption>Video ke chhe manzar. 1 minute 45 second, nau hisse, kachhwe aur baaz ki kahani. Tasveerein aur dhun dono code se bani hain.</figcaption></figure>
+  <div class="cols gap">
+    <div>
+      <h2>Pages</h2>
+      <table class="two">
+        <tr><td>Home</td><td>Zinda baaz, app ka live demo, parts ki kahani, kachhwe se daur, quality chunna, video, muqabla, sawal</td></tr>
+        <tr><td>Download</td><td>Device khud pehchanta hai; Windows, Mac, Linux, Android ke alag pages</td></tr>
+        <tr><td>Video</td><td>Sikhane wali video, hisson ke saath</td></tr>
+        <tr><td>Guide, FAQ</td><td>Istemal ka tareeqa aur jawab</td></tr>
+        <tr><td>Extension</td><td>Lagane ke steps</td></tr>
+        <tr><td>IDM alternative</td><td>Imandar muqabla, aur IDM se list lana</td></tr>
+        <tr><td>/ur</td><td>Poora page Roman Urdu mein</td></tr>
+        <tr><td>Changelog, Privacy, Terms</td><td>Zaroori pages</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>SEO mein kya laga hai</h2>
+      <ul>
+        <li>Har page ka apna title, description aur share ki tasveer</li>
+        <li>Sitemap, robots, canonical, aur Roman Urdu ke liye hreflang</li>
+        <li>Google ke liye structured data: software, sawal jawab, steps, video ke hisse, breadcrumbs</li>
+        <li>Har cheez server par banti hai, is liye Google ko poora text milta hai</li>
+        <li>Koi tracking nahin, chhote fonts, tasveerein WebP: page tez khulta hai</li>
+        <li>Phone, keyboard aur screen reader par chalti hai</li>
+        <li>Animations Framer Motion se; jo system mein kam harkat chune usay saakin page milta hai</li>
+      </ul>
+      <p class="small gap">Google mein aane ke liye deploy ke baad aik dafa Search Console mein sitemap dein: <code>aap-ka-address/sitemap.xml</code></p>
+    </div>
+  </div>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="GitHub aur Vercel par daalna"><b>Publish karna, 1</b>GitHub aur Vercel par daalna</h1>
+  <p>Yeh sirf aik dafa karna hai. Commands project ke folder mein chalayein: <code>D:\IDM Replica</code>.</p>
+  <ol class="walk gap">
+    <li><div><h3>GitHub mein login</h3><p>Browser khulega, wahan ijazat dein.</p><pre>gh auth login</pre></div></li>
+    <li><div><h3>Code GitHub par</h3><p>Repository public honi chahiye, tab hi builds aur downloads muft hain. Naam jo chahein rakhein.</p><pre>git add --all
+git commit -m "Baaz 1.0.0"
+gh repo create baaz --public --source . --push</pre></div></li>
+    <li><div><h3>APK ki chaabi GitHub ko dein</h3><p>Chaabi pehle se bani hui hai (<code>secrets</code> folder). Yeh command usay GitHub ke khufia khane mein rakhti hai. <b>Us folder ki copy USB ya kisi mehfooz jagah zaroor rakhein:</b> chaabi gum ho jaye to phone wali app kabhi update nahin ho sakti.</p><pre>node scripts/android-key.mjs</pre></div></li>
+    <li><div><h3>Website Vercel par</h3><p>vercel.com par Add New, Project, apni repository chunein. <b>Root Directory</b> mein <code>website</code> likhein, phir Deploy. Aur kuch bharne ki zaroorat nahin.</p></div></li>
+    <li><div><h3>App ko website ka address batayein</h3><p>Apna Vercel wala address likhein:</p><pre>gh variable set BAAZ_SITE --body https://aap-ka-address.vercel.app</pre></div></li>
+    <li><div><h3>Pehli release</h3><p>Taqreeban 20 minute mein GitHub sab devices ki files bana kar Releases page par rakh deta hai. Website ke download buttons aadhe ghante ke andar khud chal parte hain.</p><pre>node scripts/release.mjs 1.0.0</pre></div></li>
+  </ol>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1><b>Publish karna, 2</b>Naya version, aur jab kuch na chale</h1>
+  <h2>Har naye version par</h2>
+  <ol>
+    <li><code>CHANGELOG.md</code> mein likhein ke naya kya hai, upar <code>## 1.1.0</code> likh kar.</li>
+    <li>Commit karein, phir <code>node scripts/release.mjs 1.1.0</code> chalayein.</li>
+    <li>Baqi sab khud hota hai: builds, files, website, aur logon ki app mein “Version 1.1.0 is ready”.</li>
+  </ol>
+  <h2>Kaam karte waqt</h2>
+  <table class="two">
+    <tr><td>Sirf screens dekhna</td><td><code>cd app; npm run dev</code></td></tr>
+    <tr><td>Poori app</td><td><code>cd app; npx tauri dev</code></td></tr>
+    <tr><td>Windows installer</td><td><code>cd app; npx tauri build --bundles nsis</code></td></tr>
+    <tr><td>Engine ke tests</td><td><code>cargo test -p baaz-engine</code></td></tr>
+    <tr><td>Roman Urdu mukammal hai?</td><td><code>cd app; npm run words</code></td></tr>
+    <tr><td>Website</td><td><code>cd website; npm run dev</code></td></tr>
+    <tr><td>Yeh PDF dobara</td><td><code>node docs/pdf/build.mjs</code></td></tr>
+  </table>
+  <h2>Jab kuch na chale</h2>
+  <table class="two">
+    <tr><td>Koi video site ruk gayi</td><td>Settings, Video, Look for updates. yt-dlp aam tor par chand din mein theek ho jata hai, aur Baaz usay khud laata hai.</td></tr>
+    <tr><td>“Link may have expired”</td><td>Page dobara kholein, naya link copy karein, phir download ke menu mein Use a new link.</td></tr>
+    <tr><td>“Needs a login”</td><td>Extension se download karein, ya More options mein naam aur password likhein.</td></tr>
+    <tr><td>Video sirf login walon ke liye</td><td>Browser mein us video par Baaz ka button dabayein, phir Try with my login.</td></tr>
+    <tr><td>Browser downloads Baaz ko nahin deta</td><td>Baaz khula ho, extension mein Connect ho, aur Settings, Browser mein switch on ho. IDM ki extension band kar dein; dono aik saath larti hain.</td></tr>
+    <tr><td>Release mein APK nahin</td><td>Chaabi GitHub par nahin hai: step 3 dobara, phir Actions mein Re-run all jobs.</td></tr>
+    <tr><td>Website par download button nahin</td><td>Abhi koi release nahin bani, ya draft hai.</td></tr>
+    <tr><td>Phone background mein rok deta hai</td><td>App ki battery setting mein Unrestricted chunein.</td></tr>
+  </table>
+  <footer></footer>
+</section>
+
+<section class="page">
+  <h1 data-toc-as="Hadein, agle qadam aur sources"><b>Aakhri baat</b>Hadein, agle qadam aur sources</h1>
+  <div class="cols">
+    <div>
+      <h2>Kya abhi saabit nahin hua</h2>
+      <ul>
+        <li><b>Mac aur Linux:</b> poora code un ke compiler se bina ghalti guzra, magar asli Mac ya Linux par chala kar nahin dekha</li>
+        <li><b>GitHub ki builds:</b> likhi hui hain; pehli dafa push karne par hi chalengi</li>
+        <li><b>Asli phone:</b> Android 14 ke emulator par dekha (64-bit phones wali asli APK samet), hath mein pakre phone par nahin. 32-bit wali APK bani hui hai magar chala kar nahin dekhi</li>
+        <li><b>Baqi browsers:</b> extension Edge aur Chrome mein chalayi. Brave aur Opera ka engine wohi hai; Firefox ki files Mozilla ke checker se guzri hain</li>
+        <li><b>Computer band karna:</b> ginti aur Cancel dekhe, computer sach mein band nahin kiya</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Agle qadam, agar dil chahe</h2>
+      <ul>
+        <li>Mac aur Linux par kisi dost se aik dafa chalwa kar dekhna</li>
+        <li>Soye hue Windows ko raat ki queue ke liye jagana</li>
+        <li>Grabber mein size ki had aur website ki offline copy</li>
+        <li>Firefox ki extension Mozilla se muft sign karwana, taake Firefox usay yaad rakhe</li>
+        <li>Aur zabanein: aik file ka tarjuma karna hai, <code>app/src/lib/ur.ts</code> jaisi</li>
+      </ul>
+    </div>
+  </div>
+  <h2>IDM ke baare mein kahan se liya</h2>
+  <ul class="small">
+    <li><a href="https://www.internetdownloadmanager.com/features.html">internetdownloadmanager.com/features.html</a>, <a href="https://www.internetdownloadmanager.com/support/about.html">support/about.html</a>, <a href="https://www.internetdownloadmanager.com/news.html">news.html</a></li>
+    <li><a href="https://www.internetdownloadmanager.com/support/using_idm/using_idm.html">support/using_idm/using_idm.html</a>: main window, options, download shuru karna, complete dialog, update</li>
+    <li><a href="https://www.internetdownloadmanager.com/support/idm-scheduler/idm_scheduler.html">support/idm-scheduler/idm_scheduler.html</a>, <a href="https://www.internetdownloadmanager.com/support/idm-grabber/grabber_wizard.html">support/idm-grabber/grabber_wizard.html</a></li>
+    <li><a href="https://www.internetdownloadmanager.com/support/command_line.html">support/command_line.html</a>, <a href="https://www.internetdownloadmanager.com/register/new_faq/functions_main.cgi">register/new_faq</a></li>
+    <li><a href="https://secure.internetdownloadmanager.com/buy_idm.html">secure.internetdownloadmanager.com/buy_idm.html</a>: qeemat, rupay mein</li>
+  </ul>
+  <h2>Baqi</h2>
+  <ul class="small">
+    <li><a href="https://github.com/yt-dlp/yt-dlp">github.com/yt-dlp/yt-dlp</a>, <a href="https://github.com/yausername/youtubedl-android">github.com/yausername/youtubedl-android</a>, <a href="https://ffmpeg.org">ffmpeg.org</a>, <a href="https://deno.com">deno.com</a>, <a href="https://tauri.app">tauri.app</a></li>
+    <li><a href="https://vercel.com/docs/limits/fair-use-guidelines">vercel.com/docs/limits/fair-use-guidelines</a>, <a href="https://docs.github.com/en/actions">docs.github.com/en/actions</a></li>
+  </ul>
+  <p class="small gap">Baaz ka Internet Download Manager ya Tonec se koi taalluq nahin. Yeh naam un ke maalik ke hain aur yahan sirf muqable ke liye likhe gaye hain.</p>
+  <footer></footer>
+</section>
+</html>
