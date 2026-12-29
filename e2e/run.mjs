@@ -2,6 +2,7 @@
 // small website of our own. Windows only: there the app's window can be driven
 // from outside. Use a normal terminal: with administrator rights WebView2 does
 // not open the port that is asked for here (checks.yml shows the way around).
+// The windows are real ones: leave mouse and keyboard alone until it is done.
 //
 //   node run.mjs [path to baaz.exe] [--chrome] [--home folder] [--shots folder] [--only text] [--video]
 //
@@ -53,7 +54,8 @@ const step = async (name, run, always = false) => {
     console.log(`ok    ${name} (${((Date.now() - t) / 1000).toFixed(1)}s)${note ? `: ${note}` : ""}`);
   } catch (e) {
     failed++;
-    console.log(`FAIL  ${name}: ${String(e.message).split("\n").slice(0, 4).join(" | ")}`);
+    // Playwright gives its reason only after a few lines, and in colour.
+    console.log(`FAIL  ${name}: ${String(e.message).replace(/\x1b\[\d+m/g, "").split("\n").slice(0, 16).join("\n      ")}`);
   }
 };
 /** A wait ends as soon as the thing is there. The limit is long because a busy
@@ -83,9 +85,8 @@ const snap = (page, name) => (shots ? page.screenshot({ path: path.join(shots, `
 
 const ftp = await startFtp();
 const site = await startSite({ ftp: ftp.url });
-// The second switch keeps the app drawing while another window covers it.
 const appProcess = spawn(exe, [], {
-  env: { ...process.env, BAAZ_HOME: home, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9333 --disable-backgrounding-occluded-windows" },
+  env: { ...process.env, BAAZ_HOME: home, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9333" },
   stdio: ["ignore", "pipe", "pipe"],
 });
 fs.writeFileSync(
