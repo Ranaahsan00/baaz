@@ -1,6 +1,7 @@
 // Drives the real app and the real extension, in a real browser, against a
 // small website of our own. Windows only: there the app's window can be driven
-// from outside.
+// from outside. Use a normal terminal: with administrator rights WebView2 does
+// not open the port that is asked for here (checks.yml shows the way around).
 //
 //   node run.mjs [path to baaz.exe] [--chrome] [--home folder] [--shots folder] [--only text] [--video]
 //
@@ -39,6 +40,8 @@ const saves = path.join(temp, "browser-downloads");
 fs.mkdirSync(path.join(profile, "Default"), { recursive: true });
 fs.mkdirSync(saves);
 fs.mkdirSync(home, { recursive: true });
+// Not into the real Downloads folder of whoever runs this.
+if (!givenHome) fs.writeFileSync(path.join(home, "settings.json"), JSON.stringify({ downloadDir: path.join(temp, "downloads") }));
 if (shots) fs.mkdirSync(shots, { recursive: true });
 
 let failed = 0;
@@ -53,21 +56,38 @@ const step = async (name, run, always = false) => {
     console.log(`FAIL  ${name}: ${String(e.message).split("\n").slice(0, 4).join(" | ")}`);
   }
 };
-const until = async (what, look, ms = 8000) => {
+/** A wait ends as soon as the thing is there. The limit is long because a busy
+ *  computer needs longer; it only costs time when something is really broken. */
+const until = async (what, look, ms = 30_000) => {
   for (const end = Date.now() + ms; Date.now() < end; await sleep(100)) {
     const found = await look();
     if (found) return found;
   }
   throw new Error(`waited ${ms / 1000}s for ${what}`);
 };
-const connect = (port) => until(`port ${port}`, () => chromium.connectOverCDP(`http://127.0.0.1:${port}`).catch(() => null), 20_000);
-const snap = (page, name) => (shots ? page.screenshot({ path: path.join(shots, `${name}.png`), timeout: 6000 }) : undefined);
+/** Reaches into a program we started. The first start on a fresh computer takes
+ *  long, so there is patience; but a program that is gone is not waited for. */
+const connect = async (name, child, port) => {
+  let answer = "nothing";
+  const said = [];
+  for (const out of [child.stdout, child.stderr]) out?.on("data", (d) => said.push(d));
+  const why = () => `; the port said: ${answer}${said.length ? `; the program said: ${Buffer.concat(said).toString().trim().slice(-1500)}` : ""}`;
+  return until(`${name} on port ${port}`, async () => {
+    if (child.exitCode !== null) throw new Error(`${name} ended with code ${child.exitCode}`);
+    return chromium.connectOverCDP(`http://127.0.0.1:${port}`).catch((e) => void (answer = e.message.split("\n")[0]));
+  }, 60_000).catch((e) => { throw new Error(e.message + why()); });
+};
+const snap = (page, name) => (shots ? page.screenshot({ path: path.join(shots, `${name}.png`) }) : undefined);
 
 // ------------------------------------------------------------------ the parts
 
 const ftp = await startFtp();
 const site = await startSite({ ftp: ftp.url });
-const appProcess = spawn(exe, [], { env: { ...process.env, BAAZ_HOME: home, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9333" }, stdio: "ignore" });
+// The second switch keeps the app drawing while another window covers it.
+const appProcess = spawn(exe, [], {
+  env: { ...process.env, BAAZ_HOME: home, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9333 --disable-backgrounding-occluded-windows" },
+  stdio: ["ignore", "pipe", "pipe"],
+});
 fs.writeFileSync(
   path.join(profile, "Default/Preferences"),
   JSON.stringify({ download: { default_directory: saves, prompt_for_download: false }, savefile: { default_directory: saves } }),
@@ -82,7 +102,7 @@ const program = spawn(PROGRAM, [
 
 process.on("exit", () => { program.kill(); appProcess.kill(); });
 
-const [baaz, browser] = await Promise.all([connect(9333), connect(9444)]);
+const [baaz, browser] = await Promise.all([connect("the app", appProcess, 9333), connect("the browser", program, 9444)]);
 if (withChrome) {
   const [, , , ask, answer] = program.stdio;
   let said = "";
@@ -96,15 +116,16 @@ await (await browser.newBrowserCDPSession()).send("Browser.setDownloadBehavior",
 const web = browser.contexts()[0];
 const windows = () => baaz.contexts()[0].pages();
 const app = await until("the app's window", () => windows().find((p) => !p.url().includes("#") && p.url() !== "about:blank"));
-await app.getByRole("button", { name: "Paste" }).waitFor({ timeout: 15_000 });
+await app.getByRole("button", { name: "Paste" }).waitFor();
 const prompts = () => windows().filter((p) => p.url().includes("#prompt"));
 app.on("pageerror", (e) => console.log("      page error in the app:", e.message.slice(0, 300)));
 
-const list = async () => (await app.evaluate(() => window.__TAURI_INTERNALS__.invoke("snapshot"))).downloads;
+const state = () => app.evaluate(() => window.__TAURI_INTERNALS__.invoke("snapshot"));
+const list = async () => (await state()).downloads;
 const before = new Set((await list()).map((d) => d.id));
 const seen = new Set();
 /** Waits for a download that is new since the last call, and for its end. */
-const next = async (name, ms = 25_000) => {
+const next = async (name, ms = 60_000) => {
   // A name that is taken gets a number: "slow (2).iso".
   const fits = (x) => (name instanceof RegExp ? name.test(x.name) : x.name.replace(/ \(\d+\)(?=\.\w+$)/, "") === name);
   const d = await until(`${name} in the app`, async () => (await list()).find((x) => !before.has(x.id) && !seen.has(x.id) && fits(x)));
@@ -126,11 +147,22 @@ const nav = (name) => app.getByRole("navigation", { name: "Main" }).getByRole("b
 
 // -------------------------------------------------------------------- the app
 
+// This window stays in front of everything else until it is answered.
+await step("app: welcomes a new user, once", async () => {
+  if ((await state()).settings.welcomed) return "not a new user";
+  const hello = app.getByRole("dialog", { name: "Welcome to Baaz" });
+  await hello.waitFor();
+  await snap(app, "hello");
+  await hello.getByRole("button", { name: "Start downloading" }).click();
+  await hello.waitFor({ state: "detached" });
+  await until("the app to remember it", async () => (await state()).settings.welcomed);
+}, true);
+
 await step("app: a pasted link downloads", async () => {
   await app.getByLabel("Link to a file or video").fill(`${site.url}/files/slow.iso?mb=12&kbps=2500`);
   await app.getByRole("button", { name: "Download", exact: true }).first().click();
   const dialog = app.getByRole("dialog");
-  await dialog.getByText("12.0 MB").first().waitFor({ timeout: 8000 });
+  await dialog.getByText("12.0 MB").first().waitFor();
   await snap(app, "add");
   await dialog.getByRole("button", { name: "Download", exact: true }).click();
   await sleep(1200);
@@ -142,7 +174,7 @@ await step("app: photo[1-3].jpg becomes three files", async () => {
   await nav("Downloads");
   await app.getByRole("button", { name: "Add", exact: true }).click();
   await app.getByRole("dialog").getByRole("textbox").first().fill(`${site.url}/files/photo[1-3].jpg?mb=1`);
-  await app.getByRole("dialog").getByRole("button", { name: /Download 3 files/ }).click({ timeout: 8000 });
+  await app.getByRole("dialog").getByRole("button", { name: /Download 3 files/ }).click();
   for (const n of [1, 2, 3]) same(await next(new RegExp(`^photo${n}\\b.*jpg$`)), `photo${n}.jpg`, MB);
   await snap(app, "downloads");
 });
@@ -151,7 +183,7 @@ await step("app: the site grabber finds files two pages deep", async () => {
   await nav("Site grabber");
   await app.getByLabel("Page or website").fill(`${site.url}/`);
   await app.getByRole("button", { name: "Find files" }).click();
-  await app.getByText("manual.pdf").waitFor({ timeout: 10_000 });
+  await app.getByText("manual.pdf").waitFor();
   await snap(app, "grabber");
 });
 
@@ -160,19 +192,19 @@ await step("app: the site grabber finds files two pages deep", async () => {
 /** The browser has extensions of its own too, so ask each for its name. */
 const worker = () => until("the extension", async () => {
   for (const w of web.serviceWorkers()) if ((await w.evaluate(() => chrome.runtime.getManifest().short_name).catch(() => "")) === "Baaz") return w;
-}, 12_000);
+});
 const id = new URL((await worker()).url()).host;
 
 await step("extension: pairs after the same number shows on both sides", async () => {
   const welcome = web.pages().find((p) => p.url().includes("welcome.html")) ?? (await web.newPage());
   if (!welcome.url().includes("welcome.html")) await welcome.goto(`chrome-extension://${id}/welcome.html`);
-  await welcome.getByRole("button", { name: "Connect" }).click({ timeout: 9000 });
-  const code = (await welcome.locator(".code").textContent({ timeout: 4000 })).trim();
+  await welcome.getByRole("button", { name: "Connect" }).click();
+  const code = (await welcome.locator(".code").textContent()).trim();
   await snap(welcome, "welcome");
-  await app.getByText(code).waitFor({ timeout: 6000 });
+  await app.getByText(code).waitFor();
   await snap(app, "pair");
   await app.getByRole("button", { name: "Allow", exact: true }).click();
-  await welcome.getByText("Connected. You are ready.").waitFor({ timeout: 6000 });
+  await welcome.getByText("Connected. You are ready.").waitFor();
   return code;
 }, true);
 
@@ -182,7 +214,7 @@ const kept = async () => (await worker()).evaluate(() => chrome.downloads.search
 const accept = async () => {
   const w = await until("the small window", () => prompts().at(-1));
   const button = w.getByRole("button", { name: "Download", exact: true });
-  await button.waitFor({ timeout: 6000 });
+  await button.waitFor();
   const inside = await button.evaluate((b) => b.getBoundingClientRect().bottom <= innerHeight && b.getBoundingClientRect().top >= 0);
   await snap(w, "prompt");
   if (!inside) throw new Error("the Download button is out of sight");
@@ -194,7 +226,7 @@ await step("extension: a click on a file goes to Baaz, and only there", async ()
   await page.click("#zip");
   await accept();
   const note = same(await next("archive.zip"), "archive.zip", 6 * MB);
-  await until("the browser to drop its own copy", async () => !(await kept()).length && !fs.readdirSync(saves).length, 3000);
+  await until("the browser to drop its own copy", async () => !(await kept()).length && !fs.readdirSync(saves).length);
   return note;
 });
 
@@ -235,7 +267,7 @@ await step("extension: a page of links opens as a list in the app", async () => 
   const n = await popup.evaluate((t) => chrome.runtime.sendMessage({ type: "links", tab: t }), tab);
   await popup.close();
   if (n !== 6) throw new Error(`${n} links instead of 6`);
-  await app.getByRole("dialog").getByText("photo.jpg").waitFor({ timeout: 6000 });
+  await app.getByRole("dialog").getByText("photo.jpg").waitFor();
   await snap(app, "links");
   await app.keyboard.press("Escape");
 });
@@ -247,11 +279,14 @@ const panelSays = (text, ms) => until(`"${text}" in the panel`, async () =>
   JSON.stringify(await inside.send("DOM.getDocument", { depth: -1, pierce: true })).includes(text), ms);
 const openPanel = async (route, name) => {
   await page.goto(site.url + route);
-  await sleep(900);
   const box = await page.locator("#v").boundingBox();
-  await page.mouse.move(box.x + 200, box.y + 100);
-  await page.mouse.move(box.x + 260, box.y + 140);
-  await sleep(400);
+  // The extension first looks at the page; from then on the moving mouse brings the button.
+  let there = 0;
+  await until("the button on the video", async () => {
+    await page.mouse.move(box.x + 200 + 30 * (there = 1 - there), box.y + 120);
+    return JSON.stringify(await inside.send("DOM.getDocument", { depth: -1, pierce: true })).includes('"class","pill"');
+  });
+  await sleep(300);
   await snap(page, `${name}-button`);
   await page.mouse.click(box.x + box.width - 90, box.y + 26);
   return box;
@@ -273,7 +308,7 @@ await step("extension: the popup shows what the page plays", async () => {
   await popup.setViewportSize({ width: 348, height: 560 });
   await page.bringToFront();
   await popup.goto(`chrome-extension://${id}/popup.html`);
-  await popup.getByText("clip.mp4").waitFor({ timeout: 6000 });
+  await popup.getByText("clip.mp4").waitFor();
   await popup.bringToFront();
   await sleep(300);
   await snap(popup, "popup");
@@ -305,7 +340,10 @@ await step("app: quits when asked", async () => {
 }, true);
 site.close();
 ftp.close();
-await sleep(700);
-fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
+// The browsers let go of their files a little after they close.
+for (let i = 0; i < 20 && fs.existsSync(temp); i++) {
+  await sleep(500);
+  try { fs.rmSync(temp, { recursive: true, force: true }); } catch { /* still in use */ }
+}
 console.log(failed ? `\n${failed} failed` : "\nall good");
 process.exit(failed ? 1 : 0);

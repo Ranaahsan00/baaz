@@ -49,6 +49,9 @@ jobs:
       - run: cargo test -p baaz-engine -p baaz --lib --tests
       - run: npx tauri build --debug --no-bundle
         working-directory: app
+      # This machine works with administrator rights. WebView2 then takes the
+      # port for the test only from the policy of the whole machine.
+      - run: reg add 'HKLM\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments' /v baaz.exe /d '--remote-debugging-port=9333 --disable-backgrounding-occluded-windows' /f
       - run: npm ci && node run.mjs ../target/debug/baaz.exe --shots pictures
         working-directory: e2e
         shell: bash
