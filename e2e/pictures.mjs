@@ -22,8 +22,8 @@ const base = `http://127.0.0.1:${server.address().port}/index.html`;
 const WIDE = { width: 1240, height: 720 };
 const PHONE = { width: 380, height: 720 };
 const SHOTS = [
-  { name: "home", ...WIDE },
-  { name: "home-dark", ...WIDE, query: "&theme=dark" },
+  { name: "home", ...WIDE, half: true },
+  { name: "home-light", ...WIDE, half: true, query: "&theme=light" },
   { name: "downloads", ...WIDE, query: "&view=downloads" },
   { name: "video", ...WIDE, query: "&view=video" },
   { name: "queues", ...WIDE, query: "&view=queues" },
@@ -34,19 +34,22 @@ const SHOTS = [
 ];
 
 const browser = await chromium.launch({ channel: "msedge" });
-await Promise.all(SHOTS.map(async ({ name, width, height, phone, query = "" }) => {
+await Promise.all(SHOTS.map(async ({ name, width, height, phone, half, query = "" }) => {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: !!phone, hasTouch: !!phone });
-  await page.goto(`${base}?lang=en${query}${query.includes("theme=") ? "" : "&theme=light"}`);
+  await page.goto(`${base}?lang=en${query}${query.includes("theme=") ? "" : "&theme=dark"}`);
   await page.waitForTimeout(4500);
   const png = await page.screenshot();
-  const webp = await page.evaluate(async (b64) => {
+  for (const [file, k] of [[name, 1], ...(half ? [[`${name}-1240`, 0.5]] : [])]) {
+  const webp = await page.evaluate(async ([b64, k]) => {
     const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
-    const c = new OffscreenCanvas(bmp.width, bmp.height);
-    c.getContext("2d").drawImage(bmp, 0, 0);
+    const c = new OffscreenCanvas(bmp.width * k, bmp.height * k), g = c.getContext("2d");
+    g.imageSmoothingQuality = "high";
+    g.drawImage(bmp, 0, 0, c.width, c.height);
     const bytes = new Uint8Array(await (await c.convertToBlob({ type: "image/webp", quality: 0.84 })).arrayBuffer());
     return btoa(bytes.reduce((s, x) => s + String.fromCharCode(x), ""));
-  }, png.toString("base64"));
-  fs.writeFileSync(path.join(out, `${name}.webp`), Buffer.from(webp, "base64"));
+  }, [png.toString("base64"), k]);
+  fs.writeFileSync(path.join(out, `${file}.webp`), Buffer.from(webp, "base64"));
+  }
   await page.close();
   console.log(name);
 }));

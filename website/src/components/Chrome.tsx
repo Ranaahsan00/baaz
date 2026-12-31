@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { offers, PACKAGES, SOURCE, type Offer, type Os, type Published } from "@/lib/site";
 import { Bar, type NavLink } from "./Bar";
-import { Straggler } from "./Straggler";
 
 const NAV: NavLink[] = [
   { href: "/#video-quality", name: "Video quality" },
@@ -19,9 +18,9 @@ export function mainOffers(p: Published): Record<Os, Offer> {
 
 export function Logo() {
   return (
-    <Link href="/" className="flex min-h-11 w-fit items-center gap-2.5 font-display text-[26px] leading-none font-bold tracking-tight text-moon">
+    <Link href="/" className="flex min-h-10 w-fit items-center gap-2 text-[20px] leading-none font-semibold tracking-tight text-ink">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/mark.svg" alt="" width={34} height={34} /> Baaz
+      <img src="/mark.svg" alt="" width={32} height={32} /> Baaz
     </Link>
   );
 }
@@ -54,26 +53,25 @@ const COLUMNS: { title: string; links: { href: string; name: string }[] }[] = [
 
 export function Footer() {
   return (
-    <footer className="relative bg-night pt-16 pb-10 text-moon-2">
-      <Straggler />
+    <footer className="border-t border-line pt-16 pb-12 text-[16px] leading-6 text-ink-2">
       <div className="later [--tall:760px] sm:[--tall:550px] lg:[--tall:370px]">
-        <div className="wrap grid gap-12 lg:grid-cols-[1.2fr_2fr]">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <Logo />
-            <p className="mt-4 max-w-[34ch]">Baaz is the Urdu word for falcon. It is free software, made to be kept.</p>
+            <p className="mt-6 max-w-[34ch]"><span lang="ur" dir="rtl" className="mb-4 block w-fit font-urdu text-[40px] leading-[1.6] text-ink">باز</span>Baaz is the Urdu word for falcon. It is free software, made to be kept.</p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {COLUMNS.map((c) => (
               <nav key={c.title} aria-label={c.title}>
-                <h2 className="font-sans text-[15px] font-semibold text-moon">{c.title}</h2>
+                <h2 className="text-[15px] font-semibold text-ink">{c.title}</h2>
                 <ul className="mt-2">
-                  {c.links.map((l) => <li key={l.href}><Link href={l.href} className="inline-flex min-h-11 items-center transition-colors hover:text-amber">{l.name}</Link></li>)}
+                  {c.links.map((l) => <li key={l.href}><Link href={l.href} className="inline-flex min-h-10 items-center transition-colors hover:text-ink">{l.name}</Link></li>)}
                 </ul>
               </nav>
             ))}
           </div>
         </div>
-        <p className="wrap mt-12 text-[14px] leading-relaxed">
+        <p className="wrap mt-16 text-[14px] leading-6 text-ink-3">
           Baaz is not connected to Internet Download Manager or Tonec Inc.; IDM and Internet Download Manager are their names. Only download what you are allowed to keep.
         </p>
       </div>

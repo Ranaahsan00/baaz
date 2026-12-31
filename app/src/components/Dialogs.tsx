@@ -102,7 +102,7 @@ function PairDialog() {
       }
     >
       <p className="text-ink-2">{t("The Baaz extension wants to send downloads to this app. The extension shows the same code:")}</p>
-      <p className="nums my-5 text-center font-display text-5xl font-bold tracking-[0.18em]">{pair.code}</p>
+      <p className="nums my-6 text-center text-5xl font-semibold tracking-[0.18em]">{pair.code}</p>
       <p className="text-[13px] text-ink-3">{t("If you did not click Connect in your browser just now, do not allow it.")}</p>
     </Dialog>
   );
@@ -121,8 +121,8 @@ function PowerDialog() {
   return (
     <Dialog title={t("The queue has finished")} onClose={stop} width={420} footer={<Button kind="primary" size="l" autoFocus icon={X} onClick={stop} className="w-full">{t("Cancel")}</Button>}>
       <div className="flex items-center gap-4 py-2">
-        <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent-soft text-accent-ink"><Power size={26} /></span>
-        <p className="text-[15px]">{text}<br /><b className="nums font-display text-2xl font-bold">{t("in {n} seconds", { n: left })}</b></p>
+        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-track text-ink"><Power size={26} /></span>
+        <p className="text-[15px]">{text}<br /><b className="figure text-2xl font-semibold">{t("in {n} seconds", { n: left })}</b></p>
       </div>
     </Dialog>
   );
@@ -133,9 +133,9 @@ function Welcome() {
   const finish = () => void saveSettings({ welcomed: true });
   return (
     <Dialog title={t("Welcome to Baaz")} onClose={finish} width={560} footer={<Button kind="primary" size="l" onClick={finish} className="w-full">{t("Start downloading")}</Button>}>
-      <div className="grid place-items-center rounded-2xl bg-night px-6 pt-6 pb-4"><Wing className="h-36" fill={Array.from({ length: 16 }, (_, i) => Math.max(0.12, 1 - i * 0.055))} label="" /></div>
+      <div className="grid place-items-center rounded-2xl bg-[radial-gradient(70%_120%_at_50%_100%,var(--light-1),transparent)] px-6 pt-8 pb-6 shadow-[inset_0_0_0_1px_var(--line)]"><Wing className="h-36" fill={Array.from({ length: 16 }, (_, i) => Math.max(0.12, 1 - i * 0.055))} label="" /></div>
       <p className="mt-4 text-ink-2">{t("Baaz fetches files over many connections at once, keeps going after a power cut, and lets you pick the quality of a video.")}</p>
-      <div className="mt-5 grid gap-5">
+      <div className="mt-6 grid gap-6">
         <Row label={t("Language")}>
           <Segmented label={t("Language")} value={language()} onChange={(v) => void saveSettings({ language: v })} options={[["en", "English"], ["ur", "Roman Urdu"]]} />
         </Row>
@@ -165,15 +165,15 @@ export function Toasts() {
   const toasts = useStore((s) => s.toasts);
   const Icon = { good: CheckCircle2, bad: XCircle, plain: Download };
   return (
-    <div role="status" aria-live="polite" className="pointer-events-none fixed right-5 bottom-5 z-40 grid w-[min(400px,calc(100vw-2rem))] gap-2 max-md:right-4 max-md:bottom-24">
+    <div role="status" aria-live="polite" className="pointer-events-none fixed right-6 bottom-6 z-40 grid w-[min(400px,calc(100vw-2rem))] gap-2 max-md:right-4 max-md:bottom-28">
       {toasts.map((x) => {
         const I = Icon[x.tone];
         return (
-          <div key={x.id} className="pointer-events-auto flex items-center gap-3 rounded-xl bg-night py-2.5 pr-2 pl-3.5 text-night-ink shadow-high animate-rise">
-            <I size={18} className={{ good: "text-[#4cc38a]", bad: "text-[#ff8a76]", plain: "text-accent" }[x.tone]} />
+          <div key={x.id} className="pointer-events-auto flex items-center gap-4 rounded-2xl glass-high py-2 pr-2 pl-4 animate-rise">
+            <I size={18} className={{ good: "text-accent", bad: "text-bad", plain: "text-ink-2" }[x.tone]} />
             <span className="min-w-0 flex-1 text-[13.5px] break-words">{x.text}</span>
-            {x.action && <button type="button" className="h-9 rounded-lg px-3 font-semibold text-accent hover:bg-night-2" onClick={() => { x.action!.run(); dismiss(x.id); }}>{x.action.label}</button>}
-            <button type="button" aria-label={t("Close")} className="grid size-9 place-items-center rounded-lg text-night-ink-2 hover:bg-night-2" onClick={() => dismiss(x.id)}><X size={16} /></button>
+            {x.action && <button type="button" className="h-10 rounded-lg px-4 font-semibold text-accent hover:bg-hover" onClick={() => { x.action!.run(); dismiss(x.id); }}>{x.action.label}</button>}
+            <button type="button" aria-label={t("Close")} className="grid size-10 place-items-center rounded-lg text-ink-2 hover:bg-hover" onClick={() => dismiss(x.id)}><X size={16} /></button>
           </div>
         );
       })}

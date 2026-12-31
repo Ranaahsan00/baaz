@@ -33,13 +33,13 @@ export default async function Changelog() {
   const { list } = await published();
   return (
     <>
-      <PageHead pose="hatch" title="What is new." trail={[{ name: "What is new", path: "/changelog" }]} />
+      <PageHead title="What is new." trail={[{ name: "What is new", path: "/changelog" }]} />
       <div className="wrap max-w-[960px] pt-16 lg:pt-20">
-        {list.length === 0 && <p className="lead">The first version is on its way.{SOURCE && <> Follow it <a className="font-semibold text-ember underline underline-offset-4" href={SOURCE}>on GitHub</a>.</>}</p>}
+        {list.length === 0 && <p className="lead">The first version is on its way.{SOURCE && <> Follow it <a className="link" href={SOURCE}>on GitHub</a>.</>}</p>}
         {list.map((r) => (
-          <article key={r.version} className="border-t border-line py-10">
-            <h2 className="nums text-[2rem] font-bold tracking-tight">Baaz {r.version}</h2>
-            <p className="nums text-ink-2"><time dateTime={r.date}>{new Date(r.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>
+          <article key={r.version} className="glass mb-6 rounded-3xl p-6 sm:p-12">
+            <h2 className="nums head">Baaz {r.version}</h2>
+            <p className="nums mt-2 text-ink-3"><time dateTime={r.date}>{new Date(r.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p>
             <Notes text={r.notes} />
           </article>
         ))}

@@ -10,7 +10,7 @@ export const metadata = page({
 export default function Terms() {
   return (
     <>
-      <PageHead pose="paper" title="Terms and licence." trail={[{ name: "Terms and licence", path: "/terms" }]}>
+      <PageHead title="Terms and licence." trail={[{ name: "Terms and licence", path: "/terms" }]}>
         <p>In one sentence: use it, share it, change it, and only download what you are allowed to keep.</p>
       </PageHead>
       <div className="wrap prose pt-12 lg:pt-16">

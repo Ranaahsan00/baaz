@@ -23,7 +23,7 @@ use tokio_util::sync::CancellationToken;
 
 static EXTENSION: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/../../extension/dist/chrome");
 const COUNTDOWN: u64 = 60;
-const NIGHT: Color = Color(18, 23, 35, 255);
+const NIGHT: Color = Color(7, 9, 13, 255);
 
 #[derive(Clone, Default)]
 pub struct Now {

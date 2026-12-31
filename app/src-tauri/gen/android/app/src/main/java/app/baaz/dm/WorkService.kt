@@ -36,7 +36,7 @@ class WorkService : Service() {
       channels(c)
       latest = NotificationCompat.Builder(c, WORK)
         .setSmallIcon(R.drawable.ic_status)
-        .setColor(0xFFFFB020.toInt())
+        .setColor(0xFF1C6FE8.toInt())
         .setContentTitle(title)
         .setContentText("${Formatter.formatShortFileSize(c, speed)}/s" + if (percent != null) " · $percent%" else "")
         .setProgress(100, percent ?: 0, percent == null)
@@ -69,7 +69,7 @@ class WorkService : Service() {
       val id = next++
       post(c, id, NotificationCompat.Builder(c, DONE)
         .setSmallIcon(R.drawable.ic_status)
-        .setColor(0xFFFFB020.toInt())
+        .setColor(0xFF1C6FE8.toInt())
         .setContentTitle(title)
         .setContentText(text)
         .setContentIntent(open(c, target, id))

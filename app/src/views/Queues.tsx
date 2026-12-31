@@ -24,7 +24,7 @@ export function Queues() {
   };
   return (
     <Page title={t("Queues and schedule")} actions={<Button icon={Plus} onClick={() => setName("")}>{t("New queue")}</Button>}>
-      <p className="-mt-3 mb-5 text-ink-2">{t("A queue downloads its files one after another. Give it a time and Baaz does the work while you sleep.")}</p>
+      <p className="-mt-2 mb-6 text-ink-2 max-md:mt-0">{t("A queue downloads its files one after another. Give it a time and Baaz does the work while you sleep.")}</p>
       {name !== null && (
         <form onSubmit={(e) => { e.preventDefault(); create(); }} className={`${card} mb-4 flex gap-2 p-4`}>
           <Input autoFocus value={name} aria-label={t("Queue name")} placeholder={t("Queue name")} onChange={(e) => setName(e.target.value)} />
@@ -47,11 +47,11 @@ function QueueCard({ q }: { q: Queue }) {
   const shown = all ? items : items.slice(0, 5);
   const done: [WhenDone, string][] = [["nothing", t("Do nothing")], ["quit", t("Close Baaz")], ["sleep", t("Put the computer to sleep")], ["shutdown", t("Shut the computer down")]];
   return (
-    <section className={`${card} p-5 max-sm:p-4`}>
-      <header className="flex flex-wrap items-center gap-3">
-        <span className={clsx("grid size-11 place-items-center rounded-xl", q.running ? "bg-accent text-on-accent" : "bg-track text-ink-2")}>{s.on ? <CalendarClock size={21} /> : <ListOrdered size={21} />}</span>
+    <section className={`${card} p-6 max-sm:p-4`}>
+      <header className="flex flex-wrap items-center gap-4">
+        <span className={clsx("grid size-12 place-items-center rounded-2xl", q.running ? "bg-accent-soft text-accent-ink" : "bg-track text-ink-2")}>{s.on ? <CalendarClock size={21} /> : <ListOrdered size={21} />}</span>
         <div className="min-w-0 flex-1">
-          <h2 className="truncate font-display text-[17px] font-bold">{queueName(q)}</h2>
+          <h2 className="truncate text-base leading-6 font-semibold">{queueName(q)}</h2>
           <p className="text-[13px] text-ink-2">
             {[q.running ? t("Running") : t("Stopped"), count(items.length, "1 file", "{n} files"), s.on ? (s.stop ? t("from {a} to {b}", { a: s.start, b: s.stop }) : t("starts at {a}", { a: s.start })) : ""].filter(Boolean).join(" · ")}
           </p>
@@ -63,15 +63,15 @@ function QueueCard({ q }: { q: Queue }) {
       </header>
 
       {items.length > 0 && (
-        <ul className="mt-4 overflow-hidden rounded-xl border border-line">
+        <ul className="mt-4 overflow-hidden rounded-2xl border border-line">
           {shown.map((d, i) => (
-            <li key={d.id} className="flex items-center gap-3 border-b border-line py-1.5 pr-1.5 pl-3 last:border-0 max-sm:gap-2 max-sm:pr-0.5 max-sm:pl-2.5">
+            <li key={d.id} className="flex items-center gap-4 border-b border-line py-2 pr-2 pl-4 last:border-0 max-sm:gap-2 max-sm:pr-1 max-sm:pl-2">
               <FileIcon d={{ ...d, media: null }} size={30} />
-              <span className="flex min-w-0 flex-1 items-center gap-3 max-sm:block">
+              <span className="flex min-w-0 flex-1 items-center gap-4 max-sm:block">
                 <span className="block min-w-0 flex-1 truncate font-medium" title={d.name}>{d.name}</span>
                 <span className="nums block truncate text-[13px] text-ink-3">{isActive(d) ? t("Downloading") : bytes(d.total)}</span>
               </span>
-              <span className="flex shrink-0 gap-3 max-sm:gap-0">
+              <span className="flex shrink-0 gap-4 max-sm:gap-0">
                 <IconButton size={32} icon={ArrowUp} label={t("Earlier")} disabled={!i} onClick={() => void reorder(d.id, items[i - 1].id)} />
                 <IconButton size={32} icon={ArrowDown} label={t("Later")} disabled={i === items.length - 1} onClick={() => void reorder(d.id, items[i + 2]?.id ?? null)} />
               </span>
@@ -81,26 +81,26 @@ function QueueCard({ q }: { q: Queue }) {
         </ul>
       )}
 
-      <div className="mt-5 grid gap-5 border-t border-line pt-5 sm:grid-cols-2">
+      <div className="mt-6 grid gap-6 border-t border-line pt-6 sm:grid-cols-2">
         <Field label={t("Files at the same time")}>{(id) => <Stepper id={id} min={1} max={16} value={q.maxActive} onChange={(maxActive) => save({ maxActive })} />}</Field>
         {!platform.mobile && <Field label={t("When everything is finished")}>{(id) => <Select id={id} value={q.whenDone} options={done} onChange={(whenDone) => save({ whenDone })} />}</Field>}
       </div>
-      <div className="mt-5 flex items-center gap-3">
+      <div className="mt-6 flex items-center gap-4">
         <Switch label={t("Run by the clock")} on={s.on} onChange={(on) => plan({ on })} />
         <b className="font-semibold">{t("Run by the clock")}</b>
       </div>
       {s.on && (
         <div className="mt-4 grid gap-4 animate-fade">
-          <div className="flex flex-wrap items-end gap-3">
+          <div className="flex flex-wrap items-end gap-4">
             <Field label={t("Start at")}>{(id) => <Input id={id} type="time" value={s.start} onChange={(e) => e.target.value && plan({ start: e.target.value })} className="w-35!" />}</Field>
             <Field label={t("Stop at")}>{(id) => <Input id={id} type="time" value={s.stop} onChange={(e) => plan({ stop: e.target.value })} className="w-35!" />}</Field>
             {s.stop && <Button kind="quiet" size="s" className="mb-1" onClick={() => plan({ stop: "" })}>{t("Run until finished")}</Button>}
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
             {DAYS.map((d, i) => (
               <button
                 key={d} type="button" aria-pressed={s.days[i]} onClick={() => plan({ days: s.days.map((x, j) => (j === i ? !x : x)) })}
-                className={clsx("h-9 min-w-12 rounded-lg px-2 text-[13px] font-semibold pointer-coarse:h-11", s.days[i] ? "bg-accent-soft text-accent-ink" : "bg-track/60 text-ink-3")}
+                className={clsx("h-10 min-w-12 rounded-lg px-2 text-[13px] font-semibold pointer-coarse:h-12", s.days[i] ? "bg-accent-soft text-accent-ink" : "bg-track/60 text-ink-3")}
               >
                 {t(d)}
               </button>

@@ -20,7 +20,7 @@ export default async function Urdu() {
   return (
     <div lang="ur-Latn">
       <PageHead
-        pose="salam" title="Baaz se download karna seekhein."
+        title="Baaz se download karna seekhein."
         trail={[{ name: "Roman Urdu", path: "/ur" }]}
         extra={[{ "@type": "HowTo", name: "Baaz se file ya video download karna", inLanguage: "ur-Latn", url: `${SITE}/ur`, step: UR_STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })) }, faq(UR_QUESTIONS)]}
       >
@@ -32,26 +32,26 @@ export default async function Urdu() {
         <HowTo film={FILM} urdu label="Baaz istemal karne ka tareeqa" />
       </div>
 
-      <Part className="pt-28 [--tall:800px] lg:[--tall:480px]">
+      <Part className="pt-24 lg:pt-32 [--tall:800px] lg:[--tall:480px]">
         <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.4fr]">
           <Title text="Chaar qadam, bas." />
           <Steps list={UR_STEPS} />
         </div>
       </Part>
 
-      <Part className="pt-28 [--tall:2200px] md:[--tall:1300px]">
-        <Title text="Is se aage." className="wrap head mb-10" />
-        <Flock className="wrap grid gap-5 md:grid-cols-2">
+      <Part className="pt-24 lg:pt-32 [--tall:2200px] md:[--tall:1300px]">
+        <Title text="Is se aage." className="wrap head mb-8" />
+        <Flock className="wrap grid gap-4 md:grid-cols-2 lg:gap-6">
           {UR_MORE.map((m) => (
-            <Item as="article" key={m.title} className="rounded-[26px] bg-sheet p-7 sm:p-8">
-              <h3 className="text-[1.45rem] leading-tight font-bold tracking-tight">{m.title}</h3>
-              <ol className="mt-4 grid list-decimal gap-2.5 pl-5 text-ink-2 marker:font-bold marker:text-ember">{m.points.map((p) => <li key={p} className="pl-1.5">{p}</li>)}</ol>
+            <Item as="article" key={m.title} className="glass rounded-3xl p-6 sm:p-8">
+              <h3 className="sub">{m.title}</h3>
+              <ol className="mt-4 grid list-decimal gap-2 pl-6 text-[16px] leading-6 text-ink-2 marker:text-ink-3">{m.points.map((p) => <li key={p} className="pl-1">{p}</li>)}</ol>
             </Item>
           ))}
         </Flock>
       </Part>
 
-      <Part className="pt-28 [--tall:718px] lg:[--tall:534px]">
+      <Part className="pt-24 lg:pt-32 [--tall:718px] lg:[--tall:534px]">
         <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.7fr]">
           <Title text="Aksar poochhe jane wale sawal." />
           <Questions list={UR_QUESTIONS} open />

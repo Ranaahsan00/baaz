@@ -10,7 +10,7 @@ export const metadata = page({
 export default function Privacy() {
   return (
     <>
-      <PageHead pose="shy" title="We do not know you, and that is the plan." trail={[{ name: "Privacy", path: "/privacy" }]}>
+      <PageHead title="We do not know you, and that is the plan." trail={[{ name: "Privacy", path: "/privacy" }]}>
         <p>Baaz has no servers, no accounts and no statistics about its users. Here is everything it does with data. Last changed on 26 December 2026.</p>
       </PageHead>
       <div className="wrap prose pt-12 lg:pt-16">

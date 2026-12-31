@@ -61,14 +61,14 @@ export function Video() {
   return (
     <Page title={t("Video and music")}>
       <form onSubmit={(e) => { e.preventDefault(); void submit(); }} className="flex gap-2 max-sm:flex-col">
-        <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder={t("Paste the link of a video, song or playlist")} aria-label={t("Video link")} inputMode="url" className="h-12! rounded-xl! text-[15px]" />
-        <Button type="submit" kind="primary" size="l" icon={url.trim() ? ArrowRight : ClipboardPaste} disabled={busy} className="rounded-xl">{url.trim() ? t("Show qualities") : t("Paste")}</Button>
+        <Input value={url} onChange={(e) => setUrl(e.target.value)} placeholder={t("Paste the link of a video, song or playlist")} aria-label={t("Video link")} inputMode="url" className="h-12! rounded-2xl! text-[15px]" />
+        <Button type="submit" kind="primary" size="l" icon={url.trim() ? ArrowRight : ClipboardPaste} disabled={busy} className="rounded-2xl">{url.trim() ? t("Show qualities") : t("Paste")}</Button>
       </form>
 
-      <div className="mt-5">
+      <div className="mt-6">
         {busy && (
-          <div className={`${card} p-5`} role="status">
-            <div className="flex items-center gap-3">
+          <div className={`${card} p-6`} role="status">
+            <div className="flex items-center gap-4">
               <Loader2 size={20} className="shrink-0 animate-spin text-accent-ink" />
               <div className="min-w-0 flex-1">
                 <b className="font-semibold">{installing.length ? t("Getting the free video tools, only needed once") : t("Asking {site} for the qualities", { site: host(url) })}</b>
@@ -76,14 +76,14 @@ export function Video() {
               </div>
               <Button size="s" onClick={() => { ask.current++; setBusy(false); void api.cancelLookup(); }}>{t("Stop")}</Button>
             </div>
-            {installing.length > 0 && <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-track"><span className="block h-full rounded-full bg-chart transition-[width]" style={{ width: `${progress * 100}%` }} /></div>}
+            {installing.length > 0 && <div className="mt-4 h-2 overflow-hidden rounded-full bg-track"><span className="block h-full rounded-full bg-chart transition-[width]" style={{ width: `${progress * 100}%` }} /></div>}
           </div>
         )}
         {fault && (
           <Note tone="bad" icon={AlertTriangle}>
             <b className="font-semibold">{t("The video could not be read")}</b>
             <p>{faultText(fault)}</p>
-            <div className="mt-2.5 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               <Button size="s" onClick={() => void look(url.trim())}>{t("Try again")}</Button>
               <Button size="s" onClick={() => openAdd(url.trim())}>{t("Download as a normal file")}</Button>
             </div>
@@ -128,23 +128,23 @@ function VideoCard({ info, onList }: { info: MediaInfo; onList?: () => void }) {
   }
   return (
     <div className={`${card} overflow-hidden animate-rise`}>
-      <div className="flex gap-4 p-5 max-sm:flex-col">
-        <div className="relative aspect-video w-60 shrink-0 self-start overflow-hidden rounded-xl bg-night max-sm:w-full">
+      <div className="flex gap-4 p-6 max-sm:flex-col">
+        <div className="relative aspect-video w-60 shrink-0 self-start overflow-hidden rounded-2xl bg-night max-sm:w-full">
           {info.thumbnail && <img src={info.thumbnail} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />}
-          {!!info.duration && <span className="nums absolute right-2 bottom-2 rounded-md bg-night/90 px-1.5 text-xs leading-5 font-semibold text-night-ink">{clock(info.duration)}</span>}
+          {!!info.duration && <span className="nums absolute right-2 bottom-2 rounded-md bg-night/75 px-2 text-xs leading-6 font-medium text-night-ink">{clock(info.duration)}</span>}
         </div>
         <div className="min-w-0 flex-1">
           <Field label={t("Save as")}>{(id) => <Input id={id} value={title} onChange={(e) => setTitle(e.target.value)} className="font-semibold" />}</Field>
           <p className="mt-2 truncate text-[13px] text-ink-2">{[info.author, info.site].filter(Boolean).join(" · ")}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {info.live && <span className="inline-flex items-center gap-1.5 rounded-full bg-bad-soft px-2.5 py-1 text-xs font-semibold text-bad"><Radio size={13} /> {t("Live: records from now on")}</span>}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {info.live && <span className="inline-flex items-center gap-2 rounded-full bg-bad-soft px-2 py-1 text-xs font-semibold text-bad"><Radio size={13} /> {t("Live: records from now on")}</span>}
             {onList && <Button size="s" icon={ListVideo} onClick={onList}>{t("Get the whole playlist")}</Button>}
           </div>
         </div>
       </div>
 
       {info.videos.length > 0 && info.audios.length > 0 && (
-        <div className="px-5 pb-3">
+        <div className="px-6 pb-4">
           <Segmented label={t("Type")} value={kind} onChange={setKind} options={[["video", <><VideoIcon size={15} /> {t("Video")}</>], ["audio", <><Music size={15} /> {t("Only sound")}</>]]} />
         </div>
       )}
@@ -152,8 +152,8 @@ function VideoCard({ info, onList }: { info: MediaInfo; onList?: () => void }) {
         {list.map((c) => <Quality key={c.id} c={c} on={c === picked} pick={() => (kind === "video" ? setVideo(c.id) : setAudio(c.id))} />)}
       </ul>
       {kind === "video" && info.subtitles.length > 0 && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-5 py-3">
-          <span className="flex items-center gap-1.5 text-[13px] font-semibold text-ink-2"><Captions size={16} /> {t("Subtitles")}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-6 py-4">
+          <span className="flex items-center gap-2 text-[13px] font-semibold text-ink-2"><Captions size={16} /> {t("Subtitles")}</span>
           {info.subtitles.slice(0, 12).map((s) => (
             <label key={s.lang} className="flex items-center text-[13px]">
               <Checkbox label={s.name} on={subs.has(s.lang)} onChange={(v) => setSubs((o) => { const n = new Set(o); if (v) n.add(s.lang); else n.delete(s.lang); return n; })} />
@@ -177,12 +177,12 @@ function Quality({ c, on, pick }: { c: Choice; on: boolean; pick: () => void }) 
     <li>
       <button
         type="button" role="radio" aria-checked={on} onClick={pick}
-        className={clsx("nums flex h-12 w-full items-center gap-3 border-b border-line px-5 text-left last:border-0 focus-visible:outline-offset-[-3px]", on ? "bg-accent-soft" : "hover:bg-hover")}
+        className={clsx("nums flex h-12 w-full items-center gap-4 border-b border-line px-6 text-left last:border-0 focus-visible:outline-offset-[-3px]", on ? "bg-accent-soft" : "hover:bg-hover")}
       >
         <span className={clsx("grid size-5 shrink-0 place-items-center rounded-full border-[1.5px]", on ? "border-accent bg-accent" : "border-line-strong")}>{on && <span className="size-2 rounded-full bg-on-accent" />}</span>
-        <b className="w-20 font-display text-[16px] font-bold">{c.label}</b>
+        <b className="w-20 text-base font-semibold">{c.label}</b>
         <span className="flex-1 truncate text-[13px] text-ink-2">{t(c.note)}</span>
-        <span className="text-[12.5px] text-ink-3 max-sm:hidden">{c.codec} · {c.ext.toUpperCase()}</span>
+        <span className="text-xs text-ink-3 max-sm:hidden">{c.codec} · {c.ext.toUpperCase()}</span>
         <span className="w-24 text-right font-semibold">{c.size ? `${c.approx ? "≈ " : ""}${bytes(c.size)}` : "–"}</span>
       </button>
     </li>
@@ -219,9 +219,9 @@ function PlaylistCard({ info }: { info: MediaInfo }) {
   };
   return (
     <div className={`${card} overflow-hidden animate-rise`}>
-      <div className="flex flex-wrap items-center gap-3 p-5 pb-4">
+      <div className="flex flex-wrap items-center gap-4 p-6 pb-4">
         <div className="min-w-0 flex-1">
-          <h2 className="truncate font-display text-lg font-bold">{list.title}</h2>
+          <h2 className="truncate text-lg leading-6 font-semibold">{list.title}</h2>
           <p className="text-[13px] text-ink-2">{[count(list.count, "1 video", "{n} videos"), info.site].filter(Boolean).join(" · ")}</p>
         </div>
         <Select className="w-44" aria-label={t("Quality")} value={quality} options={options} onChange={setQuality} />
@@ -232,7 +232,7 @@ function PlaylistCard({ info }: { info: MediaInfo }) {
       </div>
       <ul className="max-h-[52dvh] overflow-y-auto">
         {list.items.map((v, i) => (
-          <li key={i} className="flex items-center gap-3 border-b border-line px-4 py-2 last:border-0">
+          <li key={i} className="flex items-center gap-4 border-b border-line px-4 py-2 last:border-0">
             <Checkbox label={v.title} on={!off.has(i)} onChange={(on) => setOff((o) => { const n = new Set(o); if (on) n.delete(i); else n.add(i); return n; })} />
             <span className="nums w-6 text-right text-[13px] text-ink-3">{i + 1}</span>
             <span className="h-10 w-18 shrink-0 overflow-hidden rounded-md bg-track">{v.thumbnail && <img src={v.thumbnail} alt="" loading="lazy" referrerPolicy="no-referrer" className="size-full object-cover" />}</span>

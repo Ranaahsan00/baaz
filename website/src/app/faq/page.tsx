@@ -14,12 +14,12 @@ export const metadata = page({
 export default function Faq() {
   return (
     <>
-      <PageHead pose="wonder" title="Questions and answers." trail={[{ name: "Questions", path: "/faq" }]} extra={[faq(QUESTIONS)]} />
+      <PageHead title="Questions and answers." trail={[{ name: "Questions", path: "/faq" }]} extra={[faq(QUESTIONS)]} />
       <div className="wrap max-w-[960px] pt-16 lg:pt-20">
         <Questions list={QUESTIONS} open as="h2" />
         <p className="mt-10 text-ink-2">
-          Not answered? The <Link href="/guide" className="font-semibold text-ember underline underline-offset-4">guide</Link> explains every part of the app
-          {SOURCE && <>, and you can <a href={`${SOURCE}/issues`} className="font-semibold text-ember underline underline-offset-4">ask on GitHub</a></>}.
+          Not answered? The <Link href="/guide" className="link">guide</Link> explains every part of the app
+          {SOURCE && <>, and you can <a href={`${SOURCE}/issues`} className="link">ask on GitHub</a></>}.
         </p>
       </div>
       <PageEnd />

@@ -15,15 +15,15 @@ export function PasteBar() {
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); void submit(); }}
-      className="flex items-center gap-2 rounded-[18px] border border-line-strong bg-surface p-2 pl-4 shadow-card transition-[border,box-shadow] focus-within:border-accent focus-within:ring-4 focus-within:ring-accent/20"
+      className="flex items-center gap-2 rounded-card glass p-2 pl-6 transition-[border-color,outline-color] outline-4 outline-transparent focus-within:border-accent focus-within:outline-accent-soft max-md:pl-4"
     >
       <Link size={19} className="shrink-0 text-ink-3" />
       <input
         value={text} onChange={(e) => setText(e.target.value)} aria-label={t("Link to a file or video")} type="text" inputMode="url"
         autoComplete="off" spellCheck={false} placeholder={t("Paste a file or video link")}
-        className="h-11 min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-ink-3"
+        className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-3"
       />
-      <Button type="submit" kind="primary" size="l" icon={text.trim() ? ArrowDown : ClipboardPaste} className="rounded-xl max-md:h-11 max-md:px-4">
+      <Button type="submit" kind="primary" size="l" icon={text.trim() ? ArrowDown : ClipboardPaste} className="rounded-2xl max-md:px-4">
         {text.trim() ? t("Download") : t("Paste")}
       </Button>
     </form>

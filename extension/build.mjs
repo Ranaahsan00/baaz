@@ -46,7 +46,7 @@ async function make(target, { firefox = false, store = false }) {
   for (const f of fs.readdirSync(path.join(here, "static"))) copy(path.join(here, "static", f), path.join(out, f));
   copy(path.join(here, "src/panel.css"), path.join(out, "panel.css"));
   for (const f of fs.readdirSync(path.join(here, "icons"))) copy(path.join(here, "icons", f), path.join(out, "icons", f));
-  for (const f of ["bricolage-grotesque", "instrument-sans"])
+  for (const f of ["mona-sans"])
     copy(path.join(here, `node_modules/@fontsource-variable/${f}/files/${f}-latin-wght-normal.woff2`), path.join(out, `fonts/${f}.woff2`));
   fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(manifest(firefox), null, 2));
 

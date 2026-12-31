@@ -3,7 +3,7 @@
 import { useMotionValueEvent, useReducedMotionConfig, useSpring, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
-import { AMBERS, COVERTS, FEATHERS, filled, outline, PACE, PARTS } from "./feathers";
+import { FEATHERS, filled, outline, PACE, PARTS } from "./feathers";
 import { Art, Title, useNear, usePass } from "./motion";
 
 const STEPS = [
@@ -125,40 +125,42 @@ export function Story({ id }: { id: string }) {
 
   const [firstOne, firstTwo] = caption(0.6, first);
   return (
-    <div ref={box} className="relative motion-safe:h-[310svh] noscript:h-auto!">
+    <div ref={box} className="relative motion-safe:h-[280svh] noscript:h-auto!">
       <div className="flex items-center motion-safe:sticky motion-safe:top-0 motion-safe:h-svh motion-safe:min-h-[600px] motion-reduce:py-24 noscript:static! noscript:h-auto! noscript:py-24">
-        <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-6 pt-16 lg:grid-cols-[1fr_1.12fr]">
+        <div className="wrap grid grid-cols-[minmax(0,1fr)] items-center gap-x-16 gap-y-8 pt-16 lg:grid-cols-[1fr_1.12fr]">
           <div className="max-lg:order-1">
-            <Title id={id} text="Sixteen feathers lift more than one." className="head max-lg:hidden" />
-            <ol className="relative mt-10 grid gap-8 max-lg:mt-0 lg:pl-8 short:lg:mt-6 short:lg:gap-5">
-              <span aria-hidden="true" className="absolute inset-y-1 left-0 w-1 overflow-hidden rounded-full bg-night-3 max-lg:hidden motion-reduce:hidden"><m.span className="block size-full origin-top bg-amber" style={{ scaleY: line }} /></span>
+            <Title id={id} text="Sixteen parts arrive sooner than one file." className="head max-lg:hidden" />
+            <ol className="relative mt-12 grid gap-8 max-lg:mt-0 lg:pl-8 short:lg:mt-6 short:lg:gap-4">
+              <span aria-hidden="true" className="absolute inset-y-1 left-0 w-0.5 overflow-hidden rounded-full bg-track max-lg:hidden motion-reduce:hidden"><m.span className="block size-full origin-top bg-blue" style={{ scaleY: line }} /></span>
               {STEPS.map((s, i) => (
-                <li key={s.name} className={`noscript:row-auto! noscript:translate-y-0! noscript:opacity-100! transition-[opacity,transform] duration-500 ease-wing motion-safe:max-lg:col-start-1 motion-safe:max-lg:row-start-1 ${step === i ? "" : `motion-safe:max-lg:opacity-0 motion-safe:lg:opacity-70 ${i < step ? "motion-safe:max-lg:-translate-y-5" : "motion-safe:max-lg:translate-y-5"}`}`}>
-                  <h3 className="text-[clamp(1.45rem,2.1vw,1.85rem)] leading-tight font-bold tracking-tight">{s.name}</h3>
-                  <p className="mt-2 max-w-[46ch] text-moon-2">{s.text}</p>
+                <li key={s.name} className={`noscript:row-auto! noscript:translate-y-0! noscript:opacity-100! transition-[opacity,transform] duration-500 ease-wing motion-safe:max-lg:col-start-1 motion-safe:max-lg:row-start-1 ${step === i ? "" : `motion-safe:max-lg:opacity-0 motion-safe:lg:opacity-50 ${i < step ? "motion-safe:max-lg:-translate-y-5" : "motion-safe:max-lg:translate-y-5"}`}`}>
+                  <h3 className="sub">{s.name}</h3>
+                  <p className="mt-2 max-w-[46ch] text-ink-2">{s.text}</p>
                 </li>
               ))}
             </ol>
           </div>
           <div aria-hidden="true">
-            <p className="head mb-4 lg:hidden">Sixteen feathers lift more than one.</p>
-            <div className="aspect-[412/420] max-h-[min(64svh,620px)] w-full max-lg:max-h-[38svh] short:max-lg:max-h-[29svh] max-[299px]:max-h-[24svh]!"><Art><svg ref={art} viewBox="10 -56 412 420" className="block size-full overflow-visible" stroke="#121723" strokeWidth={2.2} strokeLinejoin="round">
+            <p className="head mb-4 lg:hidden">Sixteen parts arrive sooner than one file.</p>
+            <div className="aspect-[412/420] max-h-[min(64svh,620px)] w-full max-lg:max-h-[38svh] short:max-lg:max-h-[29svh] max-[299px]:max-h-[24svh]!"><Art><svg ref={art} viewBox="10 -56 412 420" className="block size-full overflow-visible" stroke="#3d4c61" strokeWidth={1} strokeLinejoin="round">
               <defs>
+                <linearGradient id="sky"><stop offset=".1" stopColor="#1d4f96" /><stop offset=".6" stopColor="#4a97f2" /><stop offset="1" stopColor="#8cc6ff" /></linearGradient>
+                <linearGradient id="silver"><stop stopColor="#f4f7fb" /><stop offset="1" stopColor="#7f93ad" /></linearGradient>
                 <clipPath id="slice"><rect x={0} y={-BLOCK.h / 2} width={BLOCK.w} height={BLOCK.h} /></clipPath>
               </defs>
               <g data-s="all">
                 {first.slices.map((s, i) => (
                   <g key={i} data-s="slice" transform={s.at}>
-                    <path data-s="shape" d={s.d} fill="#2b3449" />
-                    {PIECES.map((q, n) => q.feather === i && <path key={n} data-s="piece" data-n={n} d={s.d} fill={q.from ? "#ffd071" : AMBERS[i % 2]} style={{ clipPath: first.clips[n] }} />)}
-                    {reaches(i, 62) && <g data-s="cover" clipPath="url(#slice)" style={{ opacity: first.before }}><g transform={middle(i)} stroke="none"><circle r={62} fill="#ffb020" /><path d="M-18 -30v60l52 -30z" fill="#171b26" /></g></g>}
-                    {reaches(i, 38) && <g data-s="seal" clipPath="url(#slice)" style={{ opacity: first.after }}><path transform={middle(i)} d="M-36 2l26 27 48 -56" fill="none" stroke="#171b26" strokeWidth={17} strokeLinecap="round" /></g>}
+                    <path data-s="shape" d={s.d} fill="#141c28" />
+                    {PIECES.map((q, n) => q.feather === i && <path key={n} data-s="piece" data-n={n} d={s.d} fill={q.from ? "#a6d0ff" : "url(#sky)"} style={{ clipPath: first.clips[n] }} />)}
+                    {reaches(i, 48) && <g data-s="cover" clipPath="url(#slice)" style={{ opacity: first.before }}><g transform={middle(i)} stroke="none"><circle r={48} fill="#f4f7fb" /><path d="M-14 -22v44l38 -22z" fill="#0b111a" /></g></g>}
+                    {reaches(i, 38) && <g data-s="seal" clipPath="url(#slice)" style={{ opacity: first.after }}><path transform={middle(i)} d="M-36 2l26 27 48 -56" fill="none" stroke="#0b111a" strokeWidth={14} strokeLinecap="round" /></g>}
                   </g>
                 ))}
-                {[...FEATHERS.coverts, ...FEATHERS.shoulder].map((f, i) => <path key={i} data-s="small" transform={scaled(f, 1)} d={f.d} fill={i < 11 ? COVERTS[i % 2] : "#ffe2ab"} />)}
+                {[...FEATHERS.coverts, ...FEATHERS.shoulder].map((f, i) => <path key={i} data-s="small" transform={scaled(f, 1)} d={f.d} fill="url(#silver)" />)}
               </g>
             </svg></Art></div>
-            <p ref={words} className="nums mx-auto mt-5 flex w-fit items-center gap-3 rounded-full border border-night-3 bg-night-2 px-5 py-2 text-[15px] font-semibold whitespace-nowrap max-[359px]:gap-2 max-[359px]:px-4 max-[359px]:text-[13.5px] max-[299px]:gap-1.5 max-[299px]:px-2.5 max-[299px]:text-[12px]"><span>{firstOne}</span><span className="text-amber">{firstTwo}</span></p>
+            <p ref={words} className="nums mx-auto control mt-6 flex w-fit items-center gap-3 rounded-full px-6 py-2 text-[15px] font-semibold whitespace-nowrap max-[359px]:gap-2 max-[359px]:px-4 max-[359px]:text-[13.5px] max-[299px]:gap-1.5 max-[299px]:px-2.5 max-[299px]:text-[12px]"><span>{firstOne}</span><span className="text-blue-ink">{firstTwo}</span></p>
           </div>
         </div>
       </div>

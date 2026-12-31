@@ -86,10 +86,10 @@ export function Downloads() {
 
   return (
     <div className="flex h-full min-w-0">
-      <div className="flex min-w-0 flex-1 flex-col bg-surface px-5 pt-6 max-md:px-2 max-md:pt-3">
-        <header className="flex flex-wrap items-center gap-2 px-3 max-md:px-1">
-          <h1 className="mr-auto font-display text-[26px] font-bold tracking-tight max-md:hidden">{special ?? t("Downloads")}</h1>
-          <label className="flex h-10 max-w-64 min-w-40 grow basis-40 items-center gap-2 rounded-[10px] border border-line-strong bg-surface px-3 focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/25 max-md:h-11 max-md:max-w-none max-md:min-w-32 max-md:flex-1">
+      <div className="flex min-w-0 flex-1 flex-col px-4 pt-8 max-md:px-2 max-md:pt-2">
+        <header className="flex flex-wrap items-center gap-2 px-4 max-md:px-1">
+          <h1 className="mr-auto pr-4 text-[28px] leading-8 font-semibold tracking-tight max-md:hidden">{special ?? t("Downloads")}</h1>
+          <label className="flex h-10 max-w-64 min-w-40 grow basis-40 items-center gap-2 rounded-control border border-line-strong bg-control px-4 focus-within:border-accent focus-within:ring-3 focus-within:ring-accent/25 max-md:h-12 max-md:max-w-none max-md:min-w-32 max-md:flex-1">
             <Search size={16} className="text-ink-3" />
             <input
               ref={search} value={query} onChange={(e) => useStore.setState({ query: e.target.value })} placeholder={t("Search")} aria-label={t("Search downloads")}
@@ -114,21 +114,21 @@ export function Downloads() {
           <Button kind="primary" icon={Plus} onClick={() => openAdd()} className="max-md:hidden">{t("Add")}</Button>
         </header>
 
-        <nav aria-label={t("Filter")} className="mt-4 flex gap-1 overflow-x-auto border-b border-line px-3 [scrollbar-width:none] max-md:mt-2 max-md:px-1">
+        <nav aria-label={t("Filter")} className="mt-4 flex gap-1 overflow-x-auto border-b border-line px-4 [scrollbar-width:none] max-md:mt-2 max-md:px-1">
           {tabs.map(([f, label]) => (
             <button
               key={f} type="button" aria-current={filter === f || undefined} onClick={() => useStore.setState({ filter: f, selected: new Set() })}
-              className={clsx("-mb-px flex h-10 shrink-0 items-center gap-1.5 border-b-2 px-2.5 text-[13.5px] font-semibold transition-colors max-md:h-11", filter === f ? "border-accent text-ink" : "border-transparent text-ink-2 hover:text-ink")}
+              className={clsx("-mb-px flex h-10 shrink-0 items-center gap-2 border-b-2 px-2 text-[13px] font-semibold transition-colors max-md:h-12", filter === f ? "border-ink text-ink" : "border-transparent text-ink-2 hover:text-ink")}
             >
               {label}
-              {counts[f] > 0 && <span className={clsx("nums rounded-full px-1.5 text-[11.5px]", f === "failed" ? "bg-bad-soft text-bad" : "bg-track text-ink-2")}>{counts[f]}</span>}
+              {counts[f] > 0 && <span className={clsx("nums rounded-full px-2 text-[11.5px]", f === "failed" ? "bg-bad-soft text-bad" : "bg-track text-ink-2")}>{counts[f]}</span>}
             </button>
           ))}
-          {special && <span className="-mb-px flex h-10 shrink-0 items-center gap-1.5 border-b-2 border-accent px-2.5 text-[13.5px] font-semibold">{special}<button type="button" aria-label={t("Clear")} onClick={() => useStore.setState({ filter: "all" })}><X size={14} /></button></span>}
+          {special && <span className="-mb-px flex h-10 shrink-0 items-center gap-2 border-b-2 border-ink px-2 text-[13px] font-semibold">{special}<button type="button" aria-label={t("Clear")} onClick={() => useStore.setState({ filter: "all" })}><X size={14} /></button></span>}
         </nav>
 
         {chosen.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-accent-soft py-1.5 pr-1.5 pl-3 text-accent-ink animate-fade">
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-accent-soft py-2 pr-2 pl-4 text-accent-ink animate-fade">
             <Checkbox label={t("Select all")} on={chosen.length === shown.length} some={chosen.length < shown.length} onChange={(v) => useStore.setState({ selected: new Set(v ? shown.map((d) => d.id) : []) })} />
             <b className="mr-auto font-semibold">{t("{n} selected", { n: chosen.length })}</b>
             <IconButton icon={Play} label={t("Start")} onClick={() => void attempt(() => api.start(chosen))} />
@@ -160,7 +160,7 @@ export function Downloads() {
         )}
       </div>
       {open && (wide ? (
-        <aside className="w-[372px] shrink-0 border-l border-line bg-surface animate-fade">
+        <aside className="w-96 shrink-0 border-l border-line bg-surface-2 animate-fade">
           <DetailPanel key={open.id} d={open} live={live[open.id]} missing={missing.has(open.id)} onClose={closeDetail} />
         </aside>
       ) : (
@@ -176,7 +176,7 @@ export function Downloads() {
 function List({ rows, render }: { rows: Download[]; render: (d: Download) => React.ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ top: 0, height: 900 });
-  const H = 76;
+  const H = 80;
   useEffect(() => {
     const el = box.current!;
     const read = () => setView({ top: el.scrollTop, height: el.clientHeight });
@@ -188,10 +188,10 @@ function List({ rows, render }: { rows: Download[]; render: (d: Download) => Rea
   const from = Math.max(0, Math.floor(view.top / H) - 4);
   const to = Math.min(rows.length, Math.ceil((view.top + view.height) / H) + 4);
   return (
-    <div ref={box} role="table" aria-rowcount={rows.length} aria-label={count(rows.length, "1 download", "{n} downloads")} className="min-h-0 flex-1 overflow-y-auto pt-1.5">
-      <div className="relative max-md:mb-24" style={{ height: rows.length * H + 12 }}>
+    <div ref={box} role="table" aria-rowcount={rows.length} aria-label={count(rows.length, "1 download", "{n} downloads")} className="min-h-0 flex-1 overflow-y-auto pt-2">
+      <div className="relative max-md:mb-32" style={{ height: rows.length * H + 12 }}>
         {rows.slice(from, to).map((d, i) => (
-          <div key={d.id} className="absolute inset-x-0 border-b border-line/70 py-0.5 last:border-0" style={{ top: (from + i) * H, height: H }}>{render(d)}</div>
+          <div key={d.id} className="absolute inset-x-0 border-b border-line/70 py-1 last:border-0" style={{ top: (from + i) * H, height: H }}>{render(d)}</div>
         ))}
       </div>
     </div>

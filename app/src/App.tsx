@@ -82,27 +82,27 @@ function Sidebar() {
   const list = Object.values(downloads);
   const active = list.filter(isActive).length;
   const item = (on: boolean) =>
-    clsx("flex h-10 w-full items-center gap-3 rounded-[10px] px-3 text-left font-semibold transition-colors", on ? "bg-accent text-on-accent" : "text-night-ink-2 hover:bg-night-2 hover:text-night-ink");
+    clsx("flex h-10 w-full items-center gap-4 rounded-control px-4 text-left font-semibold transition-colors", on ? "bg-control text-ink shadow-[inset_0_1px_0_var(--shine),0_0_0_1px_var(--line)] [&>svg]:text-accent" : "text-ink-2 hover:bg-hover hover:text-ink");
   return (
-    <aside className="flex w-[232px] shrink-0 flex-col bg-night px-3 py-4 text-night-ink max-md:hidden">
-      <div className="flex items-center gap-2.5 px-2 pb-4">
+    <aside className="flex w-60 shrink-0 flex-col border-r border-line bg-surface-2 px-4 py-6 max-md:hidden">
+      <div className="flex items-center gap-2 px-2 pb-6">
         <Mark size={32} />
-        <span className="font-display text-[22px] font-bold tracking-tight">Baaz</span>
+        <span className="text-xl font-semibold tracking-tight">Baaz</span>
       </div>
-      <nav aria-label={t("Main")} className="grid gap-0.5">
+      <nav aria-label={t("Main")} className="grid gap-1">
         {(Object.keys(VIEWS) as View[]).map((v) => {
           const { title, icon: Icon } = VIEWS[v];
           const on = view === v && !(v === "downloads" && filter.startsWith("c:"));
           return (
             <button key={v} type="button" aria-current={on ? "page" : undefined} onClick={() => go(v, v === "downloads" ? "all" : undefined)} className={item(on)}>
               <Icon size={18} /> <span className="flex-1">{t(title)}</span>
-              {v === "downloads" && active > 0 && <span className={clsx("nums rounded-full px-2 text-xs leading-5", on ? "bg-on-accent/12" : "bg-night-2 text-accent")}>{active}</span>}
+              {v === "downloads" && active > 0 && <span className={clsx("nums rounded-full px-2 text-xs leading-5", "bg-accent-soft font-semibold text-accent-ink")}>{active}</span>}
             </button>
           );
         })}
       </nav>
-      <h2 className="mt-6 mb-1.5 px-3 text-[12.5px] font-semibold text-night-ink-2">{t("Categories")}</h2>
-      <nav aria-label={t("Categories")} className="-mr-1 grid min-h-0 content-start gap-0.5 overflow-y-auto pr-1">
+      <h2 className="mt-6 mb-2 px-4 text-xs leading-4 font-medium text-ink-3">{t("Categories")}</h2>
+      <nav aria-label={t("Categories")} className="-mr-1 grid min-h-0 content-start gap-1 overflow-y-auto pr-1">
         {settings.categories.map((c) => {
           const Icon = categoryIcon(c.id);
           const n = list.filter((d) => d.category === c.id).length;
@@ -110,26 +110,26 @@ function Sidebar() {
           return (
             <button
               key={c.id} type="button" aria-current={on || undefined} onClick={() => go("downloads", `c:${c.id}`)}
-              className={clsx("flex h-9 items-center gap-3 rounded-[10px] px-3 text-left text-[13.5px] font-medium", on ? "bg-night-2 text-night-ink" : "text-night-ink-2 hover:bg-night-2 hover:text-night-ink")}
+              className={clsx("flex h-10 items-center gap-4 rounded-control px-4 text-left text-[13px] font-medium", on ? "bg-control text-ink" : "text-ink-2 hover:bg-hover hover:text-ink")}
             >
-              <Icon size={16} /> <span className="min-w-0 flex-1 truncate">{categoryName(c)}</span>
-              {n > 0 && <span className="nums text-xs opacity-80">{n}</span>}
+              <span className="grid w-[18px] place-items-center"><Icon size={16} /></span> <span className="min-w-0 flex-1 truncate">{categoryName(c)}</span>
+              {n > 0 && <span className="nums text-xs text-ink-3">{n}</span>}
             </button>
           );
         })}
       </nav>
-      <div className="mt-auto grid gap-1 border-t border-night-line pt-3">
-        <div className="flex items-center gap-3 px-3 py-1.5">
-          <Gauge size={17} className={settings.speedLimitOn ? "text-accent" : "text-night-ink-2"} />
+      <div className="mt-auto grid gap-1 border-t border-line pt-4">
+        <div className="flex items-center gap-4 px-4 py-2">
+          <Gauge size={17} className={settings.speedLimitOn ? "text-accent" : "text-ink-2"} />
           <button type="button" className="min-w-0 flex-1 text-left" onClick={() => { openSettings("speed"); go("settings"); }}>
             <span className="block text-[13px] font-semibold">{t("Speed limit")}</span>
-            <span className="nums block text-xs text-night-ink-2">{settings.speedLimitOn ? `${bytes(settings.speedLimit)}/s` : speed ? `${t("Off")} · ${bytes(speed)}/s` : t("Off")}</span>
+            <span className="nums block text-xs text-ink-2">{settings.speedLimitOn ? `${bytes(settings.speedLimit)}/s` : speed ? `${t("Off")} · ${bytes(speed)}/s` : t("Off")}</span>
           </button>
           <Switch label={t("Speed limit")} on={settings.speedLimitOn} onChange={(on) => void saveSettings({ speedLimitOn: on })} />
         </div>
         {!platform.mobile && (
-          <button type="button" onClick={() => { openSettings("browser"); go("settings"); }} className="flex items-center gap-3 rounded-[10px] px-3 py-2 text-left text-[13px] text-night-ink-2 hover:bg-night-2 hover:text-night-ink">
-            <span className="grid w-[17px] place-items-center"><span className={clsx("size-2.5 rounded-full", link.browsers.length ? "bg-[#4cc38a]" : "bg-night-line ring-1 ring-night-ink-2")} /></span>
+          <button type="button" onClick={() => { openSettings("browser"); go("settings"); }} className="flex items-center gap-4 rounded-control px-4 py-2 text-left text-[13px] text-ink-2 hover:bg-hover hover:text-ink">
+            <span className="grid w-[17px] place-items-center"><span className={clsx("size-2 rounded-full", link.browsers.length ? "bg-accent shadow-[0_0_0_4px_var(--accent-soft)]" : "bg-ink-3")} /></span>
             {link.browsers.length ? t("{name} connected", { name: link.browsers.map((b) => b.name).join(", ") }) : t("Connect the browser")}
           </button>
         )}
@@ -141,11 +141,11 @@ function Sidebar() {
 function TopBar() {
   const { view, speed } = useStore();
   return (
-    <header className="safe-top bg-night text-night-ink md:hidden">
-      <div className="flex h-14 items-center gap-2.5 px-4">
+    <header className="safe-top md:hidden">
+      <div className="flex h-14 items-center gap-2 px-4">
         <Mark size={28} />
-        <b className="flex-1 font-display text-lg font-bold">{view === "home" ? "Baaz" : t(VIEWS[view].title)}</b>
-        {speed > 0 && <span className="nums rounded-full bg-night-2 px-2.5 py-1 text-xs font-semibold text-accent">{bytes(speed)}/s</span>}
+        <b className="flex-1 text-lg font-semibold tracking-tight">{view === "home" ? "Baaz" : t(VIEWS[view].title)}</b>
+        {speed > 0 && <span className="nums rounded-full bg-accent-soft px-2 py-1 text-xs leading-4 font-semibold text-accent-ink">{bytes(speed)}/s</span>}
       </div>
     </header>
   );
@@ -159,34 +159,34 @@ function BottomBar() {
     const Icon = VIEWS[v].icon;
     const on = view === v;
     return (
-      <button type="button" aria-current={on ? "page" : undefined} onClick={() => go(v, v === "downloads" ? "all" : undefined)} className={clsx("relative grid h-16 place-items-center content-center gap-1 text-[11.5px] font-semibold", on ? "text-ink" : "text-ink-3")}>
-        <span className={clsx("grid h-7 w-14 place-items-center rounded-full", on && "bg-accent text-on-accent")}><Icon size={20} /></span>
+      <button type="button" aria-current={on ? "page" : undefined} onClick={() => go(v, v === "downloads" ? "all" : undefined)} className={clsx("relative grid h-18 place-items-center content-center text-[11px] leading-4 font-medium", on ? "text-ink" : "text-ink-3")}>
+        <span className={clsx("grid h-8 w-14 place-items-center rounded-full", on && "bg-accent-soft text-accent-ink")}><Icon size={20} /></span>
         {label}
-        {v === "downloads" && active > 0 && <span className="nums absolute top-1.5 right-[calc(50%-26px)] grid h-4 min-w-4 place-items-center rounded-full bg-bad px-1 text-[10px] leading-none text-white">{active}</span>}
+        {v === "downloads" && active > 0 && <span className="nums absolute top-2 right-[calc(50%-28px)] grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[10px] leading-none font-semibold text-on-accent">{active}</span>}
       </button>
     );
   };
   const inMore = view === "grabber" || view === "queues" || view === "settings";
   return (
-    <nav aria-label={t("Main")} className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface md:hidden">
+    <nav aria-label={t("Main")} className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-sheet/80 backdrop-blur-2xl backdrop-saturate-150 md:hidden">
       <div className="grid grid-cols-5 items-center">
         {tab("home", t("Home"))}
         {tab("downloads", t("Downloads"))}
-        <button type="button" aria-label={t("Add download")} onClick={() => openAdd()} className="mx-auto -mt-7 grid size-15 place-items-center rounded-full bg-accent text-on-accent shadow-high ring-4 ring-surface active:scale-95"><Plus size={28} strokeWidth={2.4} /></button>
+        <button type="button" aria-label={t("Add download")} onClick={() => openAdd()} className="mx-auto grid size-14 place-items-center rounded-full bg-primary text-on-primary shadow-card transition-transform active:scale-95"><Plus size={24} strokeWidth={2} /></button>
         {tab("video", t("Video"))}
-        <button type="button" aria-expanded={more} onClick={() => setMore(true)} className={clsx("grid h-16 place-items-center content-center gap-1 text-[11.5px] font-semibold", inMore ? "text-ink" : "text-ink-3")}>
-          <span className={clsx("grid h-7 w-14 place-items-center rounded-full", inMore && "bg-accent text-on-accent")}><MenuIcon size={20} /></span>
+        <button type="button" aria-expanded={more} onClick={() => setMore(true)} className={clsx("grid h-18 place-items-center content-center text-[11px] leading-4 font-medium", inMore ? "text-ink" : "text-ink-3")}>
+          <span className={clsx("grid h-8 w-14 place-items-center rounded-full", inMore && "bg-accent-soft text-accent-ink")}><MenuIcon size={20} /></span>
           {t("More")}
         </button>
       </div>
       {more && (
         <Dialog title={t("More")} onClose={() => setMore(false)}>
-          <div className="-mx-2 grid pb-3">
+          <div className="-mx-2 grid pb-4">
             {(["queues", "grabber", "settings"] as View[]).map((v) => {
               const { title, icon: Icon } = VIEWS[v];
               return (
-                <button key={v} type="button" onClick={() => { setMore(false); go(v); }} className="flex h-14 items-center gap-4 rounded-xl px-3 text-left text-base font-semibold hover:bg-hover">
-                  <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent-ink"><Icon size={20} /></span>
+                <button key={v} type="button" onClick={() => { setMore(false); go(v); }} className="flex h-14 items-center gap-4 rounded-2xl px-4 text-left text-base font-semibold hover:bg-hover">
+                  <span className="grid size-10 place-items-center rounded-control bg-track text-ink"><Icon size={20} /></span>
                   <span className="flex-1">{t(title)}</span> <ChevronRight size={18} className="text-ink-3" />
                 </button>
               );

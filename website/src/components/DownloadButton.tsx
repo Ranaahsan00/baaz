@@ -5,7 +5,7 @@ import * as m from "motion/react-m";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { amber } from "@/lib/looks";
+import { primary } from "@/lib/looks";
 import type { Offer, Os } from "@/lib/site";
 import { DropIcon } from "./DropIcon";
 import { snap } from "./motion";
@@ -32,13 +32,13 @@ export function DownloadButton({ main, small, words = { get: "Download for", ios
 }) {
   const os = useOs();
   const router = useRouter();
-  const look = `${amber} ${small ? "h-11 px-5 text-[15px]" : "h-16 px-7 text-lg max-sm:w-full max-sm:px-4 max-[339px]:gap-2 max-[339px]:text-[16px] max-[299px]:text-[15px]"}`;
-  if (os === "ios") return <Link href="/#devices" data-dive className={look}>{words.ios} <ArrowRight size={small ? 17 : 20} /></Link>;
+  const look = `${primary} ${small ? "h-10 rounded-xl px-4 text-[15px]" : "h-14 rounded-2xl px-6 text-[17px] max-sm:w-full max-sm:px-4 max-[339px]:text-[16px]"}`;
+  if (os === "ios") return <Link href="/#devices" className={look}>{words.ios} <ArrowRight size={small ? 16 : 20} /></Link>;
   const { href, size } = main[os];
   const direct = href.startsWith("http");
   return (
-    <m.a href={href} data-dive className={look} whileHover="drop" whileFocus="drop" whileTap={{ scale: 0.96 }} transition={snap} onClick={() => direct && setTimeout(() => router.push(`/download/${os}#install`), 900)}>
-      <DropIcon size={small ? 17 : 21} />
+    <m.a href={href} className={look} whileHover="drop" whileFocus="drop" whileTap={{ scale: 0.98 }} transition={snap} onClick={() => direct && setTimeout(() => router.push(`/download/${os}#install`), 900)}>
+      <DropIcon size={small ? 16 : 20} />
       <span>{words.get} {NAMES[os]}</span>
       {size && !small && <span className="nums text-[15px] font-medium opacity-70 max-[339px]:hidden">{size}</span>}
     </m.a>

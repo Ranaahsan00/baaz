@@ -130,8 +130,8 @@ chrome.tabs.onRemoved.addListener((tab) => {
 async function badge(tabId: number, n: number) {
   await chrome.action.setBadgeText({ tabId, text: n ? String(Math.min(n, 99)) : "" }).catch(() => {});
 }
-void chrome.action.setBadgeBackgroundColor({ color: "#FFB020" });
-void chrome.action.setBadgeTextColor?.({ color: "#171B26" });
+void chrome.action.setBadgeBackgroundColor({ color: "#1C6FE8" });
+void chrome.action.setBadgeTextColor?.({ color: "#FFFFFF" });
 
 // ------------------------------------------------- questions from the pages
 

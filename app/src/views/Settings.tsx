@@ -34,7 +34,7 @@ export function Settings() {
           {tabs.map(([id, label, Icon]) => (
             <button
               key={id} type="button" aria-current={tab === id || undefined} onClick={() => setTab(id)}
-              className={clsx("flex h-10 shrink-0 items-center gap-2.5 rounded-[10px] px-3 text-left font-semibold pointer-coarse:h-11", tab === id ? "bg-accent-soft text-accent-ink" : "text-ink-2 hover:bg-hover hover:text-ink")}
+              className={clsx("flex h-10 shrink-0 items-center gap-2 rounded-control px-4 text-left font-semibold pointer-coarse:h-12", tab === id ? "bg-control text-ink shadow-[inset_0_1px_0_var(--shine),0_0_0_1px_var(--line)]" : "text-ink-2 hover:bg-hover hover:text-ink")}
             >
               <Icon size={17} /> {label}
             </button>
@@ -50,8 +50,8 @@ export function Settings() {
 
 function Group({ title, children }: { title?: string; children: React.ReactNode }) {
   return (
-    <section className={`${card} min-w-0 px-5 py-1.5`}>
-      {title && <h2 className="pt-3.5 pb-1 font-display text-[17px] font-bold">{title}</h2>}
+    <section className={`${card} min-w-0 px-6 py-2`}>
+      {title && <h2 className="pt-6 pb-2 text-base leading-6 font-semibold">{title}</h2>}
       <div className="divide-y divide-line">{children}</div>
     </section>
   );
@@ -59,7 +59,7 @@ function Group({ title, children }: { title?: string; children: React.ReactNode 
 
 function Line({ label, hint, children, tall }: { label: string; hint?: string; children?: React.ReactNode; tall?: boolean }) {
   return (
-    <div className={clsx("py-3.5", tall ? "grid gap-2.5" : "flex flex-wrap items-center justify-between gap-x-5 gap-y-2")}>
+    <div className={clsx("py-4", tall ? "grid gap-2" : "flex flex-wrap items-center justify-between gap-x-5 gap-y-2")}>
       <div className="min-w-0 flex-1 basis-52"><b className="font-semibold">{label}</b>{hint && <p className="text-[13px] text-ink-3">{hint}</p>}</div>
       {children}
     </div>
@@ -124,7 +124,7 @@ function Files({ s }: { s: S }) {
             <Button size="s" onClick={() => setEditing(c)}>{t("Edit")}</Button>
           </Line>
         ))}
-        <div className="py-3"><Button size="s" icon={Plus} onClick={() => setEditing({ id: "", name: "", exts: [], dir: "", hosts: [] })}>{t("New category")}</Button></div>
+        <div className="py-4"><Button size="s" icon={Plus} onClick={() => setEditing({ id: "", name: "", exts: [], dir: "", hosts: [] })}>{t("New category")}</Button></div>
       </Group>
       {editing && <CategoryDialog c={editing} s={s} onClose={() => setEditing(null)} />}
     </>
@@ -202,26 +202,26 @@ function Browser({ s }: { s: S }) {
   const b = s.browser;
   const save = (x: Partial<S["browser"]>) => void saveSettings({ browser: { ...b, ...x } });
   const step = (n: number, title: string, body: React.ReactNode) => (
-    <li key={n} className="flex gap-3.5 py-3">
-      <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-soft font-display text-sm font-bold text-accent-ink">{n}</span>
+    <li key={n} className="flex gap-4 py-4">
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-track text-[13px] font-semibold text-ink">{n}</span>
       <div className="min-w-0 flex-1"><b className="font-semibold">{title}</b><div className="mt-1 text-ink-2">{body}</div></div>
     </li>
   );
-  const code = (text: string) => <button type="button" onClick={() => void copyText(text)} title={t("Copy")} className="inline-flex items-center gap-1.5 rounded-md bg-track px-2 py-0.5 font-mono text-[13px] text-ink select-text">{text} <Copy size={12} /></button>;
+  const code = (text: string) => <button type="button" onClick={() => void copyText(text)} title={t("Copy")} className="inline-flex items-center gap-2 rounded-md bg-track px-2 py-1 font-mono text-[13px] text-ink select-text">{text} <Copy size={12} /></button>;
   return (
     <>
       <Group title={t("Connected browsers")}>
         {link.browsers.length ? link.browsers.map((x) => (
           <Line key={x.id} label={x.name}>
-            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-good"><CheckCircle2 size={16} /> {t("Connected")}</span>
+            <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-accent-ink"><CheckCircle2 size={16} /> {t("Connected")}</span>
             <Button size="s" onClick={() => void attempt(() => api.unpair(x.id))}>{t("Disconnect")}</Button>
           </Line>
-        )) : <p className="py-3.5 text-ink-2">{t("No browser is connected yet. It takes about a minute:")}</p>}
+        )) : <p className="py-4 text-ink-2">{t("No browser is connected yet. It takes about a minute:")}</p>}
       </Group>
       <Group title={t("Add the extension")}>
-        <div className="py-3">
+        <div className="py-4">
           <Segmented label={t("Browser")} value={kind} onChange={setKind} options={[["chrome", "Chrome, Edge, Brave, Opera"], ["firefox", "Firefox"]]} />
-          <ol className="mt-3 divide-y divide-line">
+          <ol className="mt-4 divide-y divide-line">
             {kind === "chrome" ? [
               step(1, t("Save the extension on this computer"), <><Button size="s" icon={Puzzle} onClick={() => void attempt(() => api.saveExtension()).then((p) => p && setSaved(p))}>{t("Save extension folder")}</Button>{saved && <p className="mt-2 break-all select-text">{saved}</p>}</>),
               step(2, t("Open the extensions page"), <>{t("Copy this address into the browser:")} {code("chrome://extensions")}</>),
@@ -276,12 +276,12 @@ function VideoTab({ s }: { s: S }) {
       <Group title={t("Free video tools")}>
         {tools.map((x) => (
           <Line key={x.id} label={x.id === "js" && platform.mobile ? "QuickJS" : TOOL_NAMES[x.id][0]} hint={t(TOOL_NAMES[x.id][1])}>
-            <span className="nums inline-flex items-center gap-1.5 text-[13px] text-ink-2">
-              {x.progress !== null ? <><Loader2 size={15} className="animate-spin" /> {Math.round(x.progress * 100)}%</> : x.version ? <><CheckCircle2 size={15} className="text-good" /> {t(x.version)}</> : t("Not installed")}
+            <span className="nums inline-flex items-center gap-2 text-[13px] text-ink-2">
+              {x.progress !== null ? <><Loader2 size={15} className="animate-spin" /> {Math.round(x.progress * 100)}%</> : x.version ? <><CheckCircle2 size={15} className="text-accent-ink" /> {t(x.version)}</> : t("Not installed")}
             </span>
           </Line>
         ))}
-        <div className="py-3">
+        <div className="py-4">
           <Button size="s" icon={ready ? RefreshCw : Download} busy={busy} onClick={() => void attempt(() => api.installTools(), t("The video tools are up to date"))}>{ready ? t("Look for updates") : t("Install now")}</Button>
         </div>
       </Group>
@@ -297,11 +297,11 @@ function Net({ s }: { s: S }) {
   return (
     <>
       <Group title={t("Website logins")}>
-        <p className="py-3 text-[13px] text-ink-3">{mobile ? t("Kept in the app’s private storage.") : t("Passwords are kept in the password store of your computer.")}</p>
+        <p className="py-4 text-[13px] text-ink-3">{mobile ? t("Kept in the app’s private storage.") : t("Passwords are kept in the password store of your computer.")}</p>
         {s.logins.map((l) => (
           <Line key={l.host} label={l.host} hint={l.user}><IconButton icon={Trash2} label={t("Delete")} onClick={() => void attempt(() => api.removeLogin(l.host))} /></Line>
         ))}
-        <div className="py-3"><Button size="s" icon={KeyRound} onClick={() => setLogin({ host: "", user: "", password: "" })}>{t("Add login")}</Button></div>
+        <div className="py-4"><Button size="s" icon={KeyRound} onClick={() => setLogin({ host: "", user: "", password: "" })}>{t("Add login")}</Button></div>
       </Group>
       <Group title={t("Proxy")}>
         <Line label={t("Connect through")}>
@@ -372,10 +372,10 @@ function About() {
         <Line label={`Baaz ${platform.version}`} hint={t("Free and open source, for ever.")}>
           <Button size="s" icon={RefreshCw} busy={busy} onClick={() => void check()}>{t("Look for updates")}</Button>
         </Line>
-        {update && <div className="py-3.5"><Note tone="good" icon={Download}>{t("Version {v} is ready.", { v: update.version })} <Button size="s" className="ml-2" onClick={() => void api.openUrl(update.url)}>{t("Get it")}</Button></Note></div>}
+        {update && <div className="py-4"><Note tone="good" icon={Download}>{t("Version {v} is ready.", { v: update.version })} <Button size="s" className="ml-2" onClick={() => void api.openUrl(update.url)}>{t("Get it")}</Button></Note></div>}
         <Toggle s={s} k="checkUpdates" label={t("Tell me about new versions")} />
         {(links.site || repo) && (
-          <div className="flex flex-wrap gap-2 py-3.5">
+          <div className="flex flex-wrap gap-2 py-4">
             {links.site && <Button size="s" icon={Globe2} onClick={() => void api.openUrl(links.site)}>{t("Website")}</Button>}
             {links.site && <Button size="s" onClick={() => void api.openUrl(`${links.site}/guide`)}>{t("How to use it")}</Button>}
             {repo && <Button size="s" onClick={() => void api.openUrl(repo)}>{t("Source code")}</Button>}

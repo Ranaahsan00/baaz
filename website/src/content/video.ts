@@ -1,7 +1,7 @@
 // Written by video/build.mjs together with the film itself.
 export const VIDEO = {
   "seconds": 105,
-  "published": "2026-12-26",
+  "published": "2026-12-31",
   "chapters": [
     {
       "at": 0,
@@ -58,8 +58,8 @@ export const VIDEO = {
     },
     {
       "at": 12.9,
-      "ur": "Salam! Main hoon Baaz.",
-      "en": "Hello! I am Baaz, the falcon."
+      "ur": "Salam! Yeh hai Baaz.",
+      "en": "Hello! This is Baaz, the Urdu word for falcon."
     },
     {
       "at": 15.7,

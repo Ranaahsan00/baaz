@@ -25,7 +25,7 @@ export function SegmentBar({ p, tone = "live", className }: { p: Progress; tone?
   return (
     <div
       role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.part === null ? undefined : Math.round(p.part * 100)}
-      className={clsx("relative h-1.5 overflow-hidden rounded-full bg-track", className)}
+      className={clsx("relative h-1 overflow-hidden rounded-full bg-track", className)}
       style={{ backgroundImage: image }}
     >
       {unknown && <span className="absolute inset-y-0 w-1/3 animate-sweep rounded-full bg-chart" />}
@@ -39,7 +39,7 @@ const nice = (max: number) => {
   return max;
 };
 
-/** Speed over the last minute. Drawn for the dark hero surface. */
+/** Speed over the last minute. */
 export const SpeedChart = memo(function SpeedChart({ log, className }: { log: number[]; className?: string }) {
   const [at, setAt] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -52,22 +52,23 @@ export const SpeedChart = memo(function SpeedChart({ log, className }: { log: nu
     setAt(Math.max(0, Math.min(n, Math.round(((x - r.left) / r.width) * n))));
   };
   return (
-    <div className={clsx("flex gap-3", className)}>
+    <div className={clsx("flex gap-4", className)}>
       <div
         ref={ref} className="relative min-w-0 flex-1" onPointerMove={(e) => move(e.clientX)} onPointerLeave={() => setAt(null)}
         role="img" aria-label={t("Speed over the last minute, now {speed} per second", { speed: bytes(log[n]) })}
       >
-        {[0, 50, 100].map((g) => <span key={g} className="absolute inset-x-0 h-px bg-night-line" style={{ top: `${g}%` }} />)}
+        {[0, 50, 100].map((g) => <span key={g} className="absolute inset-x-0 h-px bg-track" style={{ top: `${g}%` }} />)}
         <svg viewBox="0 0 1000 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
-          <path d={`${line}L1000 100L0 100Z`} fill="#ffb020" opacity={0.13} />
-          <path d={line} fill="none" stroke="#ffb020" strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <defs><linearGradient id="speed" x2="0" y2="1"><stop stopColor="var(--chart)" stopOpacity={0.32} /><stop offset="1" stopColor="var(--chart)" stopOpacity={0} /></linearGradient></defs>
+          <path d={`${line}L1000 100L0 100Z`} fill="url(#speed)" />
+          <path d={line} fill="none" stroke="var(--chart)" strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
         </svg>
         {at !== null && (
           <>
-            <span className="absolute inset-y-0 w-px bg-night-ink-2/60" style={{ left: `${(at / n) * 100}%` }} />
-            <span className="absolute size-2.5 -translate-1/2 rounded-full bg-accent ring-2 ring-night" style={{ left: `${(at / n) * 100}%`, top: `${y(log[at])}%` }} />
+            <span className="absolute inset-y-0 w-px bg-line-strong" style={{ left: `${(at / n) * 100}%` }} />
+            <span className="absolute size-3 -translate-1/2 rounded-full bg-chart ring-2 ring-sheet" style={{ left: `${(at / n) * 100}%`, top: `${y(log[at])}%` }} />
             <span
-              className="nums pointer-events-none absolute bottom-full z-10 mb-1.5 rounded-lg bg-night-ink px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-night"
+              className="nums pointer-events-none absolute bottom-full z-10 mb-2 rounded-lg bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap text-bg"
               style={{ left: `${(at / n) * 100}%`, transform: `translateX(${at > n / 2 ? "-100%" : "0"})` }}
             >
               {bytes(log[at])}/s <span className="font-normal opacity-65">{at === n ? t("now") : t("{n} s ago", { n: Math.round((n - at) / 2) })}</span>
@@ -75,7 +76,7 @@ export const SpeedChart = memo(function SpeedChart({ log, className }: { log: nu
           </>
         )}
       </div>
-      <div className="nums flex w-14 shrink-0 flex-col justify-between text-[11px] leading-none text-night-ink-2">
+      <div className="nums flex w-14 shrink-0 flex-col justify-between text-[11px] leading-none text-ink-3">
         <span>{bytes(top, 0)}/s</span>
         <span>0</span>
       </div>
@@ -91,7 +92,7 @@ export function DayBars({ days, className }: { days: Stats["days"]; className?: 
     new Date(`${date}T12:00`).toLocaleDateString(language() === "ur" ? "en-PK" : undefined, long ? { weekday: "short", day: "numeric", month: "short" } : { day: "numeric", month: "short" });
   return (
     <figure className={className}>
-      <div className="relative flex h-32 items-end gap-0.5 border-b border-line" onPointerLeave={() => setAt(null)}>
+      <div className="relative flex h-32 items-end gap-1 border-b border-line" onPointerLeave={() => setAt(null)}>
         {days.map((d, i) => (
           <div
             key={d.date} tabIndex={0} onFocus={() => setAt(i)} onBlur={() => setAt(null)} onPointerEnter={() => setAt(i)}
@@ -105,7 +106,7 @@ export function DayBars({ days, className }: { days: Stats["days"]; className?: 
         ))}
         {at !== null && (
           <div
-            className="nums pointer-events-none absolute bottom-full z-10 mb-1 rounded-lg bg-ink px-2.5 py-1.5 text-xs whitespace-nowrap text-surface"
+            className="nums pointer-events-none absolute bottom-full z-10 mb-1 rounded-lg bg-ink px-2 py-2 text-xs whitespace-nowrap text-bg"
             style={{ left: `${((at + 0.5) / days.length) * 100}%`, transform: `translateX(-${(at / (days.length - 1)) * 100}%)` }}
           >
             <b>{bytes(days[at].bytes)}</b> · {count(days[at].files, "1 file", "{n} files")}
@@ -113,7 +114,7 @@ export function DayBars({ days, className }: { days: Stats["days"]; className?: 
           </div>
         )}
       </div>
-      <figcaption className="mt-1.5 flex justify-between text-xs text-ink-3">
+      <figcaption className="mt-2 flex justify-between text-xs text-ink-3">
         <span>{name(days[0].date)}</span>
         <span>{t("Today")}</span>
       </figcaption>

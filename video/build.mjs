@@ -16,7 +16,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright-core";
-import { BEAT, soundtrack } from "./sound.mjs";
+import { soundtrack } from "./sound.mjs";
 
 const here = import.meta.dirname;
 const site = path.join(here, "../website");
@@ -49,7 +49,6 @@ async function open() {
   await page.clock.install({ time: new Date("2026-12-26T21:15:00") });
   await page.goto(`http://127.0.0.1:${server.address().port}/`);
   await page.waitForFunction(() => window.film);
-  await page.evaluate((b) => window.film.keepTime(b), BEAT);
   return page;
 }
 

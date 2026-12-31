@@ -12,8 +12,7 @@ export interface Install {
   shot: { src: string; alt: string; phone?: boolean };
 }
 
-const DARK = { src: "/shots/home-dark.webp", alt: "The Baaz dashboard in its dark look, with speed, downloads in progress and statistics" };
-const LIGHT = { src: "/shots/home.webp", alt: "The Baaz dashboard with the total speed, downloads in progress and a chart of the last days" };
+const DASHBOARD = { src: "/shots/home.webp", alt: "The Baaz dashboard in its dark look, with speed, downloads in progress and statistics" };
 
 export const INSTALL: Record<Os, Install> = {
   windows: {
@@ -35,7 +34,7 @@ export const INSTALL: Record<Os, Install> = {
       title: "No installation wanted?",
       points: ["Take the portable file instead. It is the whole app in one file and runs from anywhere, also from a USB stick.", "Your list and settings are kept in your user folder in both cases, so you can change your mind later."],
     },
-    shot: LIGHT,
+    shot: DASHBOARD,
   },
   mac: {
     title: "Download Baaz for Mac, free download manager",
@@ -52,7 +51,7 @@ export const INSTALL: Record<Os, Install> = {
       text: "Apple charges 99 dollars a year for the signature that removes this message. You only need to allow Baaz once.",
       steps: ["Press Done in the message.", "Open System Settings, then Privacy & Security.", "Scroll down to the line about Baaz and press Open Anyway.", "Confirm with your password or fingerprint."],
     },
-    shot: DARK,
+    shot: DASHBOARD,
   },
   linux: {
     title: "Download Baaz for Linux: AppImage, DEB, RPM",
@@ -69,7 +68,7 @@ export const INSTALL: Record<Os, Install> = {
       text: "Newer distributions leave out a small library that AppImages need.",
       steps: ["On Ubuntu 24.04 or newer run: sudo apt install libfuse2t64", "Or use the DEB, which needs nothing extra."],
     },
-    shot: DARK,
+    shot: DASHBOARD,
   },
   android: {
     title: "Download the Baaz APK for Android, free",

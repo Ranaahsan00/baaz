@@ -1,15 +1,16 @@
 :host { all: initial; }
-.root { --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; --ink: #f2efe7; --ink2: #a9b0c3; --line: #2b3449; --strong: #46516d; --hover: #1c2334; --soft: #3a2c10; --softink: #ffc45c; --good: #58d39b; position: fixed; z-index: 2147483647; font-family: var(--font); }
-.pill { display: flex; overflow: hidden; border-radius: 10px; background: #121723; color: #f2efe7; box-shadow: 0 4px 16px rgb(0 0 0 / .35); animation: in .14s ease-out; }
-.pill button { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border: 0; background: none; color: inherit; font: 650 13px/1 var(--font); cursor: pointer; }
-.pill button:hover { background: #1c2334; }
-.pill .go svg { color: #ffb020; }
-.pill .x { padding: 0 8px; border-left: 1px solid #2b3449; color: #a9b0c3; }
-.panel { width: 312px; overflow: hidden; border: 1px solid #2b3449; border-radius: 14px; background: #121723; box-shadow: 0 12px 40px rgb(0 0 0 / .45); animation: in .14s ease-out; }
-.panel header { display: flex; align-items: center; gap: 8px; padding: 10px 6px 10px 14px; color: #f2efe7; }
-.panel header b { flex: 1; min-width: 0; overflow: hidden; font: 700 14px/1.35 var(--font); text-overflow: ellipsis; white-space: nowrap; }
-.panel header button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: #a9b0c3; cursor: pointer; }
-.panel header button:hover { background: #1c2334; color: #f2efe7; }
-.panel .rows { max-height: 300px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #46516d transparent; }
+.root { --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; --ink: #f4f7fb; --ink2: #b0bac8; --line: rgb(226 236 250 / 12%); --strong: rgb(226 236 250 / 24%); --hover: rgb(226 236 250 / 10%); --control: rgb(226 236 250 / 10%); --primary: #f4f7fb; --onprimary: #0b111a; --soft: rgb(90 167 255 / 20%); --softink: #a6d0ff; --accent: #5aa7ff; position: fixed; z-index: 2147483647; font-family: var(--font); }
+.pill, .panel { border: 1px solid rgb(226 236 250 / 16%); background: rgb(10 14 20 / 78%); backdrop-filter: blur(24px) saturate(1.6); box-shadow: inset 0 1px 0 rgb(240 246 255 / 14%), 0 16px 40px -8px rgb(0 0 0 / .5); color: var(--ink); animation: in .16s ease-out; }
+.pill { display: flex; overflow: hidden; border-radius: 12px; }
+.pill button { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 12px; border: 0; background: none; color: inherit; font: 600 13px/1 var(--font); cursor: pointer; }
+.pill button:hover { background: var(--hover); }
+.pill .go svg { color: var(--accent); }
+.pill .x { padding: 0 8px; border-left: 1px solid var(--line); color: var(--ink2); }
+.panel { width: 320px; overflow: hidden; border-radius: 16px; background: rgb(10 14 20 / 86%); }
+.panel header { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; }
+.panel header b { flex: 1; min-width: 0; overflow: hidden; font: 600 14px/20px var(--font); text-overflow: ellipsis; white-space: nowrap; }
+.panel header button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--ink2); cursor: pointer; }
+.panel header button:hover { background: var(--hover); color: var(--ink); }
+.panel .rows { max-height: 296px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--strong) transparent; }
 @keyframes in { from { opacity: 0; transform: translateY(-4px); } }
 @media (prefers-reduced-motion: reduce) { .pill, .panel { animation: none; } }

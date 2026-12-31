@@ -255,8 +255,13 @@ class DevicePlugin(private var activity: Activity) : Plugin(activity) {
     }
     val window = activity.window
     @Suppress("DEPRECATION")
-    window.navigationBarColor = Color.parseColor(if (dark) "#151A26" else "#FFFFFF")
-    WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = !dark
+    window.navigationBarColor = Color.parseColor(if (dark) "#121821" else "#F1F5FA")
+    @Suppress("DEPRECATION")
+    window.statusBarColor = Color.parseColor(if (dark) "#0E1A2C" else "#D9E5F6")
+    WindowCompat.getInsetsController(window, window.decorView).apply {
+      isAppearanceLightNavigationBars = !dark
+      isAppearanceLightStatusBars = !dark
+    }
   }
 
   private fun ask(permission: String) {

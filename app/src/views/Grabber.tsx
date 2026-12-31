@@ -65,7 +65,7 @@ export function Grabber() {
 
   return (
     <Page title={t("Site grabber")}>
-      <form onSubmit={(e) => { e.preventDefault(); void run(); }} className={`${card} grid gap-5 p-5`}>
+      <form onSubmit={(e) => { e.preventDefault(); void run(); }} className={`${card} grid gap-6 p-6`}>
         <Field label={t("Page or website")} hint={t("Baaz opens the page, follows its links and lists every file it finds.")}>
           {(id) => <Input id={id} autoFocus value={url} placeholder="https://" inputMode="url" onChange={(e) => setUrl(e.target.value)} />}
         </Field>
@@ -78,7 +78,7 @@ export function Grabber() {
               return (
                 <button
                   key={c.id} type="button" aria-pressed={on} onClick={() => setKinds((k) => { const n = new Set(k); if (on) n.delete(c.id); else n.add(c.id); return n; })}
-                  className={`inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-[13.5px] font-semibold pointer-coarse:h-11 ${on ? "border-accent bg-accent-soft text-accent-ink" : "border-line-strong text-ink-2 hover:bg-hover"}`}
+                  className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-[13px] font-semibold pointer-coarse:h-12 ${on ? "border-accent bg-accent-soft text-accent-ink" : "border-line-strong text-ink-2 hover:bg-hover"}`}
                 >
                   <Icon size={15} /> {categoryName(c)}
                 </button>
@@ -94,7 +94,7 @@ export function Grabber() {
           <Field label={t("Only links with")}>{(id) => <Input id={id} value={include} placeholder={t("any word")} onChange={(e) => setInclude(e.target.value)} />}</Field>
           <Field label={t("Skip links with")}>{(id) => <Input id={id} value={exclude} placeholder="thumb, small" onChange={(e) => setExclude(e.target.value)} />}</Field>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4">
           <Switch label={t("Stay on this website")} on={sameSite} onChange={setSameSite} />
           <span className="mr-auto font-medium">{t("Stay on this website")}</span>
           {busy
@@ -103,23 +103,23 @@ export function Grabber() {
         </div>
       </form>
 
-      <div className="mt-5">
-        {busy && <div role="status" className={`${card} nums flex items-center gap-3 p-5`}><Loader2 size={20} className="animate-spin text-accent-ink" /> <b className="font-semibold">{t("{pages} pages read, {files} files found", seen!)}</b></div>}
+      <div className="mt-6">
+        {busy && <div role="status" className={`${card} nums flex items-center gap-4 p-6`}><Loader2 size={20} className="animate-spin text-accent-ink" /> <b className="font-semibold">{t("{pages} pages read, {files} files found", seen!)}</b></div>}
         {fault && <Note tone="bad" icon={AlertTriangle}>{faultText(fault)}</Note>}
         {found && !found.length && <Empty icon={SearchCode} title={t("No files found")} text={t("Try following links further, or choose more file types.")} />}
         {!!found?.length && (
           <div className={`${card} overflow-hidden`}>
-            <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface-2 py-2 pr-3 pl-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface-2 py-2 pr-4 pl-4">
               <Checkbox label={t("Select all")} on={!off.size} some={off.size > 0 && chosen.length > 0} onChange={(v) => setOff(new Set(v ? [] : found.map((f) => f.url)))} />
               <b className="mr-auto font-semibold">{t("{n} of {all} files", { n: chosen.length, all: found.length })}</b>
-              <Input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={t("Search")} aria-label={t("Search")} className="h-9! w-44!" />
+              <Input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={t("Search")} aria-label={t("Search")} className="h-10! w-44!" />
               <Button kind="primary" size="s" icon={Download} disabled={!chosen.length} onClick={() => void add()}>{count(chosen.length, "Download 1 file", "Download {n} files")}</Button>
             </div>
             <ul className="max-h-[56dvh] overflow-y-auto">
               {shown.slice(0, 1000).map((f) => {
                 const Icon = categoryIcon(kindOf(f.name));
                 return (
-                  <li key={f.url} className="flex items-center gap-2.5 border-b border-line px-3 py-1.5 last:border-0 hover:bg-hover">
+                  <li key={f.url} className="flex items-center gap-2 border-b border-line px-4 py-2 last:border-0 hover:bg-hover">
                     <Checkbox label={f.name} on={!off.has(f.url)} onChange={(v) => setOff((o) => { const n = new Set(o); if (v) n.delete(f.url); else n.add(f.url); return n; })} />
                     <Icon size={16} className="shrink-0 text-ink-3" />
                     <span className="min-w-0 flex-1 truncate font-medium" title={f.url}>{f.name}</span>

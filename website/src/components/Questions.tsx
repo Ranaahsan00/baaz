@@ -32,16 +32,16 @@ export function Questions({ list, open, as: Head = "h3" }: { list: { q: string; 
     if (d.dataset.closing === undefined) body.removeAttribute("style");
   };
   return (
-    <div data-questions className="border-b border-line">
-      <Flock gap={0.05} amount={0.05}>
+    <div data-questions className="glass rounded-3xl">
+      <Flock gap={0.03} amount={0.05}>
         {list.map(({ q, a }, i) => (
-          <Item key={q}>
-            <details open={open && i === 0} className="group border-t border-line">
-              <summary onClick={(e) => void toggle(e)} className="flex min-h-16 items-center gap-4 py-4 text-[clamp(1.05rem,1.5vw,1.25rem)] font-semibold transition-colors hover:text-ember">
-                <Head className="flex-1 font-sans">{q}</Head>
-                <Plus size={22} className="shrink-0 text-ember transition-transform duration-300 ease-wing group-open:rotate-[135deg] group-hover:scale-125 group-data-closing:rotate-0" />
+          <Item key={q} className="border-line not-first:border-t">
+            <details open={open && i === 0} className="group">
+              <summary onClick={(e) => void toggle(e)} className="flex min-h-16 items-center gap-4 rounded-3xl px-6 py-4 text-[18px] leading-6 font-semibold focus-visible:-outline-offset-4 sm:px-8">
+                <Head className="flex-1">{q}</Head>
+                <Plus size={20} className="shrink-0 text-ink-3 transition-[transform,color] duration-300 ease-wing group-open:rotate-45 group-hover:text-ink group-data-closing:rotate-0" />
               </summary>
-              <div className="overflow-hidden"><p className="max-w-[68ch] pb-6 text-ink-2">{a}</p></div>
+              <div className="overflow-hidden"><p className="max-w-[68ch] px-6 pb-6 text-ink-2 sm:px-8">{a}</p></div>
             </details>
           </Item>
         ))}

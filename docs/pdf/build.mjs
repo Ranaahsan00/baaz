@@ -8,14 +8,13 @@ import { pathToFileURL } from "node:url";
 
 const here = import.meta.dirname;
 const { chromium } = createRequire(path.join(here, "../../e2e/run.mjs"))("playwright-core");
-const { AMBERS, COVERTS, FEATHERS, filled } = await import("../../website/src/components/feathers.ts");
+const { FEATHERS, filled } = await import("../../website/src/components/feathers.ts");
 
 const wing = (fill) => {
   const g = (f, inner) => `<g transform="${f.at}">${inner}</g>`;
-  return `<svg viewBox="26 -46 380 398" stroke="#121723" stroke-width="2.2" stroke-linejoin="round" style="overflow:visible">${[
-    ...FEATHERS.flight.map((f, i) => g(f, `<path d="${f.d}" fill="#2b3449"/><path d="${f.d}" fill="${AMBERS[i % 2]}" style="clip-path:${filled(fill[i], i)}"/>`)),
-    ...FEATHERS.coverts.map((f, i) => g(f, `<path d="${f.d}" fill="${COVERTS[i % 2]}"/>`)),
-    ...FEATHERS.shoulder.map((f) => g(f, `<path d="${f.d}" fill="#ffe2ab"/>`)),
+  return `<svg viewBox="26 -46 380 398" stroke="#3d4c61" stroke-linejoin="round" style="overflow:visible"><defs><linearGradient id="sky"><stop offset=".25" stop-color="#1d4f96"/><stop offset=".7" stop-color="#4a97f2"/><stop offset="1" stop-color="#8cc6ff"/></linearGradient><linearGradient id="down"><stop stop-color="#f4f7fb"/><stop offset="1" stop-color="#7f93ad"/></linearGradient></defs>${[
+    ...FEATHERS.flight.map((f, i) => g(f, `<path d="${f.d}" fill="#141c28"/><path d="${f.d}" fill="url(#sky)" style="clip-path:${filled(fill[i], i)}"/>`)),
+    ...[...FEATHERS.coverts, ...FEATHERS.shoulder].map((f) => g(f, `<path d="${f.d}" fill="url(#down)"/>`)),
   ].join("")}</svg>`;
 };
 
@@ -28,9 +27,9 @@ const MOMENTS = [
 const segments = `<svg viewBox="0 0 700 118">${MOMENTS.map((row, r) => row.map(([a, b, now], i) => {
   const y = r * 41;
   const helper = r === 2 && i === 3;
-  return `<rect x="${a * 7 + 1}" y="${y}" width="${(b - a) * 7 - 2}" height="26" rx="3" fill="#ebe5d8"/>
-    <rect x="${a * 7 + 1}" y="${y}" width="${Math.max(0, (now - a) * 7 - 2)}" height="26" rx="3" fill="${helper ? "#d97a06" : "#ffb020"}"/>`;
-}).join("") + (r === 2 ? `<path d="M466 ${r * 41 - 5}v36" stroke="#171b26" stroke-width="2"/>` : "")).join("")}</svg>`;
+  return `<rect x="${a * 7 + 1}" y="${y}" width="${(b - a) * 7 - 2}" height="26" rx="8" fill="#e3e9f1"/>
+    <rect x="${a * 7 + 1}" y="${y}" width="${Math.max(0, (now - a) * 7 - 2)}" height="26" rx="8" fill="${helper ? "#0b111a" : "#1c6fe8"}"/>`;
+}).join("") + (r === 2 ? `<path d="M466 ${r * 41 - 5}v36" stroke="#0b111a" stroke-width="2"/>` : "")).join("")}</svg>`;
 
 const browser = await chromium.launch({ channel: "msedge" });
 const page = await browser.newPage();

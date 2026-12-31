@@ -44,7 +44,7 @@ const fan = (n: number, long: number, short: number, wide: number, root: number)
 export const PARTS = 16;
 export const FEATHERS = { flight: fan(PARTS, 322, 128, 37, 16), coverts: fan(11, 128, 62, 33, 9), shoulder: fan(8, 62, 34, 32, 0) };
 
-/** The part of each flight feather that lies under the short ones; amber starts just before its end. */
+/** The part of each flight feather that lies under the short ones; blue starts just before its end. */
 const UNDER = Array.from({ length: PARTS }, (_, i) => {
   const s = (i / (PARTS - 1)) ** 0.85;
   return (0.9 * (128 - 66 * s)) / (322 - 194 * s);
@@ -58,8 +58,6 @@ export const filled = (part: number, i: number, under = UNDER[i]!) =>
 export const cut = ({ l, w, root }: Feather, part: number) =>
   `M${outline(l, w, root).map(([x, y]) => `${Math.min(x, l * part).toFixed(1)} ${y.toFixed(1)}`).join("L")}Z`;
 
-export const AMBERS = ["#ffb934", "#ffaa14"] as const;
-export const COVERTS = ["#ffd27a", "#ffcb67"] as const;
 
 /** Some parts are quicker than others; every part is done by the end. */
 export const PACE = [1.12, 1.44, 1.05, 1.6, 1.22, 1, 1.35, 1.18, 1.52, 1.08, 1.3, 1.02, 1.41, 1.15, 1.26, 1.07];

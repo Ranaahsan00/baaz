@@ -5,8 +5,7 @@ import { MotionRoot } from "@/components/motion";
 import { DESCRIPTION, NAME, published, SITE } from "@/lib/site";
 import "./globals.css";
 
-const instrument = localFont({ src: "../fonts/instrument-sans.woff2", variable: "--instrument", weight: "400 700", display: "swap" });
-const bricolage = localFont({ src: "../fonts/bricolage-grotesque.woff2", variable: "--bricolage", weight: "200 800", display: "swap" });
+const mona = localFont({ src: "../fonts/mona-sans.woff2", variable: "--mona", weight: "200 900", display: "swap" });
 const nastaliq = localFont({ src: "../fonts/nastaliq-baaz.woff2", variable: "--nastaliq", weight: "700", display: "swap", preload: false, adjustFontFallback: false });
 
 export const revalidate = 1800;
@@ -21,12 +20,12 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: "#121723", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#07090d", colorScheme: "dark" };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const release = await published();
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${instrument.variable} ${bricolage.variable} ${nastaliq.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${mona.variable} ${nastaliq.variable}`}>
       <body>
         <MotionRoot>
           <Header release={release} />

@@ -2,7 +2,7 @@
 
 import { inView, LazyMotion, MotionConfig, scroll, useMotionValue, useTransform, type FeatureBundle, type MotionValue, type Variants } from "motion/react";
 import * as m from "motion/react-m";
-import { createContext, Fragment, startTransition, useContext, useEffect, useRef, useState, type RefObject } from "react";
+import { createContext, startTransition, useContext, useEffect, useRef, useState, type RefObject } from "react";
 
 export const engine = () => import("./engine");
 
@@ -11,7 +11,6 @@ export function MotionRoot({ children }: { children: React.ReactNode }) {
   return (
     <LazyMotion strict features={() => engine().then((e) => e.domLayout)}>
       <MotionConfig reducedMotion="user">{children}</MotionConfig>
-      <Life />
       <Whole />
     </LazyMotion>
   );
@@ -44,26 +43,6 @@ const never = () => new Promise<FeatureBundle>(() => {});
 /** A drawing that gets made only when its part of the page comes near. Until then just visitors without JavaScript have it. */
 export const Art = ({ children }: { children: React.ReactNode }) => (useNear() ? children : <noscript>{children}</noscript>);
 
-/** Lets every falcon of the page blink, and the wind into his scarf now and then. The rest is in globals.css. */
-function Life() {
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const page = document.documentElement.dataset;
-    let timer: ReturnType<typeof setTimeout>;
-    const wait = (ms: number) => new Promise((ok) => { timer = setTimeout(ok, ms); });
-    void (async () => {
-      for (let n = 0; ; n++) {
-        await wait(2400 + Math.random() * 3200);
-        for (const [how, ms] of [["half", 45], ["shut", 90], ["half", 45]] as const) { page.blink = how; await wait(ms); }
-        delete page.blink;
-        if (n % 3 === 1) { page.gust = ""; await wait(3800); delete page.gust; }
-      }
-    })();
-    return () => { clearTimeout(timer); delete page.blink; delete page.gust; };
-  }, []);
-  return null;
-}
-
 /** Links to a place on a page, and the way back, end where they should: from then on every part has its true height. */
 function Whole() {
   useEffect(() => {
@@ -87,8 +66,8 @@ function Whole() {
   return null;
 }
 
-/** How something light comes to rest: a word, a card, a feather. */
-export const land = { type: "spring", stiffness: 170, damping: 21 } as const;
+/** How something comes to rest: a heading, a card. */
+export const land = { type: "spring", stiffness: 150, damping: 26 } as const;
 /** How something under the finger answers. */
 export const snap = { type: "spring", stiffness: 460, damping: 34 } as const;
 
@@ -133,11 +112,10 @@ export function useArrival<T extends Element>(amount: number | "some" = 0.25) {
 
 const at = { duration: 0 };
 const ENTRANCES = {
-  rise: { away: { opacity: 0, y: 54, transition: at }, here: { opacity: 1, y: 0, transition: land } },
-  left: { away: { opacity: 0, x: -70, transition: at }, here: { opacity: 1, x: 0, transition: land } },
-  right: { away: { opacity: 0, x: 70, transition: at }, here: { opacity: 1, x: 0, transition: land } },
-  grow: { away: { opacity: 0, scale: 0.82, transition: at }, here: { opacity: 1, scale: 1, transition: land } },
-  drop: { away: { opacity: 0, y: -40, rotate: -3, transition: at }, here: { opacity: 1, y: 0, rotate: 0, transition: land } },
+  rise: { away: { opacity: 0, y: 24, transition: at }, here: { opacity: 1, y: 0, transition: land } },
+  left: { away: { opacity: 0, x: -24, transition: at }, here: { opacity: 1, x: 0, transition: land } },
+  right: { away: { opacity: 0, x: 24, transition: at }, here: { opacity: 1, x: 0, transition: land } },
+  grow: { away: { opacity: 0, scale: 0.96, transition: at }, here: { opacity: 1, scale: 1, transition: land } },
 } satisfies Record<string, Variants>;
 export type Entrance = keyof typeof ENTRANCES;
 
@@ -163,20 +141,11 @@ export function Arrive({ from = "rise", amount = 0.25, ...rest }: Rest & { from?
   return <m.div ref={ref} initial={false} animate={state} variants={ENTRANCES[from]} {...rest} />;
 }
 
-const WORD: Variants = {
-  away: { opacity: 0, y: "62%", rotate: 6, transition: at },
-  here: { opacity: 1, y: "0%", rotate: 0, transition: land },
-};
-
-/** A heading whose words settle like feathers. */
+/** A heading that comes to rest a moment before what belongs to it. */
 export function Title({ text, as = "h2", id, className = "head" }: { text: string; as?: "h2" | "h3"; id?: string; className?: string }) {
-  const { ref, state } = useArrival<HTMLHeadingElement>(0.35), near = useNear();
+  const { ref, state } = useArrival<HTMLHeadingElement>(0.35);
   const Head = as === "h2" ? m.h2 : m.h3;
-  return (
-    <Head ref={ref} id={id} className={className} initial={false} animate={state} variants={{ away: {}, here: { transition: { staggerChildren: 0.05 } } }}>
-      {!near ? text : text.split(" ").map((word, i) => <Fragment key={i}>{i > 0 && " "}<m.span className="inline-block origin-bottom-left" variants={WORD}>{word}</m.span></Fragment>)}
-    </Head>
-  );
+  return <Head ref={ref} id={id} className={className} initial={false} animate={state} variants={ENTRANCES.rise}>{text}</Head>;
 }
 
 /** Text that says what a motion value says. */

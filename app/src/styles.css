@@ -1,6 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/bricolage-grotesque/index.css";
-@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource-variable/mona-sans/index.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 /* Phones whose screen also takes a pen call themselves precise, so the app
@@ -10,93 +9,124 @@
   &:where([data-touch] *) { @slot; }
 }
 
+/* Three colours, taken from the falcon itself: ink, pearl and one blue. Blue
+   means "moving or chosen" and nothing else. The only stranger is the red of a
+   fault. Behind everything lie soft lights; what stands on them is glass in
+   three layers: surface (a card), control (something to press), sheet (above
+   all others). Distances are steps of 8, or 4 inside a control. */
 :root {
   color-scheme: light;
-  --bg: #f5f2ea;
-  --surface: #ffffff;
-  --surface-2: #fbf9f4;
-  --hover: #f3efe5;
-  --line: #e5dfd1;
-  --line-strong: #cfc7b5;
-  --ink: #171b26;
-  --ink-2: #565c6b;
-  --ink-3: #6b7180;
-  --accent: #ffb020;
-  --accent-hover: #ffc04a;
-  --accent-ink: #8a4b00;
-  --accent-soft: #fff1d6;
-  --on-accent: #1b1405;
-  --chart: #d97a06;
-  --track: #ebe5d8;
-  --good: #18794e;
-  --good-soft: #e2f3ea;
-  --bad: #c4321f;
-  --bad-soft: #fdeae6;
-  --info: #1f6fb2;
-  --shadow: 0 1px 2px rgb(23 27 38 / 5%), 0 8px 24px -12px rgb(23 27 38 / 14%);
-  --shadow-high: 0 24px 64px -16px rgb(23 27 38 / 35%), 0 2px 8px rgb(23 27 38 / 8%);
+  --bg: #e9eef5;
+  --light-1: rgb(64 140 245 / 26%);
+  --light-2: rgb(255 255 255 / 95%);
+  --light-3: rgb(110 165 235 / 22%);
+  --surface: rgb(255 255 255 / 58%);
+  --surface-2: rgb(255 255 255 / 46%);
+  --control: rgb(255 255 255 / 72%);
+  --segment: #ffffff;
+  --sheet: #f6f9fc;
+  --foot: #f5f8fb;
+  --see-through: 4%;
+  --veil: rgb(24 38 60 / 32%);
+  --hover: rgb(12 24 44 / 5%);
+  --line: rgb(12 24 44 / 9%);
+  --line-strong: rgb(12 24 44 / 17%);
+  --shine: rgb(255 255 255 / 90%);
+  --ink: #0b111a;
+  --ink-2: #434d5d;
+  --ink-3: #586375;
+  --primary: #0b111a;
+  --primary-hover: #243042;
+  --on-primary: #ffffff;
+  --accent: #0f62d6;
+  --accent-ink: #0d56bd;
+  --accent-soft: rgb(15 98 214 / 11%);
+  --on-accent: #ffffff;
+  --chart: #1b6fe6;
+  --track: rgb(12 24 44 / 10%);
+  --bad: #bb2c1c;
+  --bad-soft: rgb(187 44 28 / 10%);
+  --feather: #cfdae8;
+  --feather-line: #ffffff;
+  --down-1: #f7fafd;
+  --down-2: #b9c8da;
+  --shadow: 0 1px 2px rgb(12 24 44 / 4%), 0 16px 32px -16px rgb(12 24 44 / 16%);
+  --shadow-high: 0 32px 80px -16px rgb(12 24 44 / 34%), 0 2px 8px rgb(12 24 44 / 8%);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d1119;
-  --surface: #151a26;
-  --surface-2: #1b2130;
-  --hover: #1f2637;
-  --line: #283044;
-  --line-strong: #3a4460;
-  --ink: #f3efe6;
-  --ink-2: #aab0c0;
-  --ink-3: #8b92a4;
-  --accent: #ffb020;
-  --accent-hover: #ffc04a;
-  --accent-ink: #ffc65c;
-  --accent-soft: #33270f;
-  --on-accent: #1b1405;
-  --chart: #db8810;
-  --track: #2a3348;
-  --good: #4cc38a;
-  --good-soft: #13291f;
-  --bad: #ff8a76;
-  --bad-soft: #34191a;
-  --info: #6fb3ec;
-  --shadow: 0 1px 2px rgb(0 0 0 / 30%);
-  --shadow-high: 0 24px 64px -16px rgb(0 0 0 / 70%), 0 0 0 1px rgb(255 255 255 / 5%);
+  --bg: #07090d;
+  --light-1: rgb(48 128 240 / 30%);
+  --light-2: rgb(214 228 246 / 7%);
+  --light-3: rgb(40 104 200 / 18%);
+  --surface: rgb(226 236 250 / 5.5%);
+  --surface-2: rgb(226 236 250 / 4%);
+  --control: rgb(226 236 250 / 8%);
+  --segment: rgb(226 236 250 / 14%);
+  --sheet: #131820;
+  --foot: #11161d;
+  --see-through: 18%;
+  --veil: rgb(5 8 13 / 48%);
+  --hover: rgb(226 236 250 / 7%);
+  --line: rgb(226 236 250 / 9%);
+  --line-strong: rgb(226 236 250 / 17%);
+  --shine: rgb(240 246 255 / 9%);
+  --ink: #f4f7fb;
+  --ink-2: #b0bac8;
+  --ink-3: #8f9aab;
+  --primary: #f4f7fb;
+  --primary-hover: #ffffff;
+  --on-primary: #0b111a;
+  --accent: #5aa7ff;
+  --accent-ink: #8cc2ff;
+  --accent-soft: rgb(90 167 255 / 15%);
+  --on-accent: #06101d;
+  --chart: #5aa7ff;
+  --track: rgb(226 236 250 / 12%);
+  --bad: #ff8d7a;
+  --bad-soft: rgb(255 141 122 / 13%);
+  --feather: #1b2431;
+  --feather-line: #3d4c61;
+  --down-1: #f4f7fb;
+  --down-2: #7f93ad;
+  --shadow: 0 16px 40px -24px rgb(0 0 0 / 80%);
+  --shadow-high: 0 32px 80px -16px rgb(0 0 0 / 80%);
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-control: var(--control);
+  --color-segment: var(--segment);
+  --color-sheet: var(--sheet);
+  --color-foot: var(--foot);
   --color-hover: var(--hover);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-chart: var(--chart);
   --color-track: var(--track);
-  --color-good: var(--good);
-  --color-good-soft: var(--good-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
-  --color-info: var(--info);
-  /* The night-sky surfaces look the same in both themes. */
-  --color-night: #121723;
-  --color-night-2: #1c2334;
-  --color-night-line: #2b3449;
-  --color-night-ink: #f6f2e9;
-  --color-night-ink-2: #aeb5c6;
+  /* On top of pictures, the same in both themes. */
+  --color-night: #07090d;
+  --color-night-ink: #f4f7fb;
   --shadow-card: var(--shadow);
   --shadow-high: var(--shadow-high);
-  --font-sans: "Instrument Sans Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
-  --radius-card: 16px;
+  --font-sans: "Mona Sans Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius-control: 12px;
+  --radius-card: 24px;
   --animate-rise: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-sheet: sheet 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-fade: fade 0.18s ease-out;
@@ -119,12 +149,17 @@
 
 @layer base {
   html, body, #root { height: 100%; }
+  /* The lights. They stand still, so a card on them needs no costly blur. */
   body {
-    background: var(--bg);
+    background:
+      radial-gradient(56rem 40rem at 88% -12%, var(--light-1), transparent 72%),
+      radial-gradient(48rem 36rem at 38% -8%, var(--light-2), transparent 70%),
+      radial-gradient(52rem 40rem at 4% 108%, var(--light-3), transparent 72%),
+      var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 14px;
-    line-height: 1.45;
+    line-height: 20px;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior: none;
@@ -136,15 +171,34 @@
   button:disabled { cursor: default; }
   /* One column is never wider than its box, however long the words in it. */
   .grid { grid-template-columns: minmax(0, 1fr); }
-  :focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   ::selection { background: var(--accent); color: var(--on-accent); }
   * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
   dialog { color: inherit; }
-  dialog::backdrop { background: rgb(9 12 20 / 55%); animation: fade 0.18s ease-out; }
+  dialog::backdrop { background: var(--veil); backdrop-filter: blur(8px); animation: fade 0.18s ease-out; }
 }
 
+/* A card. */
+@utility glass {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--shine), transparent 96px) border-box, var(--surface);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px 0 var(--shine), var(--shadow);
+}
+/* Something that floats over the page: only here does the blur earn its cost. */
+@utility glass-high {
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, transparent var(--see-through), var(--sheet));
+  backdrop-filter: blur(32px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--shine), var(--shadow-high);
+}
+/* Not tabular: this typeface then puts a stroke through every zero, and its
+   ordinary digits are nearly as even. */
 @utility nums {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums;
+}
+@utility figure {
+  font-variant-numeric: lining-nums;
 }
 @utility safe-top {
   padding-top: env(safe-area-inset-top);
@@ -154,9 +208,9 @@
 }
 
 @media (pointer: coarse) {
-  body { font-size: 15px; }
+  body { font-size: 15px; line-height: 24px; }
 }
-[data-touch] body { font-size: 15px; }
+[data-touch] body { font-size: 15px; line-height: 24px; }
 
 /* "none" and not "very short": Android's web view does not draw the end of an
    animation that is over at once, so a message would stay invisible. */

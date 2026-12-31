@@ -102,14 +102,14 @@ export const DownloadRow = memo(function DownloadRow({ d, live, selected, choosi
       onKeyDown={(e) => { if (e.target === e.currentTarget && e.key === "Enter") onOpen?.(); }}
       onContextMenu={(e) => { e.preventDefault(); setAt({ x: e.clientX, y: e.clientY }); }}
       className={clsx(
-        "group @container flex h-full items-center gap-3.5 rounded-xl px-3 outline-offset-[-2px] transition-colors max-md:gap-3 max-md:px-2",
+        "group @container flex h-full items-center gap-4 rounded-2xl px-4 outline-offset-[-2px] transition-colors max-md:gap-4 max-md:px-2",
         selected ? "bg-accent-soft" : open ? "bg-hover" : "hover:bg-hover",
       )}
     >
       <span className="relative shrink-0">
-        <FileIcon d={d} size={42} />
+        <FileIcon d={d} size={40} />
         {onPick && (
-          <span className={clsx("absolute inset-0 grid place-items-center rounded-[10px] transition-opacity", selected ? "bg-accent-soft/80" : "bg-surface/80", !(choosing || selected) && "opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:hidden")}>
+          <span className={clsx("absolute inset-0 grid place-items-center rounded-control transition-opacity", selected ? "bg-sheet/90" : "bg-sheet/90", !(choosing || selected) && "opacity-0 group-hover:opacity-100 focus-within:opacity-100 pointer-coarse:hidden")}>
             <Checkbox on={!!selected} label={t("Select {name}", { name: d.name })} onChange={() => onPick({ shiftKey: false, ctrlKey: true })} />
           </span>
         )}
@@ -117,11 +117,11 @@ export const DownloadRow = memo(function DownloadRow({ d, live, selected, choosi
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
           <span className={clsx("truncate font-semibold", missing && "text-ink-3 line-through")} title={d.name}>{d.name}</span>
-          {d.media && <span className="shrink-0 rounded-md bg-track px-1.5 text-[11px] leading-[18px] font-semibold text-ink-2">{d.media.quality}</span>}
-          {d.verified && <span title={t("Matches its checksum")} className="shrink-0 self-center text-good"><CheckCircle2 size={14} /></span>}
+          {d.media && <span className="shrink-0 rounded-md bg-track px-2 text-[11px] leading-4 font-medium text-ink-2">{d.media.quality}</span>}
+          {d.verified && <span title={t("Matches its checksum")} className="shrink-0 self-center text-accent-ink"><CheckCircle2 size={14} /></span>}
         </div>
-        {!done && <SegmentBar p={p} tone={d.status === "failed" ? "bad" : isActive(d) ? "live" : "idle"} className="my-1.5" />}
-        <div className="nums flex min-w-0 items-center gap-2 text-[12.5px] text-ink-2">
+        {!done && <SegmentBar p={p} tone={d.status === "failed" ? "bad" : isActive(d) ? "live" : "idle"} className="my-2" />}
+        <div className="nums flex min-w-0 items-center gap-2 text-xs leading-4 text-ink-2">
           {missing ? (
             <span className="flex items-center gap-1 text-bad"><FileQuestion size={13} /> {t("The file was moved or deleted.")}</span>
           ) : running ? (
@@ -139,7 +139,7 @@ export const DownloadRow = memo(function DownloadRow({ d, live, selected, choosi
       </div>
       <div className="nums hidden w-32 shrink-0 text-right text-[13px] @min-[560px]:block @min-[680px]:w-40">
         <div className="font-medium">{size}</div>
-        <div className="truncate text-[12.5px] text-ink-3">{host(d.url)}</div>
+        <div className="truncate text-xs leading-4 text-ink-3">{host(d.url)}</div>
       </div>
       <div className="flex shrink-0 items-center" onDoubleClick={(e) => e.stopPropagation()}>
         <MainAction d={d} missing={missing} />

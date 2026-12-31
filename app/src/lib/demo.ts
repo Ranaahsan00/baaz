@@ -277,7 +277,7 @@ export function createDemo(): Api {
     async snapshot(): Promise<Snapshot> {
       return {
         downloads: [...list.values()].map((d) => ({ ...d })), queues, settings: structuredClone(settings), tools,
-        platform: { os: "web", mobile: false, version: "1.0.0" }, links: { repo: "", site: "" }, link: { port: 47321, browsers: [{ id: "x", name: "Chrome" }] },
+        platform: { os: "web", mobile: false, version: "1.1.0" }, links: { repo: "", site: "" }, link: { port: 47321, browsers: [{ id: "x", name: "Chrome" }] },
       };
     },
     async listen(f) {

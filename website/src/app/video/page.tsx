@@ -10,7 +10,7 @@ import { published, SITE } from "@/lib/site";
 
 const title = "How to use Baaz: the video";
 const description = "The whole of Baaz in under two minutes: paste a link, choose the video quality, connect the browser, share from the phone, and let a queue run at night. In Roman Urdu with English subtitles.";
-const poster = { url: "/video/poster.webp", width: 1280, height: 720, alt: "A falcon with a red scarf and flying goggles beside the word Baaz" };
+const poster = { url: "/video/poster.webp", width: 1280, height: 720, alt: "The word Baaz beside a falcon's wing whose feathers fill with blue" };
 
 const base = page({ title, description, path: "/video" });
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default async function Video() {
   return (
     <>
       <PageHead
-        pose="clapper" title="Watch it once, and you know Baaz."
+        title="Watch it once, and you know Baaz."
         trail={[{ name: "How to use Baaz", path: "/guide" }, { name: "The video", path: "/video" }]}
         extra={[{
           "@type": "VideoObject", name: "How to use Baaz, the free download manager", description, inLanguage: "ur-Latn",
@@ -33,12 +33,12 @@ export default async function Video() {
           hasPart: VIDEO.chapters.map((c, i) => ({ "@type": "Clip", name: c.title, startOffset: c.at, endOffset: ends[i], url: `${SITE}/video?t=${Math.round(c.at)}` })),
         }]}
       >
-        <p>A falcon, a tortoise and a power cut show you everything in under two minutes. The words are Roman Urdu; English subtitles are one press away.</p>
+        <p>The whole app in under two minutes, on its real screens. The words are Roman Urdu; English subtitles are one press away.</p>
       </PageHead>
       <div className="wrap pt-12 lg:pt-16">
         <HowTo film={VIDEO} label="How to use Baaz" />
-        <Arrive from="grow" className="mt-24 flex flex-wrap items-center justify-between gap-8 rounded-[30px] bg-night px-8 py-10 text-moon sm:px-12">
-          <p className="font-display text-[clamp(1.7rem,3.2vw,2.6rem)] leading-tight font-bold tracking-tight">Baaz is waiting for you.</p>
+        <Arrive className="glass mt-24 flex flex-wrap items-center justify-between gap-8 rounded-3xl p-8 sm:p-12">
+          <p className="head">Now try it with a link of your own.</p>
           <DownloadButton main={mainOffers(release)} />
         </Arrive>
       </div>

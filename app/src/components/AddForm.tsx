@@ -136,17 +136,17 @@ export function AddForm({ text: initial, source, given, onDone }: {
         {probe && !many && (probe.page ? (
           <Note tone="warn" icon={Globe}>
             <p>{t("This link opens a web page, not a file.")}</p>
-            <div className="mt-2.5 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               <Button size="s" kind="primary" icon={Video} onClick={() => { onDone(null); openVideo(url); }}>{t("Find the video")}</Button>
               <Button size="s" icon={SearchCode} onClick={() => { onDone(null); useStore.setState({ view: "grabber", videoUrl: url }); }}>{t("Find files on it")}</Button>
             </div>
           </Note>
         ) : (
-          <div className="flex items-start gap-3 rounded-xl bg-surface-2 p-3.5">
+          <div className="flex items-start gap-4 rounded-2xl bg-surface-2 p-4">
             <FileIcon d={{ category, media: null, name }} />
             <div className="min-w-0 flex-1">
               <Input value={draft.name || name} aria-label={t("Name")} onChange={(e) => put({ name: e.target.value })} className="font-semibold" />
-              <p className="nums mt-1.5 text-[13px] text-ink-2">
+              <p className="nums mt-2 text-[13px] text-ink-2">
                 <b className="font-semibold text-ink">{probe.total === null ? t("Size not known") : bytes(probe.total)}</b> · {host(url)}
                 {!probe.resumable && <span className="text-accent-ink"> · {t("cannot be resumed after a pause")}</span>}
               </p>
@@ -157,7 +157,7 @@ export function AddForm({ text: initial, source, given, onDone }: {
         {full && <Note tone="bad" icon={AlertTriangle}>{t("Not enough space: {free} is free.", { free: bytes(probe!.free) })}</Note>}
 
         {many && (
-          <div className="overflow-hidden rounded-xl border border-line">
+          <div className="overflow-hidden rounded-2xl border border-line">
             <div className="flex items-center gap-2 border-b border-line bg-surface-2 px-2 py-1">
               <Checkbox label={t("Select all")} on={!off.size} some={off.size > 0 && chosen.length > 0} onChange={(v) => setOff(new Set(v ? [] : links))} />
               <b className="font-semibold">{t("{n} of {all} links", { n: chosen.length, all: links.length })}</b>
@@ -166,7 +166,7 @@ export function AddForm({ text: initial, source, given, onDone }: {
               {links.slice(0, 500).map((l) => (
                 <li key={l} className="flex items-center gap-2 px-2 text-[13px] hover:bg-hover">
                   <Checkbox label={l} on={!off.has(l)} onChange={(v) => setOff((s) => { const n = new Set(s); if (v) n.delete(l); else n.add(l); return n; })} />
-                  <span className="min-w-0 flex-1 truncate py-1.5" title={l}>{decodeName(l)}</span>
+                  <span className="min-w-0 flex-1 truncate py-2" title={l}>{decodeName(l)}</span>
                   <span className="shrink-0 text-ink-3">{host(l)}</span>
                 </li>
               ))}
@@ -199,7 +199,7 @@ export function AddForm({ text: initial, source, given, onDone }: {
 
         {(probe && !probe.page || many || fault) && (
           <div>
-            <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="flex h-9 items-center gap-1.5 text-[13.5px] font-semibold text-ink-2 hover:text-ink">
+            <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="flex h-10 items-center gap-2 text-[13.5px] font-semibold text-ink-2 hover:text-ink">
               <ChevronDown size={16} className={clsx("transition-transform", more && "rotate-180")} /> {t("More options")}
             </button>
             {more && (
@@ -221,7 +221,7 @@ export function AddForm({ text: initial, source, given, onDone }: {
       </div>
 
       {/* Always in sight, however long the form gets. */}
-      <div className="sticky -bottom-5 -mx-1 mt-auto -mb-5 flex flex-wrap justify-end gap-2 bg-surface px-1 pt-5 pb-5">
+      <div className="sticky -bottom-6 -mx-1 mt-auto -mb-6 flex flex-wrap justify-end gap-2 bg-linear-to-t from-foot from-72% to-transparent px-1 pt-8 pb-6">
         {/* On a phone the cross above does this. */}
         <Button kind="quiet" onClick={() => onDone(null)} className="mr-auto max-sm:hidden">{t("Cancel")}</Button>
         <Button icon={Clock} disabled={!ready} onClick={() => submit(true)}>{t("Later")}</Button>

@@ -29,7 +29,7 @@ export default async function Extension() {
   return (
     <>
       <PageHead
-        pose="browser"
+       
         title="Your browser finds it. Baaz fetches it."
         trail={[{ name: "Browser extension", path: "/extension" }]}
         extra={[{
@@ -44,11 +44,11 @@ export default async function Extension() {
       </div>
       <Part className="pt-24 pb-36 [--tall:1100px] lg:[--tall:560px]">
         <div className="wrap grid items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.35fr]">
-          <Flock as="dl" className="grid gap-7">
+          <Flock as="dl" className="grid gap-8">
             {DOES.map(([name, text]) => (
               <Item from="left" key={name}>
-                <dt className="font-display text-[1.45rem] font-bold tracking-tight">{name}</dt>
-                <dd className="mt-1 max-w-[52ch] text-ink-2">{text}</dd>
+                <dt className="sub">{name}</dt>
+                <dd className="mt-2 max-w-[52ch] text-ink-2">{text}</dd>
               </Item>
             ))}
           </Flock>

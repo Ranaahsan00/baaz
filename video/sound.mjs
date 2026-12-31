@@ -334,7 +334,7 @@ function play(mix, part, at, eighth, { from = 0, to = 8, string = 0.5, blow = 0,
   }
 }
 
-/** The tortoise's own slow tune. */
+/** The slow tune of an ordinary download. */
 function trudge(mix) {
   [[0, 7], [-1, 6], [-2, 5], [-4, 3]].forEach(([low, high], bar) => {
     for (const [at, half, v] of [[0, low - 24, 1], [0.625, low - 17, 0.75]]) mix.put(bar * 1.25 + at, horn(hz(half), 0.42, (t) => 0.13 * Math.exp(-t * 3)), v * 0.8, -0.1, 0.12);

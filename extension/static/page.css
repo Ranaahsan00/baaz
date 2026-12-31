@@ -1,29 +1,37 @@
-@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; src: url(fonts/bricolage-grotesque.woff2) format("woff2"); }
-@font-face { font-family: "Instrument Sans"; font-weight: 400 700; src: url(fonts/instrument-sans.woff2) format("woff2"); }
+/* The look of the app: ink, pearl and one blue, glass on soft light. */
+@font-face { font-family: "Mona Sans"; font-weight: 200 900; src: url(fonts/mona-sans.woff2) format("woff2"); }
 
 :root {
-  --font: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --display: "Bricolage Grotesque", var(--font);
-  --bg: #f5f2ea; --surface: #fff; --ink: #171b26; --ink2: #575e70; --line: #e6e0d3; --strong: #cbc4b2; --hover: #f7f4ec;
-  --soft: #ffefd2; --softink: #8a5200; --bar: #d97a06; --track: #ebe5d8; --good: #177a55;
+  --font: "Mona Sans", "Segoe UI", system-ui, sans-serif;
+  --bg: #e9eef5; --light-1: rgb(64 140 245 / 26%); --light-2: rgb(110 165 235 / 20%);
+  --surface: rgb(255 255 255 / 62%); --control: rgb(255 255 255 / 78%); --shine: rgb(255 255 255 / 90%);
+  --ink: #0b111a; --ink2: #4a5566; --line: rgb(12 24 44 / 9%); --strong: rgb(12 24 44 / 20%); --hover: rgb(12 24 44 / 5%); --track: rgb(12 24 44 / 10%);
+  --primary: #0b111a; --onprimary: #fff; --accent: #0f62d6; --onaccent: #fff; --soft: rgb(15 98 214 / 11%); --softink: #0d56bd;
+  --shadow: 0 16px 32px -16px rgb(12 24 44 / 18%);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0d1119; --surface: #151a26; --ink: #f2efe7; --ink2: #a9b0c3; --line: #262e41; --strong: #46516d; --hover: #1b2232;
-  --soft: #33270f; --softink: #ffc45c; --bar: #db8810; --track: #2b3449; --good: #58d39b;
+  --bg: #07090d; --light-1: rgb(48 128 240 / 30%); --light-2: rgb(40 104 200 / 18%);
+  --surface: rgb(226 236 250 / 5.5%); --control: rgb(226 236 250 / 8%); --shine: rgb(240 246 255 / 9%);
+  --ink: #f4f7fb; --ink2: #a6b1c0; --line: rgb(226 236 250 / 9%); --strong: rgb(226 236 250 / 22%); --hover: rgb(226 236 250 / 7%); --track: rgb(226 236 250 / 12%);
+  --primary: #f4f7fb; --onprimary: #0b111a; --accent: #5aa7ff; --onaccent: #06101d; --soft: rgb(90 167 255 / 15%); --softink: #8cc2ff;
+  --shadow: none;
   color-scheme: dark;
 } }
 :root[data-theme="dark"] {
-  --bg: #0d1119; --surface: #151a26; --ink: #f2efe7; --ink2: #a9b0c3; --line: #262e41; --strong: #46516d; --hover: #1b2232;
-  --soft: #33270f; --softink: #ffc45c; --bar: #db8810; --track: #2b3449; --good: #58d39b;
+  --bg: #07090d; --light-1: rgb(48 128 240 / 30%); --light-2: rgb(40 104 200 / 18%);
+  --surface: rgb(226 236 250 / 5.5%); --control: rgb(226 236 250 / 8%); --shine: rgb(240 246 255 / 9%);
+  --ink: #f4f7fb; --ink2: #a6b1c0; --line: rgb(226 236 250 / 9%); --strong: rgb(226 236 250 / 22%); --hover: rgb(226 236 250 / 7%); --track: rgb(226 236 250 / 12%);
+  --primary: #f4f7fb; --onprimary: #0b111a; --accent: #5aa7ff; --onaccent: #06101d; --soft: rgb(90 167 255 / 15%); --softink: #8cc2ff;
+  --shadow: none;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.5 var(--font); }
-h1, h2 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
+body { margin: 0; background: radial-gradient(480px 320px at 100% -8%, var(--light-1), transparent 72%), radial-gradient(480px 360px at 0 108%, var(--light-2), transparent 72%), var(--bg); color: var(--ink); font: 400 14px/20px var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2 { margin: 0; font-weight: 600; letter-spacing: -.02em; }
 p { margin: 0; }
 a { color: inherit; }
 .switch { position: relative; flex: none; width: 40px; height: 24px; padding: 0; border: 0; border-radius: 12px; background: var(--strong); cursor: pointer; transition: background .15s; }
-.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .15s; }
-.switch[aria-checked="true"] { background: #ffb020; }
-.switch[aria-checked="true"]::after { transform: translateX(16px); background: #171b26; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .24); transition: transform .15s; }
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(16px); background: var(--onaccent); }

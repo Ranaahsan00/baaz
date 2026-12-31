@@ -22,8 +22,8 @@ export function DemoFrame({ title, lang = "en" }: { title: string; lang?: "en" |
   const [inside, setInside] = useState(false);
   const calm = useReducedMotionConfig();
   const { scrollYProgress } = useScroll({ target: box, offset: ["start end", "start 0.16"] });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [calm ? 0 : 24, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [calm ? 1 : 0.9, 1]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], [calm ? 0 : 12, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [calm ? 1 : 0.96, 1]);
 
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => {
@@ -70,13 +70,13 @@ export function DemoFrame({ title, lang = "en" }: { title: string; lang?: "en" |
     <div ref={box} className="relative" onClick={() => setNear(true)}>
       {/* On a computer this picture is the largest thing of the first screen. */}
       <link rel="preload" as="image" href="/shots/home-1240.webp" imageSrcSet={SET} imageSizes={SIZES} media="(min-width: 768px)" fetchPriority="high" />
-      <m.div style={{ rotateX, scale, transformPerspective: 1500, originY: 0 }} className="overflow-hidden rounded-[22px] bg-night shadow-window ring-1 ring-night-3 max-md:mx-auto max-md:max-w-[400px] max-md:rounded-[34px] max-md:p-2.5">
-        <div className="flex h-10 items-center gap-2.5 px-4 text-[13px] font-semibold text-moon-2 max-md:hidden" aria-hidden="true">
+      <m.div style={{ rotateX, scale, transformPerspective: 1500, originY: 0 }} className="overflow-hidden rounded-3xl bg-sheet shadow-window ring-1 ring-line-2 max-md:mx-auto max-md:max-w-[400px] max-md:rounded-[40px] max-md:p-2">
+        <div className="flex h-10 items-center gap-2 px-4 text-[13px] font-semibold text-ink-2 max-md:hidden" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/mark.svg" alt="" width={17} height={17} /> Baaz
-          <span className="ml-auto flex gap-2"><i className="size-2.5 rounded-full bg-night-3" /><i className="size-2.5 rounded-full bg-night-3" /><i className="size-2.5 rounded-full bg-night-3" /></span>
+          <img src="/mark.svg" alt="" width={16} height={16} /> Baaz
+          <span className="ml-auto flex gap-2"><i className="size-2 rounded-full bg-track" /><i className="size-2 rounded-full bg-track" /><i className="size-2 rounded-full bg-track" /></span>
         </div>
-        <div className="relative overflow-hidden bg-paper max-md:aspect-[380/720] max-md:rounded-[26px] md:h-[720px]" onPointerLeave={(e) => e.pointerType !== "touch" && setInside(false)}>
+        <div className="relative overflow-hidden bg-bg max-md:aspect-[380/720] max-md:rounded-[32px] md:h-[720px]" onPointerLeave={(e) => e.pointerType !== "touch" && setInside(false)}>
           <picture>
             <source media="(max-width: 767px)" srcSet="/shots/phone-home.webp" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,7 +84,7 @@ export function DemoFrame({ title, lang = "en" }: { title: string; lang?: "en" |
           </picture>
           {near && (
             <iframe
-              ref={frame} src={`/demo/index.html?lang=${lang}&theme=light`} title={title} onLoad={loaded}
+              ref={frame} src={`/demo/index.html?lang=${lang}&theme=dark`} title={title} onLoad={loaded}
               className={`absolute top-0 left-0 size-full origin-top-left border-0 transition-opacity duration-500 md:h-[116%] md:w-[116%] md:scale-[.8621] ${ready ? "opacity-100" : "opacity-0"}`}
             />
           )}
@@ -94,18 +94,18 @@ export function DemoFrame({ title, lang = "en" }: { title: string; lang?: "en" |
       <AnimatePresence>
         {ready && !used && (
           <m.p
-            key="try" aria-hidden="true" initial={{ opacity: 0, scale: 0.6, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ ...land, delay: 0.4 }}
-            className="pointer-events-none absolute -bottom-5 left-1/2 max-md:-bottom-8 -ml-[112px] flex h-11 w-[224px] items-center justify-center gap-2.5 rounded-full bg-amber text-[15px] font-semibold text-ink shadow-window"
+            key="try" aria-hidden="true" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ ...land, delay: 0.4 }}
+            className="pointer-events-none absolute -bottom-5 left-1/2 -ml-28 flex h-10 w-56 items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-semibold text-night shadow-window max-md:-bottom-8"
           >
-            <MousePointerClick size={19} /> This is live. Try it.
+            <MousePointerClick size={16} /> This is live. Try it.
           </m.p>
         )}
         {inside && (
           <m.a
-            key="back" href="#demo" onClick={() => setInside(false)} initial={{ opacity: 0, scale: 0.6, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }} transition={land}
-            className="absolute -bottom-8 left-1/2 -ml-[112px] flex h-11 w-[224px] items-center justify-center gap-2.5 rounded-full bg-night text-[15px] font-semibold text-moon shadow-window ring-1 ring-night-3 pointer-fine:hidden"
+            key="back" href="#demo" onClick={() => setInside(false)} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={land}
+            className="absolute -bottom-8 left-1/2 float -ml-28 flex h-10 w-56 items-center justify-center gap-2 rounded-full text-[15px] font-semibold pointer-fine:hidden"
           >
-            Back to the page <ArrowDown size={19} className="text-amber" />
+            Back to the page <ArrowDown size={16} />
           </m.a>
         )}
       </AnimatePresence>

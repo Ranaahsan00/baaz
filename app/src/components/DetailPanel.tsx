@@ -36,7 +36,7 @@ export function DetailPanel({ d, live, missing, onClose }: { d: Download; live?:
     }
   };
   const facts: [string, React.ReactNode][] = [
-    [t("From"), <button key="u" type="button" onClick={() => void copyText(d.url)} title={d.url} className="inline-flex max-w-full items-center gap-1.5 font-medium hover:text-accent-ink"><span className="truncate">{host(d.url)}</span><Copy size={13} className="shrink-0 text-ink-3" /></button>],
+    [t("From"), <button key="u" type="button" onClick={() => void copyText(d.url)} title={d.url} className="inline-flex max-w-full items-center gap-2 font-medium hover:text-accent-ink"><span className="truncate">{host(d.url)}</span><Copy size={13} className="shrink-0 text-ink-3" /></button>],
     [t("Folder"), <span key="f" className="select-text break-all">{d.dir}</span>],
     [t("Added"), when(d.createdAt, language())],
   ];
@@ -46,13 +46,13 @@ export function DetailPanel({ d, live, missing, onClose }: { d: Download; live?:
   return (
     <div className="flex h-full flex-col">
       {onClose && (
-        <header className="flex items-center justify-between pt-5 pr-3 pl-5">
-          <h2 className="font-display text-[17px] font-bold">{t("Details")}</h2>
+        <header className="flex items-center justify-between pt-6 pr-4 pl-6">
+          <h2 className="text-base leading-6 font-semibold">{t("Details")}</h2>
           <IconButton icon={X} label={t("Close")} onClick={onClose} />
         </header>
       )}
-      <div className={clsx("min-h-0 flex-1", onClose && "overflow-y-auto px-5 pb-6")}>
-        <div className="flex items-start gap-3 pt-2">
+      <div className={clsx("min-h-0 flex-1", onClose && "overflow-y-auto px-6 pb-6")}>
+        <div className="flex items-start gap-4 pt-2">
           <FileIcon d={d} size={48} />
           <div className="min-w-0 flex-1">
             {name === null ? (
@@ -66,21 +66,21 @@ export function DetailPanel({ d, live, missing, onClose }: { d: Download; live?:
                 onKeyDown={(e) => { if (e.key === "Enter") rename(); if (e.key === "Escape") { e.stopPropagation(); setName(null); } }}
               />
             )}
-            <p className={clsx("mt-0.5 text-[13px]", d.status === "failed" ? "text-bad" : "text-ink-2")}>{missing ? t("The file was moved or deleted.") : statusText(d, live, queues.find((q) => q.id === d.queue))}</p>
+            <p className={clsx("mt-1 text-[13px]", d.status === "failed" ? "text-bad" : "text-ink-2")}>{missing ? t("The file was moved or deleted.") : statusText(d, live, queues.find((q) => q.id === d.queue))}</p>
           </div>
         </div>
 
         {!done && (
-          <div className="mt-5">
+          <div className="mt-6">
             <div className="nums mb-2 flex items-baseline justify-between">
-              <b className="font-display text-3xl font-bold">{p.part === null ? "…" : `${Math.floor(p.part * 100)}%`}</b>
+              <b className="figure text-[32px] leading-8 font-semibold tracking-tight">{p.part === null ? "…" : `${Math.floor(p.part * 100)}%`}</b>
               <span className="text-ink-2">{bytes(p.done)}{p.total ? ` / ${bytes(p.total)}` : ""}</span>
             </div>
-            <SegmentBar p={p} tone={d.status === "failed" ? "bad" : running ? "live" : "idle"} className="h-3.5!" />
+            <SegmentBar p={p} tone={d.status === "failed" ? "bad" : running ? "live" : "idle"} className="h-2!" />
             {running && (
-              <dl className="nums mt-3 grid grid-cols-3 gap-2 text-center">
+              <dl className="nums mt-4 grid grid-cols-3 gap-2 text-center">
                 {([[t("Speed"), `${bytes(p.speed)}/s`], [t("Time left"), duration(p.eta)], [t("Connections"), String(p.connections)]] as const).map(([k, v]) => (
-                  <div key={k} className="rounded-xl bg-surface-2 px-1 py-2"><dt className="text-xs text-ink-3">{k}</dt><dd className="font-semibold">{v}</dd></div>
+                  <div key={k} className="rounded-2xl bg-surface-2 px-1 py-2"><dt className="text-xs text-ink-3">{k}</dt><dd className="font-semibold">{v}</dd></div>
                 ))}
               </dl>
             )}
@@ -105,9 +105,9 @@ export function DetailPanel({ d, live, missing, onClose }: { d: Download; live?:
         </div>
 
         {Array.isArray(inside) && (
-          <ul aria-label={t("Files in this ZIP")} className="mt-4 max-h-56 overflow-y-auto rounded-xl border border-line text-[13px]">
+          <ul aria-label={t("Files in this ZIP")} className="mt-4 max-h-56 overflow-y-auto rounded-2xl border border-line text-[13px]">
             {inside.map((e) => (
-              <li key={e.name} className="nums flex items-center gap-2 border-b border-line px-3 py-1.5 last:border-0">
+              <li key={e.name} className="nums flex items-center gap-2 border-b border-line px-4 py-2 last:border-0">
                 {e.folder ? <Folder size={14} className="shrink-0 text-ink-3" /> : <span className="w-3.5" />}
                 <span className="min-w-0 flex-1 truncate" title={e.name}>{e.name}</span>
                 {!e.folder && <span className="text-ink-3">{bytes(e.size)}</span>}
@@ -116,12 +116,12 @@ export function DetailPanel({ d, live, missing, onClose }: { d: Download; live?:
           </ul>
         )}
 
-        <dl className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-line pt-4 text-[13.5px]">
+        <dl className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-line pt-4 text-[13.5px]">
           {facts.map(([k, v]) => [<dt key={`k${k}`} className="text-ink-3">{k}</dt>, <dd key={k} className="min-w-0">{v}</dd>])}
         </dl>
 
         {!done && (
-          <div className="mt-5 grid gap-4 border-t border-line pt-4">
+          <div className="mt-6 grid gap-4 border-t border-line pt-4">
             <Field label={t("Speed limit for this file")}>{(id) => <SpeedInput id={id} value={d.speedLimit ?? 0} onChange={(v) => v !== (d.speedLimit ?? 0) && void save({ speedLimit: v })} />}</Field>
             <Field label={t("Connections")} hint={running ? t("Used from the next start.") : undefined}>
               {(id) => <Stepper id={id} min={1} max={32} value={d.connections ?? settings.connections} onChange={(v) => void save({ connections: v })} />}
@@ -130,19 +130,19 @@ export function DetailPanel({ d, live, missing, onClose }: { d: Download; live?:
           </div>
         )}
         {done && !d.media && (
-          <div className="mt-5 grid gap-4 border-t border-line pt-4">
+          <div className="mt-6 grid gap-4 border-t border-line pt-4">
             <Field label={t("Category")}>{(id) => <Select id={id} value={d.category} options={settings.categories.map((c) => [c.id, categoryName(c)] as const)} onChange={(category) => void save({ category })} />}</Field>
             <Field label={t("Keep up to date")} hint={t("Baaz looks at the server and fetches the file again when it changes.")}>
               {(id) => <Select id={id} value={String(d.syncHours ?? 0)} onChange={(v) => void save({ syncHours: +v })} options={[["0", t("Off")], ["1", t("Every hour")], ["24", t("Every day")], ["168", t("Every week")]]} />}
             </Field>
             <div>
               <Button size="s" icon={ShieldCheck} disabled={missing} onClick={() => void attempt(() => api.checksum(d.id, "sha256")).then((h) => h && setHash(h))}>{t("Show checksum")}</Button>
-              {hash && <button type="button" onClick={() => void copyText(hash)} title={t("Copy")} className="mt-2 block rounded-lg bg-surface-2 p-2.5 text-left font-mono text-xs break-all select-text">{hash}</button>}
+              {hash && <button type="button" onClick={() => void copyText(hash)} title={t("Copy")} className="mt-2 block rounded-lg bg-surface-2 p-2 text-left font-mono text-xs break-all select-text">{hash}</button>}
             </div>
           </div>
         )}
         {d.checksum && !done && <div className="mt-4"><Note icon={ShieldCheck}>{t("Will be checked against its {algo} checksum.", { algo: d.checksum.algo.toUpperCase() })}</Note></div>}
-        <Field label={t("Note")} className="mt-5">
+        <Field label={t("Note")} className="mt-6">
           {(id) => <TextArea id={id} rows={2} defaultValue={d.note} onBlur={(e) => e.target.value !== d.note && void save({ note: e.target.value })} />}
         </Field>
       </div>

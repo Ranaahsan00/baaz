@@ -4,7 +4,7 @@ import { Arrive, InParts, Title } from "@/components/motion";
 import { PageEnd, PageHead } from "@/components/Page";
 import { Steps } from "@/components/Steps";
 import { INSTALL } from "@/content/install";
-import { amber } from "@/lib/looks";
+import { plain, primary } from "@/lib/looks";
 import { page } from "@/lib/seo";
 import { NAME, offers, OS_NAMES, PACKAGES, published, SITE, type Os } from "@/lib/site";
 
@@ -29,7 +29,7 @@ export default async function DownloadFor({ params }: Props) {
   return (
     <>
       <PageHead
-        pose={os}
+       
         title={`Baaz for ${name}`}
         trail={[{ name: "Download", path: "/download" }, { name, path: `/download/${os}` }]}
         extra={[{
@@ -38,39 +38,39 @@ export default async function DownloadFor({ params }: Props) {
         }]}
       >
         <p>{x.intro}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-2">
           {list.map((o, i) => (
-            <a key={o.file} href={o.href} title={o.note} className={i === 0 ? `${amber} h-15 px-7 text-lg` : "inline-flex h-15 items-center gap-2 rounded-2xl border border-night-3 px-6 text-[17px] font-semibold text-moon hover:border-moon-2"}>
-              {i === 0 && <ArrowDownToLine size={21} strokeWidth={2.4} />} {o.label}
+            <a key={o.file} href={o.href} title={o.note} className={i === 0 ? `${primary} h-14 rounded-2xl px-6 text-[17px]` : `${plain} h-14 rounded-2xl px-6 text-[17px]`}>
+              {i === 0 && <ArrowDownToLine size={20} />} {o.label}
               {o.size && <span className="nums text-[15px] font-medium opacity-70">{o.size}</span>}
             </a>
           ))}
         </div>
-        <p className="mt-5 text-[15.5px]">{x.needs}</p>
+        <p className="mt-4 text-[15px] leading-6 text-ink-3">{x.needs}</p>
       </PageHead>
 
       <div className="wrap grid gap-x-16 gap-y-16 pt-16 lg:grid-cols-[1.15fr_1fr] lg:pt-24">
         <div>
-          <Title id="install" text="Installing it" className="head mb-10" />
+          <Title id="install" text="Installing it" className="head mb-8" />
           <Steps list={x.steps} />
           {x.extra && (
             <div className="mt-14">
-              <h2 className="text-[1.6rem] font-bold tracking-tight">{x.extra.title}</h2>
-              <ul className="mt-4 grid max-w-[62ch] gap-3 text-ink-2">{x.extra.points.map((p) => <li key={p}>{p}</li>)}</ul>
+              <h2 className="sub">{x.extra.title}</h2>
+              <ul className="mt-4 grid max-w-[62ch] gap-2 text-ink-2">{x.extra.points.map((p) => <li key={p}>{p}</li>)}</ul>
             </div>
           )}
         </div>
-        <aside className="grid content-start gap-10">
-          <Arrive from="right" className="rounded-[26px] bg-sand p-7 sm:p-8">
-            <h2 className="text-[1.45rem] leading-tight font-bold tracking-tight">{x.warning.title}</h2>
-            <p className="mt-3 text-ink-2">{x.warning.text}</p>
-            <ol className="mt-4 grid list-decimal gap-2 pl-5 font-semibold marker:text-ember">{x.warning.steps.map((s) => <li key={s} className="pl-1">{s}</li>)}</ol>
+        <aside className="grid content-start gap-8">
+          <Arrive from="right" className="glass rounded-3xl p-6 sm:p-8">
+            <h2 className="sub">{x.warning.title}</h2>
+            <p className="mt-2 text-[16px] leading-6 text-ink-2">{x.warning.text}</p>
+            <ol className="mt-4 grid list-decimal gap-2 pl-6 text-[16px] leading-6 font-semibold marker:text-ink-3">{x.warning.steps.map((s) => <li key={s} className="pl-1">{s}</li>)}</ol>
           </Arrive>
           <InParts>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={x.shot.src} alt={x.shot.alt} width={x.shot.phone ? 760 : 2480} height={1440} loading="lazy"
-            className={x.shot.phone ? "mx-auto h-auto w-[270px] rounded-[34px] border-8 border-night shadow-window" : "h-auto w-full rounded-[14px] shadow-window ring-1 ring-night-3"}
+            className={x.shot.phone ? "mx-auto h-auto w-[270px] rounded-[40px] border-8 border-sheet shadow-window ring-1 ring-line-2" : "h-auto w-full rounded-3xl shadow-window ring-1 ring-line-2"}
           />
           </InParts>
         </aside>
