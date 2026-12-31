@@ -332,7 +332,7 @@ dependencies = [
 
 [[package]]
 name = "baaz"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "axum",
  "baaz-engine",
@@ -365,7 +365,7 @@ dependencies = [
 
 [[package]]
 name = "baaz-engine"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "axum",
  "base64 0.22.1",
